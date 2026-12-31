@@ -71,8 +71,25 @@
     <ul>
       <li><strong>Sensor Salvage &amp; Hardware Integration:</strong> Extracted separate temperature and humidity sensors from scrap devices, identified pinouts/wiring requirements, and mounted them to a Raspberry Pi Pico.</li>
       <li><strong>Calibration &amp; Firmware:</strong> Wrote C++ firmware in Arduino IDE to sample raw sensor outputs and apply calibration offsets so displayed values accurately match ambient room conditions.</li>
-      <li><strong>Server Relay &amp; Live Display:</strong> Connected the node to a local Linux server in the room to relay live readings to a custom tablet app running continuously for real-time monitoring.</li>
+      <li><strong>Server Relay &amp; Live Display:</strong> Connected the node to a local Ubuntu Linux server (<span class="mono">:8095</span> REST API) relaying live readings to a custom Android tablet app (Amazon Fire HD 10) for real-time monitoring.</li>
     </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>Bonus Automation &mdash; Light-Synced Tablet Power Daemon</h2>
+    <p>Alongside the temperature/humidity dashboard, a Python daemon polls the Linux server's room-light API every 5 seconds and wakes or sleeps the Fire HD 10 display automatically over ADB (network addresses sanitized):</p>
+    <pre class="code-block mono"><code>def get_light_state() -&gt; str | None:
+    req = urllib.request.Request(f"{SERVER_URL}/api/light?secs=60", method="GET")
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        return json.loads(resp.read().decode("utf-8")).get("state")
+
+def set_screen_power(target: str, want_on: bool) -&gt; None:
+    wake = get_wakefulness(target)  # parses dumpsys power mWakefulness
+    is_awake = wake in ("Awake", "Dreaming")
+    if want_on and not is_awake:
+        run_adb(["-s", target, "shell", "input", "keyevent", "KEYCODE_WAKEUP"])
+    elif not want_on and is_awake:
+        run_adb(["-s", target, "shell", "input", "keyevent", "KEYCODE_SLEEP"])</code></pre>
   </section>
 
   <footer style="margin-top:44px;">
