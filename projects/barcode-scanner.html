@@ -68,12 +68,26 @@
   </section>
 
   <section class="case-section">
-    <h2>Key Engineering Highlights</h2>
+    <h2>1. What</h2>
+    <p>A zero-instruction, mobile-first Progressive Web App (PWA) for live trade-show wholesale ordering &mdash; replacing paper order forms with instant Code 128 barcode scanning, client-side business card OCR, and automated PDF purchase orders synced directly to Google Sheets.</p>
+  </section>
+
+  <section class="case-section">
+    <h2>2. How (Architecture &amp; Decisions)</h2>
     <ul>
       <li><strong>Offline-Resilient Trade-Show UX:</strong> Built as an installable PWA with a service worker, local queueing, and automatic retry so orders are never lost on crowded venue Wi-Fi or LTE.</li>
       <li><strong>Automated Barcode &amp; OCR Capture:</strong> Scans custom Code 128 product labels and runs client-side business card OCR to auto-populate customer email, phone, and shipping details.</li>
       <li><strong>Structured Backend &amp; PDF PO Export:</strong> Syncs scanned size breakdowns (<span class="mono">XS&ndash;XXL</span>) to Google Sheets via Apps Script, aggregates totals automatically, and exports formatted customer purchase orders as PDFs with embedded product photos.</li>
-      <li><strong>Security &amp; Label Pipeline:</strong> Protected with script-property API token validation and paired with Python label-generation scripts for 50&times;30 mm thermal shipping/product stickers.</li>
+      <li><strong>Key Decisions &amp; What Broke:</strong> Switched away from CSV attachments to formatted PDF POs for professionalism; added manual <em>Type Code</em> fallback when browser camera APIs are blocked; enforced script-property API token validation and never stores raw credit card numbers or CVVs.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Results</h2>
+    <ul>
+      <li><strong>87 catalog items</strong> synced in-app with instant offline lookup and <strong>7 size buckets</strong> (<span class="mono">XS&ndash;XXL</span>) auto-aggregated per style.</li>
+      <li><strong>1-tap PDF purchase order</strong> generation &amp; customer email delivery directly from a phone screen on the show floor.</li>
+      <li><strong>Deployed live</strong> on Cloudflare Pages with zero monthly hosting cost and paired with Python scripts generating 50&times;30 mm thermal labels.</li>
     </ul>
   </section>
 
