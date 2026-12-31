@@ -76,6 +76,11 @@
   </section>
 
   <section class="case-section">
+    <h2>Pico Firmware (<span class="mono">pico_temp_humidity.ino</span>)</h2>
+    <p>C++ firmware written in Arduino IDE sampling both salvaged analog sensors (12-bit oversampled ADC), applying empirical calibration, and streaming JSON telemetry over USB serial to the local Linux server: <a href="../assets/iot/pico_temp_humidity.ino" style="color:var(--accent);font-weight:600;">Download <span class="mono">.ino</span> &darr;</a></p>
+  </section>
+
+  <section class="case-section">
     <h2>Bonus Automation &mdash; Light-Synced Tablet Power Daemon</h2>
     <p>Alongside the temperature/humidity dashboard, a Python daemon polls the Linux server's room-light API every 5 seconds and wakes or sleeps the Fire HD 10 display automatically over ADB (network addresses sanitized):</p>
     <pre class="code-block mono"><code>def get_light_state() -&gt; str | None:
