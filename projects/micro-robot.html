@@ -51,10 +51,25 @@
   </section>
 
   <section class="case-section">
-    <h2>Two Competition Control Builds</h2>
+    <h2>1. What</h2>
+    <p>Autonomous electric vehicle and precision micro-robot built for Science Olympiad Electric Vehicle competition &mdash; earning <strong>2nd Place at Nationals</strong> and 3rd Place at State.</p>
+  </section>
+
+  <section class="case-section">
+    <h2>2. How</h2>
     <ul>
-      <li><strong>Closed-Loop Micro-Robot (Raspberry Pi / Python):</strong> Fused IMU, accelerometer, and encoder feedback inside tuned PID loops on a 3 cm wide autonomous robot to follow an arc, clear a 5 cm obstacle gap, and stop at a variable target distance with millimeter precision (<strong>2nd Place Nationals, 3rd Place State</strong>).</li>
-      <li><strong>Encoder-Controlled Electric Vehicle (<span class="mono">EV.ino</span>, Arduino C++):</strong> Implemented dual-channel interrupt-driven encoder counting, ramped PWM acceleration to limit wheel slip, and active reverse braking near the target count across empirically calibrated 7.00 m &ndash; 10.00 m runs.</li>
+      <li><strong>Closed-Loop Micro-Robot (Raspberry Pi / Python):</strong> Fused IMU, accelerometer, and encoder feedback inside tuned PID loops on a 3 cm wide chassis to follow a curved arc and thread narrow 5 cm obstacle cans.</li>
+      <li><strong>25 cm Calibration &amp; Interpolation:</strong> Calibrated the vehicle every <strong>25 cm</strong> across the <strong>7.00 m &ndash; 10.00 m</strong> competition range and used code interpolation between data points to compute exact stop targets for any announced distance.</li>
+      <li><strong>Encoder-Controlled EV (<span class="mono">EV.ino</span>, Arduino C++):</strong> Dual-channel interrupt-driven encoder counting, soft PWM acceleration ramp to limit wheel slip, and active reverse braking near the target count.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Results</h2>
+    <ul>
+      <li><strong>&plusmn;5 mm stopping accuracy</strong> at every target distance across the full 7.00 m &ndash; 10.00 m range.</li>
+      <li><strong>3 cm wide chassis</strong> cleanly clearing <strong>5 cm obstacle cans</strong> on a curved trajectory.</li>
+      <li><strong>&lt;12 s run time</strong> to target &mdash; one of the fastest runs in the competition (<strong>2nd Place Nationals, 3rd Place State</strong>).</li>
     </ul>
   </section>
 

@@ -39,57 +39,81 @@
   </header>
 
   <section class="case-section">
-    <h2>Hardware Schematic &amp; Measurement Pipeline</h2>
-    <figure class="figure" style="padding:22px; background:#0F2342;">
-      <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-        <!-- Beaker & NaCl Probe -->
-        <rect x="34" y="42" width="128" height="132" rx="8" fill="rgba(56,189,248,0.12)" stroke="#93C5FD" stroke-width="2"/>
-        <rect x="38" y="88" width="120" height="82" rx="4" fill="rgba(56,189,248,0.28)"/>
-        <line x1="78" y1="26" x2="78" y2="128" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
-        <line x1="118" y1="26" x2="118" y2="128" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-        <text x="98" y="156" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">NaCl 0-5000 ppm</text>
-        <text x="98" y="196" text-anchor="middle" fill="#E2E8F0" font-family="Inter,sans-serif" font-size="12" font-weight="700">ORP / Conductivity Probe</text>
-
-        <!-- Divider wires to Arduino -->
-        <path d="M78 26 V16 H276 V70 H306" fill="none" stroke="#60A5FA" stroke-width="2.2"/>
-        <path d="M118 26 V26 H252 V120 H306" fill="none" stroke="#F87171" stroke-width="2.2"/>
-        <rect x="206" y="106" width="58" height="26" rx="4" fill="#1E293B" stroke="#FBBF24" stroke-width="1.6"/>
-        <text x="235" y="123" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">R_ref</text>
-        <text x="235" y="150" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9.5">Voltage Divider</text>
-
-        <!-- Arduino block -->
-        <rect x="308" y="34" width="214" height="140" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA" stroke-width="2"/>
-        <text x="415" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="15" font-weight="800">Arduino MCU</text>
-        <text x="415" y="88" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">A0 &rarr; 32-Sample Avg</text>
-        <text x="415" y="110" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">V &rarr; Quadratic ppm Fit</text>
-        <text x="415" y="132" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="10.5">USB Serial (9600 baud)</text>
-        <text x="415" y="156" text-anchor="middle" fill="#BFDBFE" font-family="JetBrains Mono,monospace" font-size="10">D9 / D10 / D11 PWM</text>
-
-        <!-- Outputs: Serial Display + 3 LEDs -->
-        <line x1="524" y1="68" x2="588" y2="68" stroke="#60A5FA" stroke-width="2.2"/>
-        <rect x="590" y="36" width="194" height="62" rx="10" fill="#1E293B" stroke="#93C5FD" stroke-width="1.6"/>
-        <text x="687" y="62" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="12.5" font-weight="700">Digital Readout</text>
-        <text x="687" y="82" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Voltage (V) &amp; NaCl (ppm)</text>
-
-        <line x1="524" y1="138" x2="588" y2="138" stroke="#34D399" stroke-width="2.2"/>
-        <rect x="590" y="112" width="194" height="62" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.6"/>
-        <circle cx="634" cy="136" r="10" fill="#EF4444"/>
-        <circle cx="687" cy="136" r="10" fill="#22C55E"/>
-        <circle cx="740" cy="136" r="10" fill="#3B82F6"/>
-        <text x="634" y="160" text-anchor="middle" fill="#FCA5A5" font-family="JetBrains Mono,monospace" font-size="9.5">LOW</text>
-        <text x="687" y="160" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono,monospace" font-size="9.5">MID</text>
-        <text x="740" y="160" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="9.5">HIGH</text>
-      </svg>
-      <figcaption>Detector Building system diagram &mdash; analog probe divider feeding an Arduino MCU with serial voltage/ppm readout and R/G/B concentration zone LEDs.</figcaption>
-    </figure>
+    <h2>1. What</h2>
+    <p>A low-noise, Arduino-based ORP/conductivity sensing and data acquisition instrument built to measure sodium chloride (NaCl) concentration from <strong>0&ndash;5000 ppm</strong> &mdash; earning <strong>2nd Place at Science Olympiad State</strong>.</p>
   </section>
 
   <section class="case-section">
-    <h2>Engineering Approach</h2>
+    <h2>2. How (Low-Noise Analog Front-End &amp; Probe)</h2>
+    <figure class="figure" style="padding:22px; background:#0F2342; margin:12px 0 18px;">
+      <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <!-- 5V Regulated Supply + Decoupling -->
+        <rect x="20" y="16" width="160" height="44" rx="8" fill="#1E293B" stroke="#FBBF24" stroke-width="1.6"/>
+        <text x="100" y="35" text-anchor="middle" fill="#FDE68A" font-family="Inter,sans-serif" font-size="11" font-weight="700">5V Regulated Rail</text>
+        <text x="100" y="50" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9">Bulk + 0.1uF Decoupling</text>
+
+        <!-- Probe Beaker -->
+        <rect x="20" y="80" width="128" height="114" rx="8" fill="rgba(56,189,248,0.12)" stroke="#93C5FD" stroke-width="2"/>
+        <rect x="24" y="116" width="120" height="74" rx="4" fill="rgba(56,189,248,0.28)"/>
+        <line x1="62" y1="68" x2="62" y2="152" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+        <line x1="106" y1="68" x2="106" y2="152" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+        <text x="84" y="176" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">NaCl 0-5000 ppm</text>
+        <text x="84" y="214" text-anchor="middle" fill="#E2E8F0" font-family="Inter,sans-serif" font-size="11" font-weight="700">ORP Probe (Graphite / SS)</text>
+
+        <!-- Ferrite Core EMI Filter -->
+        <line x1="150" y1="132" x2="180" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
+        <rect x="182" y="96" width="108" height="72" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
+        <text x="236" y="124" text-anchor="middle" fill="#FDE68A" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Ferrite Core</text>
+        <text x="236" y="142" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9.5">EMI / RF Filter</text>
+        <text x="236" y="157" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="8.5">+ Star Ground</text>
+
+        <!-- Op-Amp Buffer / Conditioning -->
+        <line x1="292" y1="132" x2="322" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
+        <rect x="324" y="96" width="122" height="72" rx="10" fill="#1E293B" stroke="#34D399" stroke-width="1.8"/>
+        <text x="385" y="124" text-anchor="middle" fill="#A7F3D0" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Op-Amp Stage</text>
+        <text x="385" y="142" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9.5">High-Z Buffer</text>
+        <text x="385" y="157" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="8.5">+ RC Low-Pass</text>
+
+        <!-- High-Res External ADC -->
+        <line x1="448" y1="132" x2="478" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
+        <rect x="480" y="96" width="120" height="72" rx="10" fill="rgba(37,99,235,0.45)" stroke="#60A5FA" stroke-width="1.8"/>
+        <text x="540" y="124" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">32-Bit ADC</text>
+        <text x="540" y="142" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5">High-Res Class</text>
+        <text x="540" y="157" text-anchor="middle" fill="#BFDBFE" font-family="JetBrains Mono,monospace" font-size="8.5">Differential In</text>
+
+        <!-- Arduino MCU -->
+        <line x1="602" y1="132" x2="632" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
+        <rect x="634" y="88" width="122" height="88" rx="10" fill="rgba(37,99,235,0.35)" stroke="#93C5FD" stroke-width="1.8"/>
+        <text x="695" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="12" font-weight="800">Arduino MCU</text>
+        <text x="695" y="136" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9">32x Oversample</text>
+        <text x="695" y="151" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9">V &rarr; ppm Fit</text>
+        <text x="695" y="166" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="8.5">9600 baud Serial</text>
+
+        <!-- Outputs -->
+        <line x1="758" y1="112" x2="782" y2="112" stroke="#60A5FA" stroke-width="2"/>
+        <rect x="784" y="86" width="82" height="44" rx="8" fill="#1E293B" stroke="#93C5FD" stroke-width="1.4"/>
+        <text x="825" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="10" font-weight="700">Display</text>
+        <text x="825" y="120" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="8.5">V + ppm</text>
+
+        <line x1="758" y1="152" x2="782" y2="152" stroke="#34D399" stroke-width="2"/>
+        <rect x="784" y="138" width="82" height="38" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.4"/>
+        <circle cx="804" cy="157" r="7" fill="#EF4444"/>
+        <circle cx="825" cy="157" r="7" fill="#22C55E"/>
+        <circle cx="846" cy="157" r="7" fill="#3B82F6"/>
+      </svg>
+      <figcaption>Low-noise analog front-end: 5V regulated supply with decoupling, ferrite core EMI suppression, high-Z op-amp conditioning, high-resolution differential ADC, and Arduino readout with R/G/B zone LEDs.</figcaption>
+    </figure>
     <ul>
-      <li><strong>Embedded Data Acquisition:</strong> Built an Arduino C/C++ sensing pipeline to sample analog probe response and convert raw voltage readings into salinity values in real time.</li>
-      <li><strong>Probe Material Trade Study:</strong> Systematically tested and compared different electrode/probe materials to minimize drift and speed up settling time.</li>
-      <li><strong>Empirical Calibration:</strong> Generated calibration curves across known reference solutions to improve accuracy when testing unknown competition samples.</li>
+      <li><strong>Probe &amp; Materials:</strong> Built with corrosion-resistant electrodes (graphite / 316 stainless-steel class) paired with a custom noise-hardened front-end to eliminate background interference during sensitive ppm readings.</li>
+      <li><strong>Challenges &amp; Troubleshooting:</strong> With a 5V rail, decoupling caps, ferrite core, op-amp buffer, and external high-resolution ADC in the chain, every stage had to be validated individually before adding the next &mdash; isolating ground loops, op-amp biasing, drift, and firmware challenges when reading stable voltages from the ORP probe.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Results</h2>
+    <ul>
+      <li><strong>Nearest 10 ppm accuracy</strong> across unknown <strong>0&ndash;5000 ppm NaCl</strong> competition samples &mdash; one of the best accuracies in the competition.</li>
+      <li><strong>2nd Place at Science Olympiad State</strong> (Detector Building).</li>
     </ul>
   </section>
 

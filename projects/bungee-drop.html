@@ -83,17 +83,31 @@
   </section>
 
   <section class="case-section">
-    <h2>Key Engineering Work</h2>
+    <h2>1. What</h2>
+    <p>A two-stage mechanical deployment rig built for Science Olympiad Bungee Drop to drop unknown payloads from <strong>100 g to 500 g</strong> and stop safely within <strong>1 cm</strong> of targets ranging from <strong>5 m to 10 m</strong>.</p>
+  </section>
+
+  <section class="case-section">
+    <h2>2. How</h2>
     <ul>
-      <li><strong>Deployment &amp; Arrest System:</strong> Designed and prototyped a deployment rig capable of safely arresting unknown variable-mass payloads at a target elevation with millimeter-level accuracy.</li>
-      <li><strong>Repeatability Across Loads:</strong> Iterated the stopping mechanism through repeated design-test-analyze cycles to reduce variance, eliminate overshoot, and maintain safety across the full load range.</li>
+      <li><strong>Material Selection (100+ Combinations Tested):</strong> Researched and tested hundreds of cord pairings before selecting <strong>paracord</strong> (virtually zero stretch under load for coarse height setting) coupled with <strong>balsa-aircraft flight rubber</strong> (high elongation, resilient elastic return after repeated drops).</li>
+      <li><strong>RStudio Nonlinear Modeling:</strong> Logged empirical drop trials across masses and heights and fit calibration curves in <strong>RStudio</strong> to generate a lookup log determining the exact cord length for any target/mass pair.</li>
+      <li><strong>Key Challenge:</strong> Modeling real-world elastic cord hysteresis, knot slip, and energy loss under repeated high-force drops while keeping the cord durable enough for full competition testing.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Results</h2>
+    <ul>
+      <li><strong>&plusmn;1 cm target accuracy</strong> across <strong>5 m &ndash; 10 m</strong> drop heights and <strong>100 g &ndash; 500 g</strong> variable payloads.</li>
+      <li><strong>4th Place at Science Olympiad State</strong> (Bungee Drop).</li>
     </ul>
   </section>
 
   <footer style="margin-top:44px;">
     <div class="foot-inner">
-      <a href="salinity-sensor.html">&larr; Prev: Salinity Sensing Platform</a>
-      <a href="barcode-scanner.html">Next: Barcode Scanner &amp; Order-Sheet PWA &rarr;</a>
+      <a href="barcode-scanner.html">&larr; Prev: Barcode Scanner &amp; Order-Sheet PWA</a>
+      <a href="../index.html">Back to All Projects &rarr;</a>
     </div>
   </footer>
 </main>

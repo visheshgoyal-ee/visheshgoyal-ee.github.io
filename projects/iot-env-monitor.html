@@ -67,11 +67,24 @@
   </section>
 
   <section class="case-section">
-    <h2>Build Breakdown</h2>
+    <h2>1. What</h2>
+    <p>An end-to-end room monitoring and power-saving node that repurposes salvaged temperature and humidity sensors on a <strong>Raspberry Pi Pico</strong>, adds an <strong>LED-based ambient light sensor</strong>, and relays live telemetry through a local Linux server to a custom Fire HD 10 tablet app.</p>
+  </section>
+
+  <section class="case-section">
+    <h2>2. How</h2>
     <ul>
-      <li><strong>Sensor Salvage &amp; Hardware Integration:</strong> Extracted separate temperature and humidity sensors from scrap devices, identified pinouts/wiring requirements, and mounted them to a Raspberry Pi Pico.</li>
-      <li><strong>Calibration &amp; Firmware:</strong> Wrote C++ firmware in Arduino IDE to sample raw sensor outputs and apply calibration offsets so displayed values accurately match ambient room conditions.</li>
-      <li><strong>Server Relay &amp; Live Display:</strong> Connected the node to a local Ubuntu Linux server (<span class="mono">:8095</span> REST API) relaying live readings to a custom Android tablet app (Amazon Fire HD 10) for real-time monitoring.</li>
+      <li><strong>Sensor Salvage &amp; Calibration:</strong> Extracted separate temperature and humidity sensors from scrap devices, wired them to a Raspberry Pi Pico (12-bit oversampled ADC), and calibrated outputs in C++ (Arduino IDE) to match ambient room conditions.</li>
+      <li><strong>LED-as-Light-Sensor Screen Automation:</strong> Repurposed an LED wired to the Pico (<span class="mono">GP16</span>/<span class="mono">GP17</span>) as a room light detector. When ambient light drops below the threshold (lights off), the server automatically turns off/sleeps all room screens to save power; when light rises above the threshold (someone enters), the screens wake back up.</li>
+      <li><strong>Server Relay &amp; Live Display:</strong> Connected the node to a local Ubuntu Linux server (<span class="mono">:8095</span> REST API) streaming live temperature, humidity, and light state to the custom Android tablet dashboard.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Results</h2>
+    <ul>
+      <li><strong>~5.5 s continuous polling</strong> for live room temperature (&deg;F/&deg;C) and relative humidity (%RH) with zero off-the-shelf smart-home hubs.</li>
+      <li><strong>Automated screen power-saving</strong> using hysteresis thresholds on the LED light sensor so passing shadows never falsely trigger sleep/wake transitions.</li>
     </ul>
   </section>
 
