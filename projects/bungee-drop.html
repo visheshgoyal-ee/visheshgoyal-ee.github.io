@@ -40,7 +40,7 @@
 
   <section class="case-section">
     <h2>Two-Stage Cord Architecture</h2>
-    <figure class="figure" style="padding:22px; background:#0F2342;">
+    <figure class="figure dark" style="padding:22px; background:#0F2342;">
       <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
         <!-- Drop Bar / Anchor -->
         <rect x="110" y="18" width="220" height="14" rx="4" fill="#94A3B8"/>
@@ -102,6 +102,22 @@
       <li><strong>&plusmn;1 cm target accuracy</strong> across <strong>5 m &ndash; 10 m</strong> drop heights and <strong>100 g &ndash; 500 g</strong> variable payloads.</li>
       <li><strong>4th Place at Science Olympiad State</strong> (Bungee Drop).</li>
     </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>RStudio Calibration Script (<span class="mono">bungee_calibration.R</span>)</h2>
+    <p>Fits the empirical stretch curve for balsa-aircraft flight rubber and generates a competition lookup table for exact paracord length across <strong>5.0&ndash;10.0 m</strong> and <strong>100&ndash;500 g</strong>:</p>
+    <pre class="code-block mono"><code>fit &lt;- lm(stretch_m ~ poly(mass_g, 2, raw = TRUE), data = trials)
+
+predict_paracord_m &lt;- function(target_m, mass_g, rubber_len_m = 1.00, rig_offset_m = 0.08) {
+  est_stretch &lt;- as.numeric(predict(fit, newdata = data.frame(mass_g = mass_g)))
+  round(target_m - rubber_len_m - est_stretch - rig_offset_m, 3)
+}</code></pre>
+    <p style="margin-top:8px;">
+      <a href="../assets/bungee/bungee_calibration.R" style="color:var(--accent);font-weight:600;">Download <span class="mono">bungee_calibration.R</span> &darr;</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/visheshgoyal-ee/bungee-drop-calibration" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">GitHub Repo &nearr;</a>
+    </p>
   </section>
 
   <footer style="margin-top:44px;">

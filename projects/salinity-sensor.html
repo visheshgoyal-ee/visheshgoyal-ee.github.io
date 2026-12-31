@@ -45,7 +45,7 @@
 
   <section class="case-section">
     <h2>2. How (Low-Noise Analog Front-End &amp; Probe)</h2>
-    <figure class="figure" style="padding:22px; background:#0F2342; margin:12px 0 18px;">
+    <figure class="figure dark" style="padding:22px; background:#0F2342; margin:12px 0 18px;">
       <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
         <!-- 5V Regulated Supply + Decoupling -->
         <rect x="20" y="16" width="160" height="44" rx="8" fill="#1E293B" stroke="#FBBF24" stroke-width="1.6"/>
@@ -107,6 +107,102 @@
       <li><strong>Probe &amp; Materials:</strong> Built with corrosion-resistant electrodes (graphite / 316 stainless-steel class) paired with a custom noise-hardened front-end to eliminate background interference during sensitive ppm readings.</li>
       <li><strong>Challenges &amp; Troubleshooting:</strong> With a 5V rail, decoupling caps, ferrite core, op-amp buffer, and external high-resolution ADC in the chain, every stage had to be validated individually before adding the next &mdash; isolating ground loops, op-amp biasing, drift, and firmware challenges when reading stable voltages from the ORP probe.</li>
     </ul>
+
+    <h3 style="font-size:15px; color:var(--navy); margin:20px 0 10px;">Wiring Schematic</h3>
+    <figure class="figure" style="padding:18px; background:#FFFFFF;">
+      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:'JetBrains Mono',monospace;">
+        <!-- +5V rail & GND rail -->
+        <line x1="40" y1="36" x2="860" y2="36" stroke="#DC2626" stroke-width="2.2"/>
+        <text x="40" y="26" font-size="11" font-weight="700" fill="#DC2626">+5V REGULATED</text>
+        <line x1="40" y1="286" x2="860" y2="286" stroke="#334155" stroke-width="2.2"/>
+        <text x="40" y="304" font-size="11" font-weight="700" fill="#334155">STAR GND</text>
+
+        <!-- Decoupling caps C1 (100uF) & C2 (0.1uF) -->
+        <line x1="110" y1="36" x2="110" y2="122" stroke="#0F172A" stroke-width="1.6"/>
+        <line x1="98" y1="122" x2="122" y2="122" stroke="#0F172A" stroke-width="2.4"/>
+        <line x1="98" y1="130" x2="122" y2="130" stroke="#0F172A" stroke-width="2.4"/>
+        <line x1="110" y1="130" x2="110" y2="286" stroke="#0F172A" stroke-width="1.6"/>
+        <text x="128" y="128" font-size="10" fill="#0F172A">C1 100uF</text>
+
+        <line x1="190" y1="36" x2="190" y2="122" stroke="#0F172A" stroke-width="1.6"/>
+        <line x1="178" y1="122" x2="202" y2="122" stroke="#0F172A" stroke-width="2.4"/>
+        <line x1="178" y1="130" x2="202" y2="130" stroke="#0F172A" stroke-width="2.4"/>
+        <line x1="190" y1="130" x2="190" y2="286" stroke="#0F172A" stroke-width="1.6"/>
+        <text x="206" y="128" font-size="10" fill="#0F172A">C2 0.1uF</text>
+
+        <!-- Probe J1 -->
+        <rect x="44" y="182" width="76" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="82" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">J1 PROBE</text>
+        <text x="82" y="222" text-anchor="middle" font-size="9" fill="#1E40AF">ORP + REF</text>
+        <line x1="120" y1="198" x2="262" y2="198" stroke="#0F172A" stroke-width="1.6"/>
+        <line x1="120" y1="224" x2="156" y2="224" stroke="#0F172A" stroke-width="1.6"/>
+        <line x1="156" y1="224" x2="156" y2="286" stroke="#0F172A" stroke-width="1.6"/>
+
+        <!-- Ferrite Bead FB1 -->
+        <rect x="262" y="188" width="44" height="20" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+        <text x="284" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">FB1</text>
+        <text x="284" y="180" text-anchor="middle" font-size="8.5" fill="#92400E">Ferrite</text>
+        <line x1="306" y1="198" x2="342" y2="198" stroke="#0F172A" stroke-width="1.6"/>
+
+        <!-- Op-Amp U1 (Buffer) -->
+        <polygon points="342,172 342,238 408,205" fill="#ECFDF5" stroke="#047857" stroke-width="1.8"/>
+        <text x="350" y="202" font-size="10" font-weight="700" fill="#065F46">+</text>
+        <text x="350" y="224" font-size="10" font-weight="700" fill="#065F46">&minus;</text>
+        <text x="374" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">U1 OP-AMP</text>
+        <!-- Feedback loop -->
+        <line x1="408" y1="205" x2="430" y2="205" stroke="#0F172A" stroke-width="1.6"/>
+        <path d="M420 205 V250 H334 V222 H342" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <!-- RC Low-Pass -->
+        <rect x="430" y="197" width="34" height="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+        <text x="447" y="190" text-anchor="middle" font-size="8.5" fill="#0F172A">R1 10k</text>
+        <line x1="464" y1="205" x2="504" y2="205" stroke="#0F172A" stroke-width="1.6"/>
+        <line x1="484" y1="205" x2="484" y2="242" stroke="#0F172A" stroke-width="1.4"/>
+        <line x1="474" y1="242" x2="494" y2="242" stroke="#0F172A" stroke-width="2"/>
+        <line x1="474" y1="249" x2="494" y2="249" stroke="#0F172A" stroke-width="2"/>
+        <line x1="484" y1="249" x2="484" y2="286" stroke="#0F172A" stroke-width="1.4"/>
+        <text x="498" y="250" font-size="8.5" fill="#0F172A">C3 1uF</text>
+
+        <!-- High-Res External ADC U2 -->
+        <rect x="504" y="148" width="110" height="106" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="559" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">U2 ADC</text>
+        <text x="559" y="187" text-anchor="middle" font-size="8.8" fill="#1E40AF">32-bit class</text>
+        <text x="514" y="209" font-size="8.5" fill="#0F172A">AIN+</text>
+        <text x="514" y="232" font-size="8.5" fill="#0F172A">AIN&minus;</text>
+        <text x="582" y="188" font-size="8.5" fill="#0F172A">SPI</text>
+        <line x1="559" y1="36" x2="559" y2="148" stroke="#DC2626" stroke-width="1.4"/>
+        <line x1="559" y1="254" x2="559" y2="286" stroke="#334155" stroke-width="1.4"/>
+
+        <!-- SPI bus to Arduino U3 -->
+        <line x1="614" y1="184" x2="660" y2="184" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="637" y="176" text-anchor="middle" font-size="8" fill="#1D4ED8">SCK/MISO</text>
+        <line x1="614" y1="204" x2="660" y2="204" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="637" y="218" text-anchor="middle" font-size="8" fill="#1D4ED8">MOSI/CS</text>
+
+        <!-- Arduino U3 -->
+        <rect x="660" y="140" width="114" height="114" rx="6" fill="#0F2342" stroke="#0F2342" stroke-width="1.8"/>
+        <text x="717" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">U3 ARDUINO</text>
+        <text x="717" y="185" text-anchor="middle" font-size="8.5" fill="#93C5FD">USB 9600</text>
+        <text x="748" y="206" font-size="8.5" fill="#E2E8F0">D9</text>
+        <text x="744" y="222" font-size="8.5" fill="#E2E8F0">D10</text>
+        <text x="744" y="238" font-size="8.5" fill="#E2E8F0">D11</text>
+        <line x1="717" y1="36" x2="717" y2="140" stroke="#DC2626" stroke-width="1.4"/>
+        <line x1="717" y1="254" x2="717" y2="286" stroke="#334155" stroke-width="1.4"/>
+
+        <!-- LEDs + 220 ohm resistors -->
+        <line x1="774" y1="203" x2="808" y2="203" stroke="#EF4444" stroke-width="1.6"/>
+        <circle cx="820" cy="203" r="6" fill="#EF4444"/>
+        <text x="836" y="207" font-size="9" fill="#0F172A">R (LOW)</text>
+
+        <line x1="774" y1="219" x2="808" y2="219" stroke="#22C55E" stroke-width="1.6"/>
+        <circle cx="820" cy="219" r="6" fill="#22C55E"/>
+        <text x="836" y="223" font-size="9" fill="#0F172A">G (MID)</text>
+
+        <line x1="774" y1="235" x2="808" y2="235" stroke="#3B82F6" stroke-width="1.6"/>
+        <circle cx="820" cy="235" r="6" fill="#3B82F6"/>
+        <text x="836" y="239" font-size="9" fill="#0F172A">B (HIGH)</text>
+      </svg>
+      <figcaption>Component-level wiring schematic showing 5V decoupling (<span class="mono">C1/C2</span>), ferrite EMI suppression (<span class="mono">FB1</span>), high-Z op-amp buffer (<span class="mono">U1</span>), RC low-pass (<span class="mono">R1/C3</span>), external high-res differential ADC (<span class="mono">U2</span>), Arduino SPI bus (<span class="mono">U3</span>), and R/G/B zone LEDs.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section">
