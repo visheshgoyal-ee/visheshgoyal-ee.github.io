@@ -75,6 +75,32 @@
     </ul>
   </section>
 
+  <section class="case-section">
+    <h2>Reconstructed Arduino Firmware (2024&ndash;2025 Rules)</h2>
+    <p><em>Note: The original competition sketch was lost; below is a reconstructed reference implementation matching the 2024&ndash;2025 Science Olympiad Detector Building rules (0&ndash;5000 ppm NaCl, voltage + ppm readout, 3 zone LEDs).</em></p>
+    <pre class="code-block mono"><code>const int PROBE_PIN = A0;  // Analog probe voltage divider input
+const int LED_RED = 9, LED_GREEN = 10, LED_BLUE = 11;
+const int SAMPLES = 32;
+
+float readVoltageAveraged() {
+  long sum = 0;
+  for (int i = 0; i &lt; SAMPLES; i++) { sum += analogRead(PROBE_PIN); delay(5); }
+  return ((float)sum / SAMPLES / 1023.0) * 5.0;
+}
+
+int voltageToPpm(float v) {
+  float ppm = (CAL_A * v * v) + (CAL_B * v) + CAL_C; // fit from measured standards
+  return (int)constrain(ppm, 0, 5000);
+}
+
+void updateZoneLeds(int ppm) {
+  digitalWrite(LED_RED,   ppm &lt;= LOW_MAX_PPM ? HIGH : LOW);
+  digitalWrite(LED_GREEN, ppm &gt; LOW_MAX_PPM &amp;&amp; ppm &lt;= MID_MAX_PPM ? HIGH : LOW);
+  digitalWrite(LED_BLUE,  ppm &gt; MID_MAX_PPM ? HIGH : LOW);
+}</code></pre>
+    <p style="margin-top:8px;"><a href="../assets/salinity/salinity_detector_reference.ino" style="color:var(--accent);font-weight:600;">Download full reference sketch (<span class="mono">.ino</span>) &darr;</a></p>
+  </section>
+
   <footer style="margin-top:44px;">
     <div class="foot-inner">
       <a href="micro-robot.html">&larr; Prev: Autonomous EV &amp; Micro-Robot</a>
