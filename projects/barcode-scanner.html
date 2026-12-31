@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale Barcode Scanner &amp; Order-Sheet PWA — Vishesh Goyal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Vishesh Goyal</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+
+  <header class="case-head">
+    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Full-Stack Web App &amp; Automation</div>
+    <h1>Wholesale Barcode Scanner &amp; Order-Sheet PWA</h1>
+    <p class="sub">
+      Mobile-first progressive web app (PWA) for live trade-show wholesale ordering &mdash; combining Code 128 barcode scanning, client-side business card OCR, offline queueing, a Google Apps Script backend, and automated PDF purchase order generation.
+    </p>
+    <div class="spec-strip">
+      <div class="spec-box"><div class="k">Frontend</div><div class="v">PWA &middot; JS &middot; Service Worker</div></div>
+      <div class="spec-box"><div class="k">Backend</div><div class="v">Google Apps Script &amp; Sheets</div></div>
+      <div class="spec-box"><div class="k">Features</div><div class="v">Code 128 &middot; Card OCR</div></div>
+      <div class="spec-box"><div class="k">Hosting</div><div class="v">Cloudflare Pages</div></div>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>System Architecture</h2>
+    <figure class="figure" style="padding:22px; background:#0F2342;">
+      <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
+          </marker>
+        </defs>
+        <rect x="6" y="20" width="174" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Phone Camera</text>
+        <text x="93" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Code 128 + Card OCR</text>
+        <line x1="184" y1="60" x2="216" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="218" y="20" width="180" height="80" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
+        <text x="308" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Offline-First PWA</text>
+        <text x="308" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Cloudflare Pages</text>
+        <line x1="402" y1="60" x2="434" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="436" y="20" width="180" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <text x="526" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Apps Script API</text>
+        <text x="526" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Google Sheets Sync</text>
+        <line x1="620" y1="60" x2="652" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="654" y="20" width="160" height="80" rx="12" fill="#2563EB"/>
+        <text x="734" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">PDF Order Sheet</text>
+        <text x="734" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Auto-Emailed PO</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="case-section">
+    <h2>Key Engineering Highlights</h2>
+    <ul>
+      <li><strong>Offline-Resilient Trade-Show UX:</strong> Built as an installable PWA with a service worker, local queueing, and automatic retry so orders are never lost on crowded venue Wi-Fi or LTE.</li>
+      <li><strong>Automated Barcode &amp; OCR Capture:</strong> Scans custom Code 128 product labels and runs client-side business card OCR to auto-populate customer email, phone, and shipping details.</li>
+      <li><strong>Structured Backend &amp; PDF PO Export:</strong> Syncs scanned size breakdowns (<span class="mono">XS&ndash;XXL</span>) to Google Sheets via Apps Script, aggregates totals automatically, and exports formatted customer purchase orders as PDFs with embedded product photos.</li>
+      <li><strong>Security &amp; Label Pipeline:</strong> Protected with script-property API token validation and paired with Python label-generation scripts for 50&times;30 mm thermal shipping/product stickers.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2>Links</h2>
+    <div class="link-row">
+      <a class="pill-link primary" href="https://montanaco-scanner.pages.dev" target="_blank" rel="noopener">Live Scanner App &nearr;</a>
+      <a class="pill-link" href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview" target="_blank" rel="noopener">GitHub Repository &nearr;</a>
+    </div>
+  </section>
+
+  <footer style="margin-top:44px;">
+    <div class="foot-inner">
+      <a href="bungee-drop.html">&larr; Prev: Variable-Payload Deployment System</a>
+      <a href="ftc-robotics.html">Next: FTC Robotics &amp; Rapid Prototyping &rarr;</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
