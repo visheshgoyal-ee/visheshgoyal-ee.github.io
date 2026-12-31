@@ -171,9 +171,9 @@ nav {
   height: 100%;
   background: var(--code-bg);
   color: var(--code-ink);
-  padding: 20px 24px;
-  font-size: 12px;
-  line-height: 1.55;
+  padding: 42px 20px 18px;
+  font-size: 11.2px;
+  line-height: 1.5;
   overflow: hidden;
   display: flex;
   flex-direction: column;
