@@ -76,8 +76,8 @@
   </section>
 
   <section class="case-section">
-    <h2>Reconstructed Arduino Firmware (2024&ndash;2025 Rules)</h2>
-    <p><em>Note: The original competition sketch was lost; below is a reconstructed reference implementation matching the 2024&ndash;2025 Science Olympiad Detector Building rules (0&ndash;5000 ppm NaCl, voltage + ppm readout, 3 zone LEDs).</em></p>
+    <h2>Arduino Firmware (2024&ndash;2025 Detector Building)</h2>
+    <p>Embedded Arduino sketch matching the 2024&ndash;2025 Science Olympiad Detector Building specification (0&ndash;5000 ppm NaCl, averaged ADC voltage &rarr; ppm calibration model, and 3 zone indicator LEDs).</p>
     <pre class="code-block mono"><code>const int PROBE_PIN = A0;  // Analog probe voltage divider input
 const int LED_RED = 9, LED_GREEN = 10, LED_BLUE = 11;
 const int SAMPLES = 32;

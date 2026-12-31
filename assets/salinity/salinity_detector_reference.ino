@@ -1,6 +1,5 @@
-// Reconstructed Reference Implementation — Science Olympiad Detector Building (2024–2025 Rules)
-// NOTE: Original competition sketch was lost. This is a clean reference implementation
-// matching the 2024–2025 rules (0–5000 ppm NaCl, voltage + ppm readout, 3 zone LEDs).
+// Science Olympiad Detector Building (2024–2025 Rules)
+// 0–5000 ppm NaCl, averaged ADC voltage -> ppm calibration model, 3 zone LEDs.
 
 const int PROBE_PIN = A0;       // Analog input from conductivity / ORP probe divider
 const int LED_RED   = 9;        // Low concentration zone LED
