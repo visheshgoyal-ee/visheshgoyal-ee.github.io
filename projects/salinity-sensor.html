@@ -196,11 +196,19 @@
         <line x1="520" y1="284" x2="896" y2="284" stroke="#7F1D1D" stroke-width="0.9"/>
         <line x1="744" y1="284" x2="744" y2="316" stroke="#7F1D1D" stroke-width="0.9"/>
         <text x="530" y="278" font-size="10.5" font-weight="700" fill="#0F172A">Salinity / ORP Detector (Baseline)</text>
-        <text x="530" y="302" font-size="8.5" fill="#475569">Author: Vishesh Goyal (Purdue EE '29)</text>
+        <text x="530" y="302" font-size="8.5" fill="#475569">Author: Vishesh Goyal</text>
         <text x="754" y="302" font-size="8.5" font-weight="700" fill="#B91C1C">Rev: 1.3</text>
       </svg>
       <figcaption>Initial barebones prototype (<span class="mono">Rev 1.3</span>): probe wired directly through a single <span class="mono">10k&Omega;</span> divider into Arduino's noisy internal 10-bit ADC &mdash; susceptible to EMI, USB rail noise, drift, and loading error.</figcaption>
     </figure>
+
+    <h3 style="font-size:15px; color:var(--navy); margin:20px 0 8px;">What Changed (Rev 1.3 &rarr; Rev 3.4)</h3>
+    <ul>
+      <li><strong>Power Protection &amp; Decoupling (<span class="mono">F1</span>, <span class="mono">D1</span>, <span class="mono">C1/C2</span>):</strong> Added a resettable <strong>PTC fuse (<span class="mono">F1</span>)</strong> against overcurrent/shorts, a <strong>Schottky diode (<span class="mono">D1</span>)</strong> for reverse-polarity protection, and bulk + ceramic decoupling (<strong><span class="mono">100&mu;F</span> / <span class="mono">0.1&mu;F</span></strong>) to strip USB rail ripple before it reaches analog sensing.</li>
+      <li><strong>ESD &amp; EMI Suppression (<span class="mono">D2</span>, <span class="mono">FB1</span>):</strong> Placed a <strong>TVS diode (<span class="mono">D2</span>)</strong> on the probe jack to clamp static spikes and a <strong>ferrite bead (<span class="mono">FB1</span>)</strong> to block high-frequency RF/switching noise on the long probe leads.</li>
+      <li><strong>Signal Conditioning (<span class="mono">U1</span>, <span class="mono">R1/C3</span>):</strong> Inserted a high-impedance <strong>op-amp buffer (<span class="mono">U1</span>)</strong> to eliminate probe loading and drift, followed by an <strong>RC anti-alias low-pass filter (<span class="mono">10k&Omega; / 1&mu;F</span>)</strong> to reject 60 Hz hum and high-frequency jitter.</li>
+      <li><strong>Precision Conversion &amp; Grounding (<span class="mono">U2</span>, Star GND):</strong> Replaced Arduino's noisy internal 10-bit ADC with a <strong>32-bit-class external differential ADC (<span class="mono">U2</span>)</strong> over SPI and tied analog/digital grounds at a single-point <strong>Star GND</strong>, enabling repeatable <strong>nearest-10 ppm</strong> accuracy.</li>
+    </ul>
 
     <h3 style="font-size:15px; color:var(--navy); margin:24px 0 10px;">Final Hardened Wiring Schematic (Rev 3.4)</h3>
     <figure class="figure" style="padding:14px; background:#FFFFFF;">
@@ -392,7 +400,7 @@
         <line x1="616" y1="432" x2="1016" y2="432" stroke="#7F1D1D" stroke-width="0.9"/>
         <line x1="860" y1="432" x2="860" y2="472" stroke="#7F1D1D" stroke-width="0.9"/>
         <text x="628" y="424" font-size="11" font-weight="700" fill="#0F172A">Low-Noise Salinity / ORP Detector</text>
-        <text x="628" y="449" font-size="8.5" fill="#475569">Author: Vishesh Goyal (Purdue EE '29)</text>
+        <text x="628" y="449" font-size="8.5" fill="#475569">Author: Vishesh Goyal</text>
         <text x="628" y="464" font-size="8" fill="#64748B">Sheet 1/1 &middot; Size: A4</text>
         <text x="872" y="449" font-size="8.5" font-weight="700" fill="#7F1D1D">Rev: 3.4</text>
         <text x="872" y="464" font-size="8" fill="#64748B">0&ndash;5000 ppm NaCl</text>
