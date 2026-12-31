@@ -108,7 +108,101 @@
       <li><strong>Challenges &amp; Troubleshooting:</strong> With a 5V rail, decoupling caps, ferrite core, op-amp buffer, and external high-resolution ADC in the chain, every stage had to be validated individually before adding the next &mdash; isolating ground loops, op-amp biasing, drift, and firmware challenges when reading stable voltages from the ORP probe.</li>
     </ul>
 
-    <h3 style="font-size:15px; color:var(--navy); margin:20px 0 10px;">Wiring Schematic</h3>
+    <h3 style="font-size:15px; color:var(--navy); margin:20px 0 10px;">Early Iteration &mdash; Barebones Schematic (Rev 1.3)</h3>
+    <figure class="figure" style="padding:14px; background:#FFFFFF;">
+      <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:'JetBrains Mono',monospace;">
+        <defs>
+          <pattern id="grid13" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="0.7"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="920" height="340" fill="#FFFFFF"/>
+        <rect x="16" y="16" width="888" height="308" fill="url(#grid13)" stroke="#7F1D1D" stroke-width="1.4"/>
+        <rect x="24" y="24" width="872" height="292" fill="none" stroke="#7F1D1D" stroke-width="0.9"/>
+
+        <!-- Simple 5V & GND -->
+        <line x1="60" y1="62" x2="620" y2="62" stroke="#DC2626" stroke-width="2"/>
+        <text x="64" y="53" font-size="10" font-weight="700" fill="#DC2626">+5V (USB, UNFILTERED)</text>
+        <line x1="60" y1="242" x2="820" y2="242" stroke="#15803D" stroke-width="2"/>
+        <text x="64" y="259" font-size="10" font-weight="700" fill="#15803D">GND</text>
+
+        <!-- J1 Probe directly into voltage divider -->
+        <rect x="64" y="128" width="70" height="68" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="1.8"/>
+        <text x="99" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">J1</text>
+        <text x="99" y="159" text-anchor="middle" font-size="9" font-weight="700" fill="#7F1D1D">ORP</text>
+        <text x="99" y="173" text-anchor="middle" font-size="8" fill="#7F1D1D">PROBE</text>
+        <line x1="134" y1="146" x2="178" y2="146" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="134" y1="178" x2="178" y2="178" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="178" y1="178" x2="178" y2="242" stroke="#15803D" stroke-width="1.8"/>
+        <circle cx="178" cy="242" r="3" fill="#15803D"/>
+
+        <!-- Simple pull-down resistor R_ref -->
+        <line x1="178" y1="146" x2="430" y2="146" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="292" y1="146" x2="292" y2="172" stroke="#15803D" stroke-width="1.5"/>
+        <circle cx="292" cy="146" r="3" fill="#15803D"/>
+        <path d="M292 172 L284 178 L300 186 L284 194 L300 202 L284 210 L292 216" fill="none" stroke="#0F172A" stroke-width="1.6"/>
+        <line x1="292" y1="216" x2="292" y2="242" stroke="#15803D" stroke-width="1.5"/>
+        <circle cx="292" cy="242" r="3" fill="#15803D"/>
+        <text x="312" y="198" font-size="9" fill="#0F172A">R_ref 10k</text>
+        <text x="312" y="136" font-size="8" fill="#B91C1C">(No EMI / ESD / Buffer)</text>
+
+        <!-- Arduino U1 (internal 10-bit ADC only) -->
+        <rect x="430" y="96" width="170" height="122" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="2"/>
+        <text x="515" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">U1 ARDUINO</text>
+        <text x="515" y="122" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7F1D1D">ATmega328P</text>
+        <text x="515" y="137" text-anchor="middle" font-size="8" fill="#475569">10-bit internal ADC</text>
+        <text x="438" y="149" font-size="8.5" fill="#0F172A">A0</text>
+        <text x="593" y="126" text-anchor="end" font-size="8" fill="#0F172A">D9</text>
+        <text x="593" y="158" text-anchor="end" font-size="8" fill="#0F172A">D8</text>
+        <text x="593" y="190" text-anchor="end" font-size="8" fill="#0F172A">D7</text>
+        <line x1="515" y1="62" x2="515" y2="96" stroke="#DC2626" stroke-width="1.5"/>
+        <circle cx="515" cy="62" r="3" fill="#DC2626"/>
+        <line x1="515" y1="218" x2="515" y2="242" stroke="#15803D" stroke-width="1.5"/>
+        <circle cx="515" cy="242" r="3" fill="#15803D"/>
+
+        <!-- Direct LEDs (no protection, basic 220 ohm) -->
+        <line x1="600" y1="123" x2="646" y2="123" stroke="#15803D" stroke-width="1.5"/>
+        <path d="M646 123 L651 117 L657 129 L663 117 L669 129 L674 123" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <text x="660" y="112" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
+        <line x1="674" y1="123" x2="710" y2="123" stroke="#15803D" stroke-width="1.5"/>
+        <polygon points="710,115 710,131 724,123" fill="#EF4444" stroke="#7F1D1D" stroke-width="1"/>
+        <line x1="724" y1="115" x2="724" y2="131" stroke="#7F1D1D" stroke-width="1.5"/>
+        <text x="717" y="109" text-anchor="middle" font-size="8" font-weight="700" fill="#B91C1C">LOW</text>
+        <line x1="724" y1="123" x2="820" y2="123" stroke="#15803D" stroke-width="1.3"/>
+        <line x1="820" y1="123" x2="820" y2="242" stroke="#15803D" stroke-width="1.3"/>
+
+        <line x1="600" y1="155" x2="646" y2="155" stroke="#15803D" stroke-width="1.5"/>
+        <path d="M646 155 L651 149 L657 161 L663 149 L669 161 L674 155" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <text x="660" y="144" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
+        <line x1="674" y1="155" x2="710" y2="155" stroke="#15803D" stroke-width="1.5"/>
+        <polygon points="710,147 710,163 724,155" fill="#22C55E" stroke="#14532D" stroke-width="1"/>
+        <line x1="724" y1="147" x2="724" y2="163" stroke="#14532D" stroke-width="1.5"/>
+        <text x="717" y="141" text-anchor="middle" font-size="8" font-weight="700" fill="#15803D">MID</text>
+        <line x1="724" y1="155" x2="820" y2="155" stroke="#15803D" stroke-width="1.3"/>
+        <circle cx="820" cy="155" r="2.6" fill="#15803D"/>
+
+        <line x1="600" y1="187" x2="646" y2="187" stroke="#15803D" stroke-width="1.5"/>
+        <path d="M646 187 L651 181 L657 193 L663 181 L669 193 L674 187" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <text x="660" y="176" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
+        <line x1="674" y1="187" x2="710" y2="187" stroke="#15803D" stroke-width="1.5"/>
+        <polygon points="710,179 710,195 724,187" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1"/>
+        <line x1="724" y1="179" x2="724" y2="195" stroke="#1E3A8A" stroke-width="1.5"/>
+        <text x="717" y="173" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">HIGH</text>
+        <line x1="724" y1="187" x2="820" y2="187" stroke="#15803D" stroke-width="1.3"/>
+        <circle cx="820" cy="187" r="2.6" fill="#15803D"/>
+
+        <!-- Title Block -->
+        <rect x="520" y="264" width="376" height="52" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="1.2"/>
+        <line x1="520" y1="284" x2="896" y2="284" stroke="#7F1D1D" stroke-width="0.9"/>
+        <line x1="744" y1="284" x2="744" y2="316" stroke="#7F1D1D" stroke-width="0.9"/>
+        <text x="530" y="278" font-size="10.5" font-weight="700" fill="#0F172A">Salinity / ORP Detector (Baseline)</text>
+        <text x="530" y="302" font-size="8.5" fill="#475569">Author: Vishesh Goyal (Purdue EE '29)</text>
+        <text x="754" y="302" font-size="8.5" font-weight="700" fill="#B91C1C">Rev: 1.3</text>
+      </svg>
+      <figcaption>Initial barebones prototype (<span class="mono">Rev 1.3</span>): probe wired directly through a single <span class="mono">10k&Omega;</span> divider into Arduino's noisy internal 10-bit ADC &mdash; susceptible to EMI, USB rail noise, drift, and loading error.</figcaption>
+    </figure>
+
+    <h3 style="font-size:15px; color:var(--navy); margin:24px 0 10px;">Final Hardened Wiring Schematic (Rev 3.4)</h3>
     <figure class="figure" style="padding:14px; background:#FFFFFF;">
       <svg viewBox="0 0 1040 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:'JetBrains Mono',monospace;">
         <defs>
