@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time IoT Environment Monitor — Vishesh Goyal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Vishesh Goyal</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+
+  <header class="case-head">
+    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Embedded IoT &amp; Telemetry</div>
+    <h1>Real-Time Room Environment Monitor</h1>
+    <p class="sub">
+      End-to-end hardware-to-app build repurposing salvaged temperature and humidity sensors on a Raspberry Pi Pico, streaming calibrated room readings through a local Linux server to a custom tablet app.
+    </p>
+    <div class="spec-strip">
+      <div class="spec-box"><div class="k">MCU</div><div class="v">Raspberry Pi Pico</div></div>
+      <div class="spec-box"><div class="k">Firmware</div><div class="v">C++ (Arduino IDE)</div></div>
+      <div class="spec-box"><div class="k">Backend</div><div class="v">Local Linux Server</div></div>
+      <div class="spec-box"><div class="k">Client</div><div class="v">Custom Tablet App</div></div>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>System Architecture</h2>
+    <figure class="figure" style="padding:20px; background:#0F2342;">
+      <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
+          </marker>
+        </defs>
+        <rect x="6" y="20" width="174" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Salvaged Sensors</text>
+        <text x="93" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Temp + Humidity</text>
+        <line x1="184" y1="60" x2="216" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="218" y="20" width="180" height="80" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
+        <text x="308" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Raspberry Pi Pico</text>
+        <text x="308" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">C++ &middot; Calibration</text>
+        <line x1="402" y1="60" x2="434" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="436" y="20" width="180" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <text x="526" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Local Linux Server</text>
+        <text x="526" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Telemetry Relay</text>
+        <line x1="620" y1="60" x2="652" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="654" y="20" width="160" height="80" rx="12" fill="#2563EB"/>
+        <text x="734" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Custom Tablet App</text>
+        <text x="734" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Real-Time Display</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="case-section">
+    <h2>Build Breakdown</h2>
+    <ul>
+      <li><strong>Sensor Salvage &amp; Hardware Integration:</strong> Extracted separate temperature and humidity sensors from scrap devices, identified pinouts/wiring requirements, and mounted them to a Raspberry Pi Pico.</li>
+      <li><strong>Calibration &amp; Firmware:</strong> Wrote C++ firmware in Arduino IDE to sample raw sensor outputs and apply calibration offsets so displayed values accurately match ambient room conditions.</li>
+      <li><strong>Server Relay &amp; Live Display:</strong> Connected the node to a local Linux server in the room to relay live readings to a custom tablet app running continuously for real-time monitoring.</li>
+    </ul>
+  </section>
+
+  <div class="slot-box">
+    <strong>Photos / code to add when you're back:</strong>
+    Drop into <span class="mono">Portfolio/assets/iot/</span>: (1) photo of the wired Pico + salvaged sensors, (2) screenshot or photo of the custom tablet app displaying live readings, and (3) the Pico <span class="mono">.ino</span> firmware file + calibration reference/error numbers if you have them.
+  </div>
+
+  <footer style="margin-top:44px;">
+    <div class="foot-inner">
+      <a href="micro-robot.html">&larr; Prev: Autonomous EV &amp; Micro-Robot</a>
+      <a href="salinity-sensor.html">Next: Salinity Sensing Platform &rarr;</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

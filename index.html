@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishesh Goyal — Hardware &amp; Embedded Portfolio</title>
+<meta name="description" content="Purdue B.S. Electrical Engineering (May 2029). Embedded systems, PCBs, wiring harnesses, PID controls, and robotics builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Vishesh Goyal</a>
+    <div class="nav-links">
+      <a href="#work">Projects</a>
+      <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:Goyal201@purdue.edu">Email</a>
+      <a class="nav-btn" href="Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="kicker">Purdue University &middot; B.S. Electrical Engineering (May 2029)</div>
+    <h1>I design, wire, and debug real hardware.</h1>
+    <p>
+      Embedded firmware, PCBs, low-voltage EV harnesses, and closed-loop robotics &mdash; 3.70 GPA (Semester Honors), Purdue Formula SAE Electric, and 2nd Place at Science Olympiad Nationals (Electric Vehicle).
+    </p>
+    <div class="link-row">
+      <a class="pill-link primary" href="#work">All 6 Projects</a>
+      <a class="pill-link" href="Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+      <a class="pill-link" href="Vishesh_Goyal_Project_Portfolio.pdf" target="_blank">Portfolio PDF</a>
+      <a class="pill-link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill-link" href="mailto:Goyal201@purdue.edu">Goyal201@purdue.edu</a>
+    </div>
+  </section>
+
+  <section id="work" class="gallery">
+    <!-- 1. FSAE PCB (REAL 3D KiCad Render) -->
+    <a class="work-card wide" href="projects/fsae-shutdown.html">
+      <div class="thumb">
+        <img class="contain" src="assets/fsae/fsae_pcb_iso.png" alt="3D KiCad PCB render of FSAE safety circuit board">
+        <span class="badge-corner">KiCad 3D Render + Schematic</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Purdue Formula SAE Electric (PF26) &middot; Aug 2026 &ndash; Present</div>
+        <h2>Low-Voltage Wiring Harnesses &amp; Latching Safety PCB</h2>
+        <p>Schematic capture, PCB layout, ngspice simulation, and Rapid Harness integration for an electric formula race car's shutdown &amp; safety system.</p>
+        <span class="open-link">Open PCB renders &amp; schematic &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 2. Micro-Robot (REAL EV.ino firmware preview) -->
+    <a class="work-card" href="projects/micro-robot.html">
+      <div class="thumb">
+        <div class="thumb-code mono">
+          <div class="dim">// EV.ino &mdash; interrupt-driven encoder stop &amp; active brake</div>
+          <div><span class="kw">void</span> <span class="fn">handleEncoderA</span>() { counter++; }</div>
+          <div><span class="kw">void</span> <span class="fn">moveBack</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="kw">for</span> (<span class="kw">int</span> x = <span class="num">215</span>; x &gt; <span class="num">50</span>; x--) {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;digitalWrite(IN1, LOW); digitalWrite(IN2, HIGH);</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;analogWrite(ENA, x); delay(<span class="num">7</span>);</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>}</div>
+          <div class="dim">// Empirically calibrated 7.00m &ndash; 10.00m table</div>
+        </div>
+        <span class="badge-corner">2nd Nationals &middot; EV.ino</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Embedded Controls &middot; Science Olympiad EV</div>
+        <h2>Autonomous Electric Vehicle &amp; Micro-Robot</h2>
+        <p>Interrupt-driven encoder tracking, active braking firmware, and empirical distance calibration achieving millimeter-level stops.</p>
+        <span class="open-link">View code &amp; calibration data &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 3. IoT Env Monitor -->
+    <a class="work-card" href="projects/iot-env-monitor.html">
+      <div class="thumb" style="background:#0F2342; padding:24px;">
+        <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
+            </marker>
+          </defs>
+          <rect x="6" y="24" width="112" height="72" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+          <text x="62" y="55" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Salvaged</text>
+          <text x="62" y="72" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="9.5">Temp + RH</text>
+          <line x1="120" y1="60" x2="146" y2="60" stroke="#60A5FA" stroke-width="2" marker-end="url(#a1)"/>
+          <rect x="148" y="24" width="122" height="72" rx="10" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
+          <text x="209" y="55" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">RPi Pico</text>
+          <text x="209" y="72" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5">C++ Firmware</text>
+          <line x1="272" y1="60" x2="298" y2="60" stroke="#60A5FA" stroke-width="2" marker-end="url(#a1)"/>
+          <rect x="300" y="24" width="118" height="72" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+          <text x="359" y="55" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Linux Server</text>
+          <text x="359" y="72" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="9.5">LAN Relay</text>
+          <line x1="420" y1="60" x2="446" y2="60" stroke="#60A5FA" stroke-width="2" marker-end="url(#a1)"/>
+          <rect x="448" y="24" width="106" height="72" rx="10" fill="#2563EB"/>
+          <text x="501" y="55" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Tablet App</text>
+          <text x="501" y="72" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5">Live UI</text>
+        </svg>
+        <span class="badge-corner soft">Photos Pending</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Embedded IoT &middot; Hardware-to-App Pipeline</div>
+        <h2>Real-Time Room Environment Monitor</h2>
+        <p>Salvaged temp/humidity sensors wired to a Raspberry Pi Pico, calibrated in C++, relayed over a Linux server to a custom tablet app.</p>
+        <span class="open-link">Open system write-up &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 4. Salinity Sensor -->
+    <a class="work-card" href="projects/salinity-sensor.html">
+      <div class="thumb" style="background:#102A43; padding:24px;">
+        <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#34D399"/>
+            </marker>
+          </defs>
+          <rect x="8" y="26" width="118" height="68" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+          <text x="67" y="56" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Probe</text>
+          <text x="67" y="73" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono,monospace" font-size="9.5">Conductivity</text>
+          <line x1="128" y1="60" x2="156" y2="60" stroke="#34D399" stroke-width="2" marker-end="url(#a2)"/>
+          <rect x="158" y="26" width="124" height="68" rx="10" fill="rgba(16,185,129,0.28)" stroke="#34D399"/>
+          <text x="220" y="56" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Arduino ADC</text>
+          <text x="220" y="73" text-anchor="middle" fill="#D1FAE5" font-family="JetBrains Mono,monospace" font-size="9.5">C/C++ DAQ</text>
+          <line x1="284" y1="60" x2="312" y2="60" stroke="#34D399" stroke-width="2" marker-end="url(#a2)"/>
+          <rect x="314" y="26" width="118" height="68" rx="10" fill="#059669"/>
+          <text x="373" y="56" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Calibration</text>
+          <text x="373" y="73" text-anchor="middle" fill="#ECFDF5" font-family="JetBrains Mono,monospace" font-size="9.5">Salinity ppm</text>
+        </svg>
+        <span class="badge-corner">2nd State</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Instrumentation &middot; Detector Building</div>
+        <h2>Embedded Salinity Sensing Platform</h2>
+        <p>Arduino C/C++ data acquisition platform benchmarking probe materials and calibration curves for unknown aqueous solutions.</p>
+        <span class="open-link">Open project page &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 5. Bungee Drop -->
+    <a class="work-card" href="projects/bungee-drop.html">
+      <div class="thumb" style="background:#1E293B; padding:24px;">
+        <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <line x1="60" y1="18" x2="380" y2="18" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <line x1="220" y1="18" x2="220" y2="62" stroke="#60A5FA" stroke-width="3" stroke-dasharray="5 4"/>
+          <rect x="194" y="62" width="52" height="32" rx="6" fill="#3B82F6"/>
+          <text x="220" y="82" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">MASS</text>
+          <line x1="90" y1="106" x2="350" y2="106" stroke="#34D399" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <text x="356" y="109" fill="#A7F3D0" font-family="JetBrains Mono,monospace" font-size="9.5">Target (mm)</text>
+        </svg>
+        <span class="badge-corner">4th State</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Mechanical Design &amp; Test &middot; Bungee Drop</div>
+        <h2>Variable-Payload Precision Deployment System</h2>
+        <p>Iterative deployment and stopping mechanism arresting variable-mass payloads at a target height with millimeter repeatability.</p>
+        <span class="open-link">Open project page &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 6. FTC Robotics & Rapid Prototyping -->
+    <a class="work-card wide" href="projects/ftc-robotics.html">
+      <div class="thumb" style="background:#0F172A; padding:28px;">
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;max-width:760px;">
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:18px 24px;text-align:center;">
+            <div class="mono" style="font-size:24px;font-weight:800;color:#60A5FA;">8</div>
+            <div style="font-size:11.5px;color:#CBD5E1;">Engineers Led</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:18px 24px;text-align:center;">
+            <div class="mono" style="font-size:24px;font-weight:800;color:#34D399;">3</div>
+            <div style="font-size:11.5px;color:#CBD5E1;">Seasons (2023&ndash;2026)</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:18px 24px;text-align:center;">
+            <div class="mono" style="font-size:18px;font-weight:800;color:#fff;">OnShape &middot; NX &middot; AutoCAD</div>
+            <div style="font-size:11.5px;color:#CBD5E1;">CAD &rarr; 3D Print (DFM) &rarr; Competition</div>
+          </div>
+        </div>
+        <span class="badge-corner soft">Photos Pending</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Lead Engineer &middot; FIRST Tech Challenge Robotics</div>
+        <h2>Robotics Subsystems &amp; Rapid Prototyping</h2>
+        <p>Coordinated mechanical and electrical design iterations, 3D printing/DFM fabrication, subsystem integration, and competition testing.</p>
+        <span class="open-link">Open leadership &amp; build page &rarr;</span>
+      </div>
+    </a>
+
+    <!-- KiCad Schematic Artifact -->
+    <a class="work-card wide" href="projects/fsae-shutdown.html#schematic">
+      <div class="thumb" style="background:#FFFFFF;">
+        <img class="contain" src="assets/fsae/goyal201onboarding.svg" alt="KiCad schematic for FSAE safety circuit">
+        <span class="badge-corner soft">Exported directly from KiCad 10</span>
+      </div>
+      <div class="work-body">
+        <div class="meta">Schematic Artifact &middot; KiCad</div>
+        <h2>FSAE Onboarding Circuit Schematic (Vector SVG)</h2>
+        <p>Full electrical schematic exported directly from the project `.kicad_sch` file &mdash; click to inspect top/3D PCB renders alongside it.</p>
+        <span class="open-link">Inspect full schematic &amp; PCB &rarr;</span>
+      </div>
+    </a>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div><strong>Vishesh Goyal</strong> &middot; Purdue B.S. EE (May 2029) &middot; West Lafayette, IN / Solon, OH</div>
+      <div style="display:flex; gap:16px;">
+        <a href="Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+        <a href="Vishesh_Goyal_Project_Portfolio.pdf" target="_blank">Portfolio PDF</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:Goyal201@purdue.edu">Email</a>
+      </div>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

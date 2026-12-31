@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous EV &amp; Micro-Robot — Vishesh Goyal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Vishesh Goyal</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+
+  <header class="case-head">
+    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Science Olympiad Electric Vehicle</div>
+    <h1>Autonomous Electric Vehicle &amp; Precision Micro-Robot</h1>
+    <p class="sub">
+      Closed-loop control and encoder-based stopping firmware built for competition Electric Vehicle events &mdash; earning <strong>2nd Place at Science Olympiad Nationals</strong> and 3rd Place at State.
+    </p>
+    <div class="spec-strip">
+      <div class="spec-box"><div class="k">Result</div><div class="v">2nd Nationals (EV)</div></div>
+      <div class="spec-box"><div class="k">Control Stack</div><div class="v">Interrupt Encoders &middot; PWM</div></div>
+      <div class="spec-box"><div class="k">Range Tested</div><div class="v">7.00 m &ndash; 10.00 m</div></div>
+      <div class="spec-box"><div class="k">Firmware</div><div class="v">Arduino C++ (<span class="mono">EV.ino</span>)</div></div>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>Firmware Excerpt (<span class="mono">EV.ino</span>)</h2>
+    <p>Real interrupt-driven quadrature encoder counting, ramped PWM acceleration to limit wheel slip, and active reverse braking when approaching the target count:</p>
+    <pre class="code-block mono"><code>#define IN1 7
+#define IN2 8
+#define ENA 5
+#define encA 2
+#define encB 3
+
+volatile long counter = 0;
+void handleEncoderA() { counter++; }
+void handleEncoderB() { counter++; }
+
+void moveForward() {
+  for (int x = 130; x &lt; 215; x++) {  // soft ramp to prevent slip
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
+    analogWrite(ENA, x);
+    delay(10);
+  }
+}
+
+void moveBack() {                     // active braking near target
+  for (int x = 215; x &gt; 50; x--) {
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, HIGH);
+    analogWrite(ENA, x);
+    delay(7);
+  }
+}
+
+void loop() {
+  // ... wait for start button, run moveForward() ...
+  if (counter &gt; target - 40) moveBack();
+  if (counter &gt; target) { moveStop(); started = false; }
+}</code></pre>
+  </section>
+
+  <section class="case-section">
+    <h2>Empirical Distance Calibration Data</h2>
+    <p>Logged directly inside <span class="mono">EV.ino</span> across 0.25 m increments from 7.00 m to 10.00 m (checkmarks indicate verified competition runs):</p>
+    <table class="data-table mono">
+      <thead>
+        <tr><th>Target Distance</th><th>Encoder / Timing Log</th><th>Adjusted Distance</th><th>Verified</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>7.00 m</td><td>7.23 / 254 / 16000</td><td>7.80 m</td><td>&#10003;</td></tr>
+        <tr><td>7.50 m</td><td>6.71 / 263 / 14200</td><td>8.30 m</td><td>&#10003;</td></tr>
+        <tr><td>8.00 m</td><td>6.80 / 285 / 18920</td><td>8.70 m</td><td>&#10003;</td></tr>
+        <tr><td>8.50 m</td><td>6.40 / 315 / 15860</td><td>9.20 m</td><td>&#10003;</td></tr>
+        <tr><td>9.00 m</td><td>6.23 / 345 / 16680</td><td>9.50 m</td><td>&#10003;</td></tr>
+        <tr><td>10.00 m</td><td>6.06 / 408 / 18500</td><td>10.00 m</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="slot-box">
+    <strong>Photos / video to add later:</strong> Drop a <strong>photo of the vehicle/robot</strong> and a <strong>5&ndash;10 second run video or GIF</strong> (plus the Raspberry Pi Python PID code if you want both builds shown side-by-side) into <span class="mono">Portfolio/assets/ev/</span>.
+  </div>
+
+  <footer style="margin-top:44px;">
+    <div class="foot-inner">
+      <a href="fsae-shutdown.html">&larr; Prev: FSAE Wiring &amp; PCB</a>
+      <a href="iot-env-monitor.html">Next: Room Environment Monitor &rarr;</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

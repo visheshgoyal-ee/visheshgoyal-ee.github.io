@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSAE Wiring Harnesses &amp; Safety PCB — Vishesh Goyal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Vishesh Goyal</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+
+  <header class="case-head">
+    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Purdue FSAE Electric (PF26)</div>
+    <h1>Low-Voltage Wiring Harnesses &amp; Safety Circuit PCB</h1>
+    <p class="sub">
+      Electrical subteam work covering schematic capture and PCB layout in KiCad, circuit simulation in ngspice, and vehicle wiring harness design in Rapid Harness for Purdue's electric formula race car.
+    </p>
+    <div class="spec-strip">
+      <div class="spec-box"><div class="k">Role</div><div class="v">Electrical Subteam</div></div>
+      <div class="spec-box"><div class="k">Timeline</div><div class="v">Aug 2026 &ndash; Present</div></div>
+      <div class="spec-box"><div class="k">PCB / Sim Tools</div><div class="v">KiCad &middot; ngspice</div></div>
+      <div class="spec-box"><div class="k">Harness Tool</div><div class="v">Rapid Harness</div></div>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>Real PCB Renders (KiCad 10)</h2>
+    <p>3D raytraced renders exported directly from <span class="mono">goyal201onboarding.kicad_pcb</span> showing component placement, through-hole headers, indicator LED, pushbutton reset, and routed copper traces.</p>
+    <div class="media-grid">
+      <figure class="figure">
+        <img src="../assets/fsae/fsae_pcb_iso.png" alt="Isometric 3D render of FSAE safety PCB">
+        <figcaption>Isometric 3D view &mdash; connectors, discrete transistor stage, SMD passives, LED &amp; tactile switch.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/fsae/fsae_pcb_top.png" alt="Top-down 3D render of FSAE safety PCB">
+        <figcaption>Top-down view &mdash; trace routing, silkscreen reference designators (<span class="mono">C1</span>, <span class="mono">J1</span>, <span class="mono">J5</span>), and board footprint layout.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="schematic" class="case-section">
+    <h2>Full Electrical Schematic</h2>
+    <p>Vector schematic exported directly from <span class="mono">goyal201onboarding.kicad_sch</span>. <a href="../assets/fsae/goyal201onboarding.svg" target="_blank" style="color:var(--accent);font-weight:600;">Open full-screen SVG &nearr;</a></p>
+    <figure class="figure" style="margin-top:14px;">
+      <img src="../assets/fsae/goyal201onboarding.svg" alt="Full KiCad electrical schematic">
+      <figcaption>Captured in KiCad 10 &mdash; click "Open full-screen SVG" above to zoom cleanly with zero pixelation.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section">
+    <h2>What I Worked On</h2>
+    <ul>
+      <li><strong>Wiring Harnesses (Rapid Harness):</strong> Designed, documented, and integrated low-voltage wiring harnesses across chassis subsystems for clean power and signal distribution.</li>
+      <li><strong>Safety &amp; Shutdown System:</strong> Captured and simulated fault-protection / latching shutdown circuitry in KiCad and ngspice to verify switching behavior and support FSAE rules compliance.</li>
+      <li><strong>Bench Bring-Up &amp; Integration:</strong> Collaborated with electrical and mechanical subteams on continuity checks, troubleshooting, and physical integration toward car readiness.</li>
+    </ul>
+  </section>
+
+  <div class="slot-box">
+    <strong>Photos / artifacts to add later (optional):</strong> Drop any non-confidential <strong>Rapid Harness diagram export</strong>, <strong>ngspice transient waveform screenshot</strong>, or <strong>bench/car harness photo</strong> into <span class="mono">Portfolio/assets/fsae/</span> and I'll embed them right here.
+  </div>
+
+  <footer style="margin-top:44px;">
+    <div class="foot-inner">
+      <a href="../index.html">&larr; All Projects</a>
+      <a href="micro-robot.html">Next: Autonomous EV &amp; Micro-Robot &rarr;</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

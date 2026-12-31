@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded Salinity Sensing Platform — Vishesh Goyal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Vishesh Goyal</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Projects</a>
+      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+
+  <header class="case-head">
+    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Science Olympiad Detector Building</div>
+    <h1>Embedded Salinity Sensing Platform</h1>
+    <p class="sub">
+      Arduino-based conductivity sensing and data acquisition system designed to measure salinity in unknown aqueous solutions &mdash; earning <strong>2nd Place at Science Olympiad State</strong>.
+    </p>
+    <div class="spec-strip">
+      <div class="spec-box"><div class="k">Result</div><div class="v">2nd Place State</div></div>
+      <div class="spec-box"><div class="k">Platform</div><div class="v">Arduino (C/C++)</div></div>
+      <div class="spec-box"><div class="k">Focus</div><div class="v">DAQ &amp; Calibration</div></div>
+      <div class="spec-box"><div class="k">Testing</div><div class="v">Probe Material Study</div></div>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>Measurement Pipeline</h2>
+    <figure class="figure" style="padding:20px; background:#0F2342;">
+      <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
+          </marker>
+        </defs>
+        <rect x="6" y="20" width="174" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Conductivity Probe</text>
+        <text x="93" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Unknown Solution</text>
+        <line x1="184" y1="60" x2="216" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="218" y="20" width="180" height="80" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
+        <text x="308" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Analog Front-End</text>
+        <text x="308" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Voltage Divider / ADC</text>
+        <line x1="402" y1="60" x2="434" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="436" y="20" width="180" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <text x="526" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Arduino C/C++</text>
+        <text x="526" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Calibration Curve</text>
+        <line x1="620" y1="60" x2="652" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
+        <rect x="654" y="20" width="160" height="80" rx="12" fill="#2563EB"/>
+        <text x="734" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Salinity Readout</text>
+        <text x="734" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Calibrated ppm</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="case-section">
+    <h2>Engineering Approach</h2>
+    <ul>
+      <li><strong>Embedded Data Acquisition:</strong> Built an Arduino C/C++ sensing pipeline to sample analog probe response and convert raw voltage readings into salinity values in real time.</li>
+      <li><strong>Probe Material Trade Study:</strong> Systematically tested and compared different electrode/probe materials to minimize drift and speed up settling time.</li>
+      <li><strong>Empirical Calibration:</strong> Generated calibration curves across known reference solutions to improve accuracy when testing unknown competition samples.</li>
+    </ul>
+  </section>
+
+  <div class="slot-box">
+    <strong>Photos / data to add later:</strong> Drop a build photo, calibration curve chart, and firmware file into <span class="mono">Portfolio/assets/salinity/</span>.
+  </div>
+
+  <footer style="margin-top:44px;">
+    <div class="foot-inner">
+      <a href="iot-env-monitor.html">&larr; Prev: Room Environment Monitor</a>
+      <a href="bungee-drop.html">Next: Variable-Payload Deployment System &rarr;</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
