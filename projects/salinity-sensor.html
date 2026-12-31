@@ -1,466 +1,394 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Embedded Salinity Sensing Platform — Vishesh Goyal</title>
-<meta name="description" content="Science Olympiad Detector Building (2nd State): Rev 1.3 to Rev 3.4 noise-hardened ORP/conductivity front-end achieving nearest 10 ppm accuracy.">
-<meta property="og:title" content="Embedded Salinity Sensing Platform — Vishesh Goyal">
-<meta property="og:description" content="Science Olympiad Detector Building (2nd State): Rev 1.3 to Rev 3.4 noise-hardened ORP/conductivity front-end achieving nearest 10 ppm accuracy.">
-<meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/salinity-sensor.html">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/fsae/fsae_pcb_iso.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3EVG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salinity Sensing Platform (NAU7802) — Vishesh Goyal</title>
+  <meta name="description" content="Low-noise Arduino conductivity sensing front-end comparing Rev 1.3 (10-bit ADC) to Rev 3.4 (MCP6002 buffer + Nuvoton NAU7802 24-bit I2C ADC)." />
+  <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/salinity-sensor.html" />
+  <meta property="og:title" content="Salinity Sensing Platform (NAU7802) — Vishesh Goyal" />
+  <meta property="og:description" content="Low-noise Arduino conductivity sensing front-end comparing Rev 1.3 (10-bit ADC) to Rev 3.4 (MCP6002 buffer + Nuvoton NAU7802 24-bit I2C ADC)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/salinity-sensor.html" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">Vishesh Goyal</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Projects</a>
-      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
-
-  <header class="case-head">
-    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Science Olympiad Detector Building</div>
-    <h1>Embedded Salinity Sensing Platform</h1>
-    <p class="sub">
-      Arduino-based conductivity sensing and data acquisition system designed to measure salinity in unknown aqueous solutions &mdash; earning <strong>2nd Place at Science Olympiad State</strong>.
-    </p>
-    <div class="spec-strip">
-      <div class="spec-box"><div class="k">Result</div><div class="v">2nd Place State</div></div>
-      <div class="spec-box"><div class="k">Platform</div><div class="v">Arduino (C/C++)</div></div>
-      <div class="spec-box"><div class="k">Focus</div><div class="v">DAQ &amp; Calibration</div></div>
-      <div class="spec-box"><div class="k">Testing</div><div class="v">Probe Material Study</div></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">Vishesh Goyal</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </nav>
     </div>
   </header>
+  
+  <main class="container">
+    <div class="case-hero">
+      <a href="../index.html">← Back to portfolio</a>
+      <span class="eyebrow" style="display:block; margin-top:12px;">Engineering Case Study · Science Olympiad Detector Building</span>
+      <h1>Low-Noise Salinity Sensing Platform (Rev 1.3 → Rev 3.4)</h1>
+      <p class="lead">
+        Precision Arduino-based conductivity sensing front-end measuring aqueous NaCl concentrations across
+        <strong>0–5000 ppm</strong> to the <strong>nearest 10 ppm</strong> — earning <strong>2nd Place at Science Olympiad State</strong>.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="k">Result</span><span class="v">2nd Place State</span></div>
+        <div class="meta-item"><span class="k">Analog Front-End</span><span class="v">MCP6002 + RC LPF (16 Hz)</span></div>
+        <div class="meta-item"><span class="k">External ADC</span><span class="v">Nuvoton NAU7802 (24-Bit I²C)</span></div>
+        <div class="meta-item"><span class="k">Accuracy</span><span class="v">Nearest 10 ppm (0–5000)</span></div>
+      </div>
+    </div>
 
-  <section class="case-section">
-    <h2>1. What</h2>
-    <p>A low-noise, Arduino-based ORP/conductivity sensing and data acquisition instrument built to measure sodium chloride (NaCl) concentration from <strong>0&ndash;5000 ppm</strong> &mdash; earning <strong>2nd Place at Science Olympiad State</strong>.</p>
-  </section>
+    <article class="prose">
+      <h2>1. Hardware Evolution (Rev 1.3 Baseline → Rev 3.4 Hardened)</h2>
+      <p>
+        A custom 2-lead corrosion-resistant probe (graphite / 316 stainless steel) sits in a voltage divider with one lead tied
+        to ground and the sensing node pulled up through a precision <code>10 kΩ</code> reference resistor. Rev 1.3 wired this
+        node straight into the Arduino Uno's 10-bit ADC (<code>A0</code>) off an unfiltered USB 5V rail—limiting resolution
+        (~4.89 mV/LSB) and exposing readings to USB ripple, 60 Hz hum, and probe loading drift.
+      </p>
 
-  <section class="case-section">
-    <h2>2. How (Low-Noise Analog Front-End &amp; Probe)</h2>
-    <figure class="figure dark" style="padding:22px; background:#0F2342; margin:12px 0 18px;">
-      <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-        <!-- 5V Regulated Supply + Decoupling -->
-        <rect x="20" y="16" width="160" height="44" rx="8" fill="#1E293B" stroke="#FBBF24" stroke-width="1.6"/>
-        <text x="100" y="35" text-anchor="middle" fill="#FDE68A" font-family="Inter,sans-serif" font-size="11" font-weight="700">5V Regulated Rail</text>
-        <text x="100" y="50" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9">Bulk + 0.1uF Decoupling</text>
+      <figure class="figure">
+        <img src="../assets/salinity_rev1_3_schematic.png" alt="Rev 1.3 baseline salinity detector schematic using Arduino 10-bit ADC A0" />
+        <figcaption><strong>Rev 1.3 Baseline Schematic:</strong> Direct 10 kΩ divider into Arduino <code>A0</code> (10-bit internal ADC) with Zone LEDs on <code>D7 / D8 / D9</code>. <a href="../assets/salinity_rev1_3_schematic.svg" target="_blank">Open SVG ↗</a></figcaption>
+      </figure>
 
-        <!-- Probe Beaker -->
-        <rect x="20" y="80" width="128" height="114" rx="8" fill="rgba(56,189,248,0.12)" stroke="#93C5FD" stroke-width="2"/>
-        <rect x="24" y="116" width="120" height="74" rx="4" fill="rgba(56,189,248,0.28)"/>
-        <line x1="62" y1="68" x2="62" y2="152" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
-        <line x1="106" y1="68" x2="106" y2="152" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
-        <text x="84" y="176" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">NaCl 0-5000 ppm</text>
-        <text x="84" y="214" text-anchor="middle" fill="#E2E8F0" font-family="Inter,sans-serif" font-size="11" font-weight="700">ORP Probe (Graphite / SS)</text>
+      <h3>What Changed in Rev 3.4 (Noise-Hardened Architecture)</h3>
+      <ul>
+        <li><strong>Power Input Protection &amp; Decoupling (<code>F1</code>, <code>D1</code>, <code>C1/C2</code>):</strong> Resettable 500 mA PTC fuse, 1N5819 reverse-polarity Schottky diode, and <code>100 µF + 0.1 µF</code> rail decoupling.</li>
+        <li><strong>Ratiometric Excitation (<code>AVDD_3V0 → R_ref</code>):</strong> Powered the <code>10 kΩ (0.1%)</code> reference resistor from the <strong>NAU7802's internal 3.0 V LDO (<code>AVDD</code>)</strong> so reference drift cancels ratiometrically.</li>
+        <li><strong>ESD/EMI &amp; High-Z Signal Conditioning (<code>D2</code>, <code>FB1</code>, <code>U1A</code>, <code>R1/C3</code>):</strong> Probe-jack TVS clamp (<code>PESD5V0</code>), ferrite bead (<code>600 Ω @ 100 MHz</code>), explicit-rail <strong>MCP6002</strong> rail-to-rail CMOS unity-gain buffer (with local <code>0.1 µF</code> bypass <code>C4</code>), and RC anti-alias LPF (<code>10 kΩ / 1 µF</code>, <code>f_c ≈ 15.9 Hz</code>).</li>
+        <li><strong>24-Bit ΔΣ Conversion Over I²C (<code>U2: Nuvoton NAU7802</code>):</strong> Configured at <code>PGA = 1×</code>, <code>10 SPS</code> (simultaneous <strong>−90 dB 50/60 Hz mains rejection</strong>), streaming signed 24-bit conversions (returned as <code>int32_t</code>) over <code>I²C (0x2A)</code> on <code>A4/A5</code> with <code>4.7 kΩ</code> pull-ups and single-point <strong>Star GND</strong> — leaving <code>D7/D8/D9</code> completely conflict-free for Zone LEDs.</li>
+      </ul>
 
-        <!-- Ferrite Core EMI Filter -->
-        <line x1="150" y1="132" x2="180" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
-        <rect x="182" y="96" width="108" height="72" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="236" y="124" text-anchor="middle" fill="#FDE68A" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Ferrite Core</text>
-        <text x="236" y="142" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9.5">EMI / RF Filter</text>
-        <text x="236" y="157" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="8.5">+ Star Ground</text>
+      <figure class="figure">
+        <img src="../assets/salinity_rev3_4_schematic.png" alt="Rev 3.4 hardened salinity sensing front-end schematic with MCP6002 buffer and Nuvoton NAU7802 24-bit I2C ADC" />
+        <figcaption><strong>Rev 3.4 Hardened Schematic:</strong> Full power protection, ratiometric <code>AVDD_3V0</code> divider, ESD/EMI front-end, <code>MCP6002</code> buffer, <code>NAU7802</code> 24-bit I²C ADC (<code>A4/A5</code>), and conflict-free <code>D7/D8/D9</code> zone LEDs. <a href="../assets/salinity_rev3_4_schematic.svg" target="_blank">Open SVG ↗</a></figcaption>
+      </figure>
 
-        <!-- Op-Amp Buffer / Conditioning -->
-        <line x1="292" y1="132" x2="322" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
-        <rect x="324" y="96" width="122" height="72" rx="10" fill="#1E293B" stroke="#34D399" stroke-width="1.8"/>
-        <text x="385" y="124" text-anchor="middle" fill="#A7F3D0" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">Op-Amp Stage</text>
-        <text x="385" y="142" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="9.5">High-Z Buffer</text>
-        <text x="385" y="157" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="8.5">+ RC Low-Pass</text>
+      <h2>2. Firmware Comparison (Rev 1.3 Baseline vs. Rev 3.4 NAU7802)</h2>
+      <p>Both sketches match their respective schematics pin-for-pin (<code>D7/D8/D9</code> Zone LEDs, zero bus collisions).</p>
+      <div class="code-tabs">
+        <a class="btn btn-primary" href="../code/salinity_rev3_4_nau7802.ino" download>Download Rev 3.4 (NAU7802 .ino) ↓</a>
+        <a class="btn" href="../code/salinity_rev1_3_baseline.ino" download>Download Rev 1.3 (Baseline .ino) ↓</a>
+        <a class="btn" href="https://github.com/visheshgoyal-ee/salinity-detector" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
 
-        <!-- High-Res External ADC -->
-        <line x1="448" y1="132" x2="478" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
-        <rect x="480" y="96" width="120" height="72" rx="10" fill="rgba(37,99,235,0.45)" stroke="#60A5FA" stroke-width="1.8"/>
-        <text x="540" y="124" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">32-Bit ADC</text>
-        <text x="540" y="142" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9.5">High-Res Class</text>
-        <text x="540" y="157" text-anchor="middle" fill="#BFDBFE" font-family="JetBrains Mono,monospace" font-size="8.5">Differential In</text>
+      <h3>Rev 3.4 Firmware — Nuvoton NAU7802 24-Bit I²C ADC (<code>salinity_rev3_4_nau7802.ino</code>)</h3>
+      <pre><code>/*
+ * Salinity Sensing Platform — Rev 3.4 (Noise-Hardened NAU7802 24-Bit Front-End)
+ * Author: Vishesh Goyal | Science Olympiad Detector Building (2nd Place State)
+ *
+ * Hardware Match (Rev 3.4 Schematic):
+ *   - Power: 5V_IN -&gt; F1 (500mA PTC) -&gt; D1 (1N5819 Schottky) -&gt; C1/C2 -&gt; +5V_REG
+ *   - Probe Excitation (Ratiometric): NAU7802 AVDD (3.0V LDO) -&gt; R_ref (10k 0.1%) -&gt; Probe -&gt; STAR GND
+ *   - Protection &amp; Conditioning: D2 (PESD5V0 TVS) -&gt; FB1 (600R@100MHz) -&gt; U1A (MCP6002 buffer) -&gt; RC LPF (10k/1uF, fc=15.9Hz)
+ *   - External ADC: U2 Nuvoton NAU7802 (24-bit Delta-Sigma, I2C addr 0x2A, returns signed int32_t)
+ *       SDA -&gt; A4, SCL -&gt; A5 (4.7k pull-ups), DRDY -&gt; D2
+ *       VIN1P &lt;- RC Filter Out, VIN1N &lt;- STAR GND (Single-ended, PGA=1x, 10 SPS for -90 dB 50/60 Hz rejection)
+ *   - Zone Indicator LEDs (Zero pin conflict with I2C):
+ *       D7 = LED_LOW  (Red)
+ *       D8 = LED_MID  (Green)
+ *       D9 = LED_HIGH (Blue)
+ */
 
-        <!-- Arduino MCU -->
-        <line x1="602" y1="132" x2="632" y2="132" stroke="#60A5FA" stroke-width="2.2"/>
-        <rect x="634" y="88" width="122" height="88" rx="10" fill="rgba(37,99,235,0.35)" stroke="#93C5FD" stroke-width="1.8"/>
-        <text x="695" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="12" font-weight="800">Arduino MCU</text>
-        <text x="695" y="136" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9">32x Oversample</text>
-        <text x="695" y="151" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="9">V &rarr; ppm Fit</text>
-        <text x="695" y="166" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="8.5">9600 baud Serial</text>
+#include &lt;Arduino.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_NAU7802.h&gt;
 
-        <!-- Outputs -->
-        <line x1="758" y1="112" x2="782" y2="112" stroke="#60A5FA" stroke-width="2"/>
-        <rect x="784" y="86" width="82" height="44" rx="8" fill="#1E293B" stroke="#93C5FD" stroke-width="1.4"/>
-        <text x="825" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="10" font-weight="700">Display</text>
-        <text x="825" y="120" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="8.5">V + ppm</text>
+// ---- Pin Map (Matches Rev 3.4 Schematic) ----
+constexpr uint8_t PIN_NAU_DRDY = 2;
+constexpr uint8_t PIN_LED_LOW  = 7;   // Red
+constexpr uint8_t PIN_LED_MID  = 8;   // Green
+constexpr uint8_t PIN_LED_HIGH = 9;   // Blue
 
-        <line x1="758" y1="152" x2="782" y2="152" stroke="#34D399" stroke-width="2"/>
-        <rect x="784" y="138" width="82" height="38" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.4"/>
-        <circle cx="804" cy="157" r="7" fill="#EF4444"/>
-        <circle cx="825" cy="157" r="7" fill="#22C55E"/>
-        <circle cx="846" cy="157" r="7" fill="#3B82F6"/>
-      </svg>
-      <figcaption>Low-noise analog front-end: 5V regulated supply with decoupling, ferrite core EMI suppression, high-Z op-amp conditioning, high-resolution differential ADC, and Arduino readout with R/G/B zone LEDs.</figcaption>
-    </figure>
-    <ul>
-      <li><strong>Probe &amp; Materials:</strong> Built with corrosion-resistant electrodes (graphite / 316 stainless-steel class) paired with a custom noise-hardened front-end to eliminate background interference during sensitive ppm readings.</li>
-      <li><strong>Challenges &amp; Troubleshooting:</strong> With a 5V rail, decoupling caps, ferrite core, op-amp buffer, and external high-resolution ADC in the chain, every stage had to be validated individually before adding the next &mdash; isolating ground loops, op-amp biasing, drift, and firmware challenges when reading stable voltages from the ORP probe.</li>
-    </ul>
+// ---- NAU7802 Full-Scale Conversion Constants ----
+// Single-ended input on VIN1P (0..AVDD) with VIN1N = AVSS (0V), PGA = 1x.
+// 24-bit signed two&#x27;s complement range: [-2^23, +2^23 - 1] -&gt; full-scale positive = 8388607 counts.
+// Note: Full-scale differential input at PGA=1 is +/- 0.5 * AVDD (~ +/-1.5V) or calibrated against reference;
+// scale V_FS_CALIBRATED during bench 2-point calibration with a precision multimeter.
+constexpr float   AVDD_NOMINAL_V   = 3.000f;
+constexpr float   ADC_FULL_SCALE_V = 1.500f;       // +/-0.5 * AVDD at PGA=1x
+constexpr float   ADC_MAX_COUNTS   = 8388607.0f;   // 2^23 - 1
+constexpr uint8_t BURST_SAMPLES    = 16;
+constexpr uint8_t TRIM_EACH_SIDE   = 3;            // Discard 3 lowest + 3 highest (trimmed mean)
+constexpr uint16_t DRDY_TIMEOUT_MS = 300;
 
-    <h3 style="font-size:15px; color:var(--navy); margin:20px 0 10px;">Early Iteration &mdash; Barebones Schematic (Rev 1.3)</h3>
-    <figure class="figure" style="padding:14px; background:#FFFFFF;">
-      <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:'JetBrains Mono',monospace;">
-        <defs>
-          <pattern id="grid13" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="0.7"/>
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="920" height="340" fill="#FFFFFF"/>
-        <rect x="16" y="16" width="888" height="308" fill="url(#grid13)" stroke="#7F1D1D" stroke-width="1.4"/>
-        <rect x="24" y="24" width="872" height="292" fill="none" stroke="#7F1D1D" stroke-width="0.9"/>
+// ---- Empirical Calibration: ppm = A*V^2 + B*V + C (0–5000 ppm NaCl) ----
+// Fit these coefficients from &gt;=6 known NaCl standards (0, 500, 1000, 2000, 3500, 5000 ppm).
+constexpr float CAL_A =  210.4f;
+constexpr float CAL_B = -1820.5f;
+constexpr float CAL_C =  5180.0f;
 
-        <!-- Simple 5V & GND -->
-        <line x1="60" y1="62" x2="620" y2="62" stroke="#DC2626" stroke-width="2"/>
-        <text x="64" y="53" font-size="10" font-weight="700" fill="#DC2626">+5V (USB, UNFILTERED)</text>
-        <line x1="60" y1="242" x2="820" y2="242" stroke="#15803D" stroke-width="2"/>
-        <text x="64" y="259" font-size="10" font-weight="700" fill="#15803D">GND</text>
+// ---- Zone Thresholds with Hysteresis (Prevents LED Flicker at Boundaries) ----
+constexpr int LOW_MAX_PPM  = 1500;
+constexpr int MID_MAX_PPM  = 3500;
+constexpr int HYST_PPM     = 20;
 
-        <!-- J1 Probe directly into voltage divider -->
-        <rect x="64" y="128" width="70" height="68" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="1.8"/>
-        <text x="99" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">J1</text>
-        <text x="99" y="159" text-anchor="middle" font-size="9" font-weight="700" fill="#7F1D1D">ORP</text>
-        <text x="99" y="173" text-anchor="middle" font-size="8" fill="#7F1D1D">PROBE</text>
-        <line x1="134" y1="146" x2="178" y2="146" stroke="#15803D" stroke-width="1.8"/>
-        <line x1="134" y1="178" x2="178" y2="178" stroke="#15803D" stroke-width="1.8"/>
-        <line x1="178" y1="178" x2="178" y2="242" stroke="#15803D" stroke-width="1.8"/>
-        <circle cx="178" cy="242" r="3" fill="#15803D"/>
+enum SalinityZone : uint8_t { ZONE_LOW = 0, ZONE_MID = 1, ZONE_HIGH = 2 };
+SalinityZone currentZone = ZONE_LOW;
 
-        <!-- Simple pull-down resistor R_ref -->
-        <line x1="178" y1="146" x2="430" y2="146" stroke="#15803D" stroke-width="1.8"/>
-        <line x1="292" y1="146" x2="292" y2="172" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="292" cy="146" r="3" fill="#15803D"/>
-        <path d="M292 172 L284 178 L300 186 L284 194 L300 202 L284 210 L292 216" fill="none" stroke="#0F172A" stroke-width="1.6"/>
-        <line x1="292" y1="216" x2="292" y2="242" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="292" cy="242" r="3" fill="#15803D"/>
-        <text x="312" y="198" font-size="9" fill="#0F172A">R_ref 10k</text>
-        <text x="312" y="136" font-size="8" fill="#B91C1C">(No EMI / ESD / Buffer)</text>
+Adafruit_NAU7802 nau;
 
-        <!-- Arduino U1 (internal 10-bit ADC only) -->
-        <rect x="430" y="96" width="170" height="122" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="2"/>
-        <text x="515" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">U1 ARDUINO</text>
-        <text x="515" y="122" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7F1D1D">ATmega328P</text>
-        <text x="515" y="137" text-anchor="middle" font-size="8" fill="#475569">10-bit internal ADC</text>
-        <text x="438" y="149" font-size="8.5" fill="#0F172A">A0</text>
-        <text x="593" y="126" text-anchor="end" font-size="8" fill="#0F172A">D9</text>
-        <text x="593" y="158" text-anchor="end" font-size="8" fill="#0F172A">D8</text>
-        <text x="593" y="190" text-anchor="end" font-size="8" fill="#0F172A">D7</text>
-        <line x1="515" y1="62" x2="515" y2="96" stroke="#DC2626" stroke-width="1.5"/>
-        <circle cx="515" cy="62" r="3" fill="#DC2626"/>
-        <line x1="515" y1="218" x2="515" y2="242" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="515" cy="242" r="3" fill="#15803D"/>
+void sortInt32(int32_t *arr, uint8_t n) {
+  for (uint8_t i = 1; i &lt; n; i++) {
+    int32_t key = arr[i];
+    int8_t j = i - 1;
+    while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = key;
+  }
+}
 
-        <!-- Direct LEDs (no protection, basic 220 ohm) -->
-        <line x1="600" y1="123" x2="646" y2="123" stroke="#15803D" stroke-width="1.5"/>
-        <path d="M646 123 L651 117 L657 129 L663 117 L669 129 L674 123" fill="none" stroke="#0F172A" stroke-width="1.4"/>
-        <text x="660" y="112" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
-        <line x1="674" y1="123" x2="710" y2="123" stroke="#15803D" stroke-width="1.5"/>
-        <polygon points="710,115 710,131 724,123" fill="#EF4444" stroke="#7F1D1D" stroke-width="1"/>
-        <line x1="724" y1="115" x2="724" y2="131" stroke="#7F1D1D" stroke-width="1.5"/>
-        <text x="717" y="109" text-anchor="middle" font-size="8" font-weight="700" fill="#B91C1C">LOW</text>
-        <line x1="724" y1="123" x2="820" y2="123" stroke="#15803D" stroke-width="1.3"/>
-        <line x1="820" y1="123" x2="820" y2="242" stroke="#15803D" stroke-width="1.3"/>
+bool readSampleTimeout(int32_t &amp;outRaw) {
+  uint32_t t0 = millis();
+  while (!nau.available()) {
+    if (millis() - t0 &gt; DRDY_TIMEOUT_MS) {
+      return false;
+    }
+    delay(1);
+  }
+  outRaw = nau.read();
+  return true;
+}
 
-        <line x1="600" y1="155" x2="646" y2="155" stroke="#15803D" stroke-width="1.5"/>
-        <path d="M646 155 L651 149 L657 161 L663 149 L669 161 L674 155" fill="none" stroke="#0F172A" stroke-width="1.4"/>
-        <text x="660" y="144" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
-        <line x1="674" y1="155" x2="710" y2="155" stroke="#15803D" stroke-width="1.5"/>
-        <polygon points="710,147 710,163 724,155" fill="#22C55E" stroke="#14532D" stroke-width="1"/>
-        <line x1="724" y1="147" x2="724" y2="163" stroke="#14532D" stroke-width="1.5"/>
-        <text x="717" y="141" text-anchor="middle" font-size="8" font-weight="700" fill="#15803D">MID</text>
-        <line x1="724" y1="155" x2="820" y2="155" stroke="#15803D" stroke-width="1.3"/>
-        <circle cx="820" cy="155" r="2.6" fill="#15803D"/>
+bool readTrimmedMeanRaw(int32_t &amp;meanRaw) {
+  int32_t buf[BURST_SAMPLES];
+  for (uint8_t i = 0; i &lt; BURST_SAMPLES; i++) {
+    if (!readSampleTimeout(buf[i])) {
+      return false;
+    }
+  }
+  sortInt32(buf, BURST_SAMPLES);
 
-        <line x1="600" y1="187" x2="646" y2="187" stroke="#15803D" stroke-width="1.5"/>
-        <path d="M646 187 L651 181 L657 193 L663 181 L669 193 L674 187" fill="none" stroke="#0F172A" stroke-width="1.4"/>
-        <text x="660" y="176" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
-        <line x1="674" y1="187" x2="710" y2="187" stroke="#15803D" stroke-width="1.5"/>
-        <polygon points="710,179 710,195 724,187" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1"/>
-        <line x1="724" y1="179" x2="724" y2="195" stroke="#1E3A8A" stroke-width="1.5"/>
-        <text x="717" y="173" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">HIGH</text>
-        <line x1="724" y1="187" x2="820" y2="187" stroke="#15803D" stroke-width="1.3"/>
-        <circle cx="820" cy="187" r="2.6" fill="#15803D"/>
+  int64_t sum = 0;
+  uint8_t kept = 0;
+  for (uint8_t i = TRIM_EACH_SIDE; i &lt; (BURST_SAMPLES - TRIM_EACH_SIDE); i++) {
+    sum += buf[i];
+    kept++;
+  }
+  meanRaw = static_cast&lt;int32_t&gt;(sum / kept);
+  return true;
+}
 
-        <!-- Title Block -->
-        <rect x="520" y="264" width="376" height="52" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="1.2"/>
-        <line x1="520" y1="284" x2="896" y2="284" stroke="#7F1D1D" stroke-width="0.9"/>
-        <line x1="744" y1="284" x2="744" y2="316" stroke="#7F1D1D" stroke-width="0.9"/>
-        <text x="530" y="278" font-size="10.5" font-weight="700" fill="#0F172A">Salinity / ORP Detector (Baseline)</text>
-        <text x="530" y="302" font-size="8.5" fill="#475569">Author: Vishesh Goyal</text>
-        <text x="754" y="302" font-size="8.5" font-weight="700" fill="#B91C1C">Rev: 1.3</text>
-      </svg>
-      <figcaption>Initial barebones prototype (<span class="mono">Rev 1.3</span>): probe wired directly through a single <span class="mono">10k&Omega;</span> divider into Arduino's noisy internal 10-bit ADC &mdash; susceptible to EMI, USB rail noise, drift, and loading error.</figcaption>
-    </figure>
-
-    <h3 style="font-size:15px; color:var(--navy); margin:20px 0 8px;">What Changed (Rev 1.3 &rarr; Rev 3.4)</h3>
-    <ul>
-      <li><strong>Power Protection &amp; Decoupling (<span class="mono">F1</span>, <span class="mono">D1</span>, <span class="mono">C1/C2</span>):</strong> Added a resettable <strong>PTC fuse (<span class="mono">F1</span>)</strong> against overcurrent/shorts, a <strong>Schottky diode (<span class="mono">D1</span>)</strong> for reverse-polarity protection, and bulk + ceramic decoupling (<strong><span class="mono">100&mu;F</span> / <span class="mono">0.1&mu;F</span></strong>) to strip USB rail ripple before it reaches analog sensing.</li>
-      <li><strong>ESD &amp; EMI Suppression (<span class="mono">D2</span>, <span class="mono">FB1</span>):</strong> Placed a <strong>TVS diode (<span class="mono">D2</span>)</strong> on the probe jack to clamp static spikes and a <strong>ferrite bead (<span class="mono">FB1</span>)</strong> to block high-frequency RF/switching noise on the long probe leads.</li>
-      <li><strong>Signal Conditioning (<span class="mono">U1</span>, <span class="mono">R1/C3</span>):</strong> Inserted a high-impedance <strong>op-amp buffer (<span class="mono">U1</span>)</strong> to eliminate probe loading and drift, followed by an <strong>RC anti-alias low-pass filter (<span class="mono">10k&Omega; / 1&mu;F</span>)</strong> to reject 60 Hz hum and high-frequency jitter.</li>
-      <li><strong>Precision Conversion &amp; Grounding (<span class="mono">U2</span>, Star GND):</strong> Replaced Arduino's noisy internal 10-bit ADC with a <strong>32-bit-class external differential ADC (<span class="mono">U2</span>)</strong> over SPI and tied analog/digital grounds at a single-point <strong>Star GND</strong>, enabling repeatable <strong>nearest-10 ppm</strong> accuracy.</li>
-    </ul>
-
-    <h3 style="font-size:15px; color:var(--navy); margin:24px 0 10px;">Final Hardened Wiring Schematic (Rev 3.4)</h3>
-    <figure class="figure" style="padding:14px; background:#FFFFFF;">
-      <svg viewBox="0 0 1040 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:'JetBrains Mono',monospace;">
-        <defs>
-          <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="0.7"/>
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="1040" height="500" fill="#FFFFFF"/>
-        <rect x="16" y="16" width="1008" height="468" fill="url(#grid2)" stroke="#7F1D1D" stroke-width="1.4"/>
-        <rect x="24" y="24" width="992" height="452" fill="none" stroke="#7F1D1D" stroke-width="0.9"/>
-
-        <!-- Frame labels -->
-        <g font-size="9" fill="#7F1D1D" text-anchor="middle">
-          <text x="110" y="22">1</text><text x="275" y="22">2</text><text x="440" y="22">3</text>
-          <text x="605" y="22">4</text><text x="770" y="22">5</text><text x="935" y="22">6</text>
-          <text x="110" y="482">1</text><text x="275" y="482">2</text><text x="440" y="482">3</text>
-          <text x="605" y="482">4</text><text x="770" y="482">5</text><text x="935" y="482">6</text>
-          <text x="20" y="90">A</text><text x="20" y="205">B</text><text x="20" y="320">C</text><text x="20" y="425">D</text>
-          <text x="1020" y="90">A</text><text x="1020" y="205">B</text><text x="1020" y="320">C</text><text x="1020" y="425">D</text>
-        </g>
-
-        <!-- POWER INPUT STAGE (top-left, completely isolated from signal lines) -->
-        <text x="52" y="54" font-size="10" font-weight="700" fill="#DC2626">5V_IN</text>
-        <line x1="94" y1="50" x2="116" y2="50" stroke="#DC2626" stroke-width="2"/>
-        <!-- F1 PTC Fuse -->
-        <rect x="116" y="42" width="38" height="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
-        <line x1="116" y1="50" x2="154" y2="50" stroke="#0F172A" stroke-width="1.2"/>
-        <text x="135" y="37" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">F1 PTC</text>
-        <line x1="154" y1="50" x2="182" y2="50" stroke="#DC2626" stroke-width="2"/>
-        <!-- D1 Schottky Reverse-Polarity -->
-        <polygon points="182,42 182,58 198,50" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
-        <path d="M198 42 H202 V58 H198" fill="none" stroke="#0F172A" stroke-width="1.6"/>
-        <text x="190" y="37" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">D1</text>
-        <line x1="202" y1="50" x2="900" y2="50" stroke="#DC2626" stroke-width="2"/>
-        <text x="908" y="54" font-size="10" font-weight="700" fill="#DC2626">+5V_REG</text>
-
-        <!-- Power Decoupling C1 (100uF) & C2 (0.1uF) connected cleanly down to GND tap at y=118 -->
-        <line x1="260" y1="50" x2="260" y2="76" stroke="#15803D" stroke-width="1.6"/>
-        <circle cx="260" cy="50" r="3" fill="#DC2626"/>
-        <line x1="250" y1="76" x2="270" y2="76" stroke="#0F172A" stroke-width="2.2"/>
-        <line x1="250" y1="83" x2="270" y2="83" stroke="#0F172A" stroke-width="2.2"/>
-        <line x1="260" y1="83" x2="260" y2="108" stroke="#15803D" stroke-width="1.6"/>
-        <line x1="252" y1="108" x2="268" y2="108" stroke="#15803D" stroke-width="1.6"/>
-        <line x1="255" y1="112" x2="265" y2="112" stroke="#15803D" stroke-width="1.3"/>
-        <text x="276" y="83" font-size="8.5" fill="#0F172A">C1 100&mu;F</text>
-
-        <line x1="340" y1="50" x2="340" y2="76" stroke="#15803D" stroke-width="1.6"/>
-        <circle cx="340" cy="50" r="3" fill="#DC2626"/>
-        <line x1="330" y1="76" x2="350" y2="76" stroke="#0F172A" stroke-width="2.2"/>
-        <line x1="330" y1="83" x2="350" y2="83" stroke="#0F172A" stroke-width="2.2"/>
-        <line x1="340" y1="83" x2="340" y2="108" stroke="#15803D" stroke-width="1.6"/>
-        <line x1="332" y1="108" x2="348" y2="108" stroke="#15803D" stroke-width="1.6"/>
-        <line x1="335" y1="112" x2="345" y2="112" stroke="#15803D" stroke-width="1.3"/>
-        <text x="356" y="83" font-size="8.5" fill="#0F172A">C2 0.1&mu;F</text>
-
-        <!-- STAR GND RAIL -->
-        <line x1="56" y1="366" x2="960" y2="366" stroke="#15803D" stroke-width="2"/>
-        <text x="58" y="384" font-size="10" font-weight="700" fill="#15803D">STAR GND (AGND / DGND SINGLE-POINT TIE)</text>
-
-        <!-- SIGNAL CHAIN (no crossing wires!) -->
-        <!-- J1 ORP Probe -->
-        <rect x="52" y="218" width="66" height="72" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="1.8"/>
-        <text x="85" y="210" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">J1</text>
-        <text x="85" y="250" text-anchor="middle" font-size="9" font-weight="700" fill="#7F1D1D">ORP</text>
-        <text x="85" y="264" text-anchor="middle" font-size="8" fill="#7F1D1D">PROBE</text>
-        <line x1="118" y1="238" x2="210" y2="238" stroke="#15803D" stroke-width="1.8"/>
-        <line x1="118" y1="274" x2="150" y2="274" stroke="#15803D" stroke-width="1.8"/>
-        <line x1="150" y1="274" x2="150" y2="366" stroke="#15803D" stroke-width="1.8"/>
-        <circle cx="150" cy="366" r="3" fill="#15803D"/>
-
-        <!-- ESD TVS Diode D2 to GND -->
-        <line x1="184" y1="238" x2="184" y2="288" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="184" cy="238" r="3" fill="#15803D"/>
-        <polygon points="176,298 192,298 184,284" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
-        <line x1="176" y1="284" x2="192" y2="284" stroke="#0F172A" stroke-width="1.5"/>
-        <line x1="184" y1="298" x2="184" y2="366" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="184" cy="366" r="3" fill="#15803D"/>
-        <text x="198" y="294" font-size="8.5" fill="#0F172A">D2 TVS</text>
-
-        <!-- Ferrite Bead FB1 -->
-        <path d="M210 238 Q218 224 226 238 Q234 224 242 238 Q250 224 258 238 Q266 224 274 238" fill="none" stroke="#B45309" stroke-width="2.1"/>
-        <line x1="214" y1="220" x2="270" y2="220" stroke="#B45309" stroke-width="1.6"/>
-        <text x="242" y="209" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">FB1</text>
-        <text x="242" y="256" text-anchor="middle" font-size="8" fill="#475569">Ferrite Bead</text>
-        <line x1="274" y1="238" x2="320" y2="238" stroke="#15803D" stroke-width="1.8"/>
-
-        <!-- Op-Amp U1 (voltage follower) -->
-        <polygon points="320,206 320,294 398,250" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="2"/>
-        <text x="329" y="242" font-size="11" font-weight="700" fill="#0F172A">+</text>
-        <text x="329" y="272" font-size="11" font-weight="700" fill="#0F172A">&minus;</text>
-        <text x="359" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">U1 OP-AMP</text>
-        <text x="354" y="254" text-anchor="middle" font-size="8" fill="#475569">Buffer</text>
-        <!-- Unity-gain feedback -->
-        <line x1="398" y1="250" x2="432" y2="250" stroke="#15803D" stroke-width="1.8"/>
-        <circle cx="416" cy="250" r="2.8" fill="#15803D"/>
-        <path d="M416 250 V316 H302 V268 H320" fill="none" stroke="#15803D" stroke-width="1.4"/>
-
-        <!-- R1 10k -->
-        <path d="M432 250 L438 242 L446 258 L454 242 L462 258 L470 242 L476 250" fill="none" stroke="#0F172A" stroke-width="1.8"/>
-        <text x="454" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">R1 10k</text>
-        <line x1="476" y1="250" x2="532" y2="250" stroke="#15803D" stroke-width="1.8"/>
-
-        <!-- C3 1uF (text clearly to left of wire!) -->
-        <line x1="502" y1="250" x2="502" y2="296" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="502" cy="250" r="2.8" fill="#15803D"/>
-        <line x1="492" y1="296" x2="512" y2="296" stroke="#0F172A" stroke-width="2.2"/>
-        <line x1="492" y1="304" x2="512" y2="304" stroke="#0F172A" stroke-width="2.2"/>
-        <line x1="502" y1="304" x2="502" y2="366" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="502" cy="366" r="3" fill="#15803D"/>
-        <text x="486" y="303" text-anchor="end" font-size="8.5" fill="#0F172A">C3 1&mu;F</text>
-
-        <!-- High-Res Differential ADC U2 -->
-        <rect x="532" y="168" width="118" height="132" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="2"/>
-        <text x="591" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">U2 ADC</text>
-        <text x="591" y="188" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7F1D1D">32-BIT CLASS</text>
-        <text x="540" y="253" font-size="8.5" fill="#0F172A">AIN+</text>
-        <text x="540" y="279" font-size="8.5" fill="#0F172A">AIN&minus;</text>
-        <line x1="520" y1="276" x2="532" y2="276" stroke="#15803D" stroke-width="1.4"/>
-        <line x1="520" y1="276" x2="520" y2="366" stroke="#15803D" stroke-width="1.4"/>
-        <circle cx="520" cy="366" r="3" fill="#15803D"/>
-        <text x="642" y="210" text-anchor="end" font-size="8" fill="#0F172A">SCLK</text>
-        <text x="642" y="230" text-anchor="end" font-size="8" fill="#0F172A">MISO</text>
-        <text x="642" y="250" text-anchor="end" font-size="8" fill="#0F172A">MOSI</text>
-        <text x="642" y="270" text-anchor="end" font-size="8" fill="#0F172A">CS</text>
-        <line x1="591" y1="50" x2="591" y2="168" stroke="#DC2626" stroke-width="1.5"/>
-        <circle cx="591" cy="50" r="3" fill="#DC2626"/>
-        <line x1="591" y1="300" x2="591" y2="366" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="591" cy="366" r="3" fill="#15803D"/>
-
-        <!-- SPI bus -->
-        <line x1="650" y1="207" x2="696" y2="207" stroke="#2563EB" stroke-width="1.6"/>
-        <line x1="650" y1="227" x2="696" y2="227" stroke="#2563EB" stroke-width="1.6"/>
-        <line x1="650" y1="247" x2="696" y2="247" stroke="#2563EB" stroke-width="1.6"/>
-        <line x1="650" y1="267" x2="696" y2="267" stroke="#2563EB" stroke-width="1.6"/>
-        <text x="673" y="198" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1D4ED8">SPI</text>
-
-        <!-- Arduino U3 -->
-        <rect x="696" y="158" width="120" height="154" rx="2" fill="#FEFCE8" stroke="#7F1D1D" stroke-width="2"/>
-        <text x="756" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">U3 ARDUINO</text>
-        <text x="756" y="178" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7F1D1D">ATmega328P</text>
-        <text x="756" y="191" text-anchor="middle" font-size="7.5" fill="#475569">USB 9600 baud</text>
-        <text x="704" y="210" font-size="8" fill="#0F172A">D13</text>
-        <text x="704" y="230" font-size="8" fill="#0F172A">D12</text>
-        <text x="704" y="250" font-size="8" fill="#0F172A">D11</text>
-        <text x="704" y="270" font-size="8" fill="#0F172A">D10</text>
-        <text x="809" y="215" text-anchor="end" font-size="8" fill="#0F172A">D9</text>
-        <text x="809" y="255" text-anchor="end" font-size="8" fill="#0F172A">D8</text>
-        <text x="809" y="295" text-anchor="end" font-size="8" fill="#0F172A">D7</text>
-        <line x1="756" y1="50" x2="756" y2="158" stroke="#DC2626" stroke-width="1.5"/>
-        <circle cx="756" cy="50" r="3" fill="#DC2626"/>
-        <line x1="756" y1="312" x2="756" y2="366" stroke="#15803D" stroke-width="1.5"/>
-        <circle cx="756" cy="366" r="3" fill="#15803D"/>
-
-        <!-- LED outputs (labels ABOVE diodes so zero wire touches text!) -->
-        <line x1="816" y1="212" x2="836" y2="212" stroke="#15803D" stroke-width="1.5"/>
-        <path d="M836 212 L841 206 L847 218 L853 206 L859 218 L864 212" fill="none" stroke="#0F172A" stroke-width="1.4"/>
-        <text x="850" y="200" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
-        <line x1="864" y1="212" x2="884" y2="212" stroke="#15803D" stroke-width="1.5"/>
-        <polygon points="884,204 884,220 898,212" fill="#EF4444" stroke="#7F1D1D" stroke-width="1"/>
-        <line x1="898" y1="204" x2="898" y2="220" stroke="#7F1D1D" stroke-width="1.5"/>
-        <text x="891" y="198" text-anchor="middle" font-size="8" font-weight="700" fill="#B91C1C">LED_LOW</text>
-        <line x1="898" y1="212" x2="960" y2="212" stroke="#15803D" stroke-width="1.3"/>
-        <line x1="960" y1="212" x2="960" y2="366" stroke="#15803D" stroke-width="1.3"/>
-
-        <line x1="816" y1="252" x2="836" y2="252" stroke="#15803D" stroke-width="1.5"/>
-        <path d="M836 252 L841 246 L847 258 L853 246 L859 258 L864 252" fill="none" stroke="#0F172A" stroke-width="1.4"/>
-        <text x="850" y="240" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
-        <line x1="864" y1="252" x2="884" y2="252" stroke="#15803D" stroke-width="1.5"/>
-        <polygon points="884,244 884,260 898,252" fill="#22C55E" stroke="#14532D" stroke-width="1"/>
-        <line x1="898" y1="244" x2="898" y2="260" stroke="#14532D" stroke-width="1.5"/>
-        <text x="891" y="238" text-anchor="middle" font-size="8" font-weight="700" fill="#15803D">LED_MID</text>
-        <line x1="898" y1="252" x2="960" y2="252" stroke="#15803D" stroke-width="1.3"/>
-        <circle cx="960" cy="252" r="2.6" fill="#15803D"/>
-
-        <line x1="816" y1="292" x2="836" y2="292" stroke="#15803D" stroke-width="1.5"/>
-        <path d="M836 292 L841 286 L847 298 L853 286 L859 298 L864 292" fill="none" stroke="#0F172A" stroke-width="1.4"/>
-        <text x="850" y="280" text-anchor="middle" font-size="7.5" fill="#475569">220&Omega;</text>
-        <line x1="864" y1="292" x2="884" y2="292" stroke="#15803D" stroke-width="1.5"/>
-        <polygon points="884,284 884,300 898,292" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1"/>
-        <line x1="898" y1="284" x2="898" y2="300" stroke="#1E3A8A" stroke-width="1.5"/>
-        <text x="891" y="278" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">LED_HIGH</text>
-        <line x1="898" y1="292" x2="960" y2="292" stroke="#15803D" stroke-width="1.3"/>
-        <circle cx="960" cy="292" r="2.6" fill="#15803D"/>
-
-        <!-- Clean non-overlapping Title Block -->
-        <rect x="616" y="408" width="400" height="64" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="1.2"/>
-        <line x1="616" y1="432" x2="1016" y2="432" stroke="#7F1D1D" stroke-width="0.9"/>
-        <line x1="860" y1="432" x2="860" y2="472" stroke="#7F1D1D" stroke-width="0.9"/>
-        <text x="628" y="424" font-size="11" font-weight="700" fill="#0F172A">Low-Noise Salinity / ORP Detector</text>
-        <text x="628" y="449" font-size="8.5" fill="#475569">Author: Vishesh Goyal</text>
-        <text x="628" y="464" font-size="8" fill="#64748B">Sheet 1/1 &middot; Size: A4</text>
-        <text x="872" y="449" font-size="8.5" font-weight="700" fill="#7F1D1D">Rev: 3.4</text>
-        <text x="872" y="464" font-size="8" fill="#64748B">0&ndash;5000 ppm NaCl</text>
-      </svg>
-      <figcaption>Hardened schematic sheet: PTC fuse (<span class="mono">F1</span>), reverse-polarity Schottky diode (<span class="mono">D1</span>), decoupling (<span class="mono">C1/C2</span>), probe ESD TVS diode (<span class="mono">D2</span>), ferrite bead (<span class="mono">FB1</span>), high-Z op-amp buffer (<span class="mono">U1</span>), RC low-pass (<span class="mono">R1/C3</span>), 32-bit-class differential ADC (<span class="mono">U2</span>), Arduino SPI bus (<span class="mono">U3</span>), and R/G/B zone LEDs.</figcaption>
-    </figure>
-  </section>
-
-  <section class="case-section">
-    <h2>3. Results</h2>
-    <ul>
-      <li><strong>Nearest 10 ppm accuracy</strong> across unknown <strong>0&ndash;5000 ppm NaCl</strong> competition samples &mdash; one of the best accuracies in the competition.</li>
-      <li><strong>2nd Place at Science Olympiad State</strong> (Detector Building).</li>
-    </ul>
-  </section>
-
-  <section class="case-section">
-    <h2>Arduino Firmware (2024&ndash;2025 Detector Building)</h2>
-    <p>Embedded Arduino sketch matching the 2024&ndash;2025 Science Olympiad Detector Building specification (0&ndash;5000 ppm NaCl, averaged ADC voltage &rarr; ppm calibration model, and 3 zone indicator LEDs).</p>
-    <pre class="code-block mono"><code>const int PROBE_PIN = A0;  // Analog probe voltage divider input
-const int LED_RED = 9, LED_GREEN = 10, LED_BLUE = 11;
-const int SAMPLES = 32;
-
-float readVoltageAveraged() {
-  long sum = 0;
-  for (int i = 0; i &lt; SAMPLES; i++) { sum += analogRead(PROBE_PIN); delay(5); }
-  return ((float)sum / SAMPLES / 1023.0) * 5.0;
+float rawToVoltage(int32_t raw24) {
+  // Clamp negative zero-drift noise to 0 V for single-ended conductivity divider
+  if (raw24 &lt; 0) raw24 = 0;
+  return (static_cast&lt;float&gt;(raw24) / ADC_MAX_COUNTS) * ADC_FULL_SCALE_V;
 }
 
 int voltageToPpm(float v) {
-  float ppm = (CAL_A * v * v) + (CAL_B * v) + CAL_C; // fit from measured standards
-  return (int)constrain(ppm, 0, 5000);
+  float ppm = (CAL_A * v * v) + (CAL_B * v) + CAL_C;
+  return static_cast&lt;int&gt;(constrain(round(ppm), 0.0f, 5000.0f));
 }
 
 void updateZoneLeds(int ppm) {
-  digitalWrite(LED_RED,   ppm &lt;= LOW_MAX_PPM ? HIGH : LOW);
-  digitalWrite(LED_GREEN, ppm &gt; LOW_MAX_PPM &amp;&amp; ppm &lt;= MID_MAX_PPM ? HIGH : LOW);
-  digitalWrite(LED_BLUE,  ppm &gt; MID_MAX_PPM ? HIGH : LOW);
-}</code></pre>
-    <p style="margin-top:8px;">
-      <a href="../assets/salinity/salinity_detector_reference.ino" style="color:var(--accent);font-weight:600;">Download reference sketch (<span class="mono">.ino</span>) &darr;</a>
-      &nbsp;&middot;&nbsp;
-      <a href="https://github.com/visheshgoyal-ee/salinity-detector" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub Repo &nearr;</a>
-    </p>
-  </section>
+  switch (currentZone) {
+    case ZONE_LOW:
+      if (ppm &gt; LOW_MAX_PPM + HYST_PPM) currentZone = (ppm &gt; MID_MAX_PPM + HYST_PPM) ? ZONE_HIGH : ZONE_MID;
+      break;
+    case ZONE_MID:
+      if (ppm &lt;= LOW_MAX_PPM - HYST_PPM)      currentZone = ZONE_LOW;
+      else if (ppm &gt; MID_MAX_PPM + HYST_PPM)  currentZone = ZONE_HIGH;
+      break;
+    case ZONE_HIGH:
+      if (ppm &lt;= MID_MAX_PPM - HYST_PPM) currentZone = (ppm &lt;= LOW_MAX_PPM - HYST_PPM) ? ZONE_LOW : ZONE_MID;
+      break;
+  }
 
-  <footer style="margin-top:44px;">
-    <div class="foot-inner">
-      <a href="barcode-scanner.html">&larr; Prev: Barcode Scanner &amp; Order-Sheet PWA</a>
-      <a href="bungee-drop.html">Next: Variable-Payload Deployment System &rarr;</a>
+  digitalWrite(PIN_LED_LOW,  (currentZone == ZONE_LOW)  ? HIGH : LOW);
+  digitalWrite(PIN_LED_MID,  (currentZone == ZONE_MID)  ? HIGH : LOW);
+  digitalWrite(PIN_LED_HIGH, (currentZone == ZONE_HIGH) ? HIGH : LOW);
+}
+
+void blinkFaultPattern() {
+  for (uint8_t k = 0; k &lt; 3; k++) {
+    digitalWrite(PIN_LED_LOW, HIGH);
+    digitalWrite(PIN_LED_MID, LOW);
+    digitalWrite(PIN_LED_HIGH, HIGH);
+    delay(150);
+    digitalWrite(PIN_LED_LOW, LOW);
+    digitalWrite(PIN_LED_HIGH, LOW);
+    delay(150);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+  Wire.setClock(100000);  // Standard 100 kHz I2C for high noise immunity
+
+  pinMode(PIN_NAU_DRDY, INPUT);
+  pinMode(PIN_LED_LOW,  OUTPUT);
+  pinMode(PIN_LED_MID,  OUTPUT);
+  pinMode(PIN_LED_HIGH, OUTPUT);
+
+  if (!nau.begin()) {
+    Serial.println(F(&quot;ERROR: NAU7802 not detected on I2C (0x2A). Check wiring/pull-ups.&quot;));
+    while (true) { blinkFaultPattern(); }
+  }
+
+  // Configure ratiometric 3.0V internal LDO, 1x PGA, 10 SPS (-90 dB 50/60 Hz rejection)
+  nau.setLDO(NAU7802_3V0);
+  nau.setGain(NAU7802_GAIN_1);
+  nau.setRate(NAU7802_RATE_10SPS);
+
+  // Run internal offset &amp; gain calibration and flush initial settling conversions
+  while (!nau.calibrate(NAU7802_CALMOD_INTERNAL)) {
+    delay(100);
+  }
+  for (uint8_t i = 0; i &lt; 10; i++) {
+    int32_t dummy = 0;
+    readSampleTimeout(dummy);
+  }
+
+  Serial.println(F(&quot;Salinity Detector Rev 3.4 (NAU7802 24-bit I2C) Ready&quot;));
+  Serial.println(F(&quot;raw_counts,voltage_V,salinity_ppm,zone&quot;));
+}
+
+void loop() {
+  int32_t raw = 0;
+  if (!readTrimmedMeanRaw(raw)) {
+    Serial.println(F(&quot;WARN: NAU7802 conversion timeout&quot;));
+    blinkFaultPattern();
+    return;
+  }
+
+  float voltage = rawToVoltage(raw);
+  int   ppm     = voltageToPpm(voltage);
+  updateZoneLeds(ppm);
+
+  // Round displayed ppm to nearest 10 ppm (matches competition calibration spec)
+  int ppmRounded = ((ppm + 5) / 10) * 10;
+
+  Serial.print(raw);
+  Serial.print(&#x27;,&#x27;);
+  Serial.print(voltage, 5);
+  Serial.print(&#x27;,&#x27;);
+  Serial.print(ppmRounded);
+  Serial.print(&#x27;,&#x27;);
+  Serial.println(currentZone == ZONE_LOW ? F(&quot;LOW&quot;) : (currentZone == ZONE_MID ? F(&quot;MID&quot;) : F(&quot;HIGH&quot;)));
+}
+</code></pre>
+
+      <h3>Rev 1.3 Baseline Firmware — Arduino 10-Bit Internal ADC (<code>salinity_rev1_3_baseline.ino</code>)</h3>
+      <pre><code>/*
+ * Salinity Sensing Platform — Rev 1.3 (Baseline Prototype)
+ * Author: Vishesh Goyal | Science Olympiad Detector Building (2nd Place State)
+ *
+ * Hardware Match (Rev 1.3 Schematic):
+ *   - 2-lead conductivity probe (J1): Lead 1 -&gt; A0 (with 10k pull-up to +5V), Lead 2 -&gt; GND
+ *   - Arduino Uno internal 10-bit ADC (A0, unfiltered USB +5V reference)
+ *   - Zone Indicator LEDs (220 ohm series resistors):
+ *       D7 = LED_LOW  (Red)   : 0    .. 1500 ppm NaCl
+ *       D8 = LED_MID  (Green) : 1501 .. 3500 ppm NaCl
+ *       D9 = LED_HIGH (Blue)  : 3501 .. 5000 ppm NaCl
+ *
+ * Known Baseline Limitations Addressed in Rev 3.4:
+ *   - Unfiltered USB 5V rail causes reference drift and quantization noise (~4.89 mV/LSB)
+ *   - Direct probe connection to A0 lacks ESD/EMI protection and high-Z buffering
+ */
+
+#include &lt;Arduino.h&gt;
+
+// ---- Pin Map (Matches Rev 1.3 Schematic) ----
+constexpr uint8_t PIN_PROBE_A0 = A0;
+constexpr uint8_t PIN_LED_LOW  = 7;   // Red
+constexpr uint8_t PIN_LED_MID  = 8;   // Green
+constexpr uint8_t PIN_LED_HIGH = 9;   // Blue
+
+// ---- Sampling &amp; Reference Constants ----
+constexpr float   VREF_USB_V   = 5.00f;
+constexpr uint8_t NUM_SAMPLES  = 32;
+constexpr uint8_t SAMPLE_MS    = 5;
+
+// ---- Empirical Quadratic Calibration: ppm = A*V^2 + B*V + C ----
+// Replace with lab-fitted coefficients from known NaCl standards (0–5000 ppm)
+constexpr float CAL_A =  185.0f;
+constexpr float CAL_B = -1650.0f;
+constexpr float CAL_C =  5450.0f;
+
+// ---- Competition Zone Thresholds (ppm NaCl) ----
+constexpr int LOW_MAX_PPM = 1500;
+constexpr int MID_MAX_PPM = 3500;
+
+float readProbeVoltageAvg() {
+  uint32_t sum = 0;
+  // Discard first reading after mux switch to allow S&amp;H cap settling
+  (void)analogRead(PIN_PROBE_A0);
+  delay(2);
+
+  for (uint8_t i = 0; i &lt; NUM_SAMPLES; i++) {
+    sum += analogRead(PIN_PROBE_A0);
+    delay(SAMPLE_MS);
+  }
+  float avgCounts = static_cast&lt;float&gt;(sum) / static_cast&lt;float&gt;(NUM_SAMPLES);
+  return (avgCounts / 1023.0f) * VREF_USB_V;
+}
+
+int voltageToPpm(float v) {
+  float ppm = (CAL_A * v * v) + (CAL_B * v) + CAL_C;
+  return static_cast&lt;int&gt;(constrain(round(ppm), 0.0f, 5000.0f));
+}
+
+void updateZoneLeds(int ppm) {
+  digitalWrite(PIN_LED_LOW,  (ppm &lt;= LOW_MAX_PPM) ? HIGH : LOW);
+  digitalWrite(PIN_LED_MID,  (ppm &gt; LOW_MAX_PPM &amp;&amp; ppm &lt;= MID_MAX_PPM) ? HIGH : LOW);
+  digitalWrite(PIN_LED_HIGH, (ppm &gt; MID_MAX_PPM) ? HIGH : LOW);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_LED_LOW,  OUTPUT);
+  pinMode(PIN_LED_MID,  OUTPUT);
+  pinMode(PIN_LED_HIGH, OUTPUT);
+  Serial.println(F(&quot;Salinity Detector Rev 1.3 (Baseline 10-bit ADC) Ready&quot;));
+  Serial.println(F(&quot;voltage_V,salinity_ppm&quot;));
+}
+
+void loop() {
+  float voltage = readProbeVoltageAvg();
+  int   ppm     = voltageToPpm(voltage);
+
+  updateZoneLeds(ppm);
+
+  Serial.print(voltage, 4);
+  Serial.print(&#x27;,&#x27;);
+  Serial.println(ppm);
+
+  delay(500);
+}
+</code></pre>
+
+      <div class="pager">
+        <a href="barcode-scanner.html">← Prev: Montana Co Clothing PWA</a>
+        <a href="../index.html">Back to All Projects →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
+      <div class="nav-links">
+        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">Email</a>
+      </div>
     </div>
   </footer>
-</main>
-<script src="../assets/lightbox.js"></script>
+  <script src="../lightbox.js"></script>
 </body>
 </html>

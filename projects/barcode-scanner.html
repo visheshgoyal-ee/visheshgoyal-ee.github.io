@@ -1,118 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wholesale Barcode Scanner &amp; Order-Sheet PWA — Vishesh Goyal</title>
-<meta name="description" content="Offline-first trade-show wholesale barcode scanner PWA cutting order time from 15 min to 2 min across 87 items with Code 128 + OCR and PDF POs.">
-<meta property="og:title" content="Wholesale Barcode Scanner &amp; Order-Sheet PWA — Vishesh Goyal">
-<meta property="og:description" content="Offline-first trade-show wholesale barcode scanner PWA cutting order time from 15 min to 2 min across 87 items with Code 128 + OCR and PDF POs.">
-<meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/barcode-scanner.html">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/fsae/fsae_pcb_iso.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3EVG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montana Co Clothing Wholesale PWA — Vishesh Goyal</title>
+  <meta name="description" content="Offline-first wholesale barcode scanner and order-sheet PWA engineered for Montana Co Clothing with Code 128 scanning, scan-to-add catalog creation, OCR, and PDF PO automation." />
+  <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/barcode-scanner.html" />
+  <meta property="og:title" content="Montana Co Clothing Wholesale PWA — Vishesh Goyal" />
+  <meta property="og:description" content="Offline-first wholesale barcode scanner and order-sheet PWA engineered for Montana Co Clothing with Code 128 scanning, scan-to-add catalog creation, OCR, and PDF PO automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/barcode-scanner.html" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">Vishesh Goyal</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Projects</a>
-      <a href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
-
-  <header class="case-head">
-    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Full-Stack Web App &amp; Automation</div>
-    <h1>Wholesale Barcode Scanner &amp; Order-Sheet PWA</h1>
-    <p class="sub">
-      Mobile-first progressive web app (PWA) for live trade-show wholesale ordering &mdash; combining Code 128 barcode scanning, client-side business card OCR, offline queueing, a Google Apps Script backend, and automated PDF purchase order generation.
-    </p>
-    <div class="spec-strip">
-      <div class="spec-box"><div class="k">Frontend</div><div class="v">PWA &middot; JS &middot; Service Worker</div></div>
-      <div class="spec-box"><div class="k">Backend</div><div class="v">Google Apps Script &amp; Sheets</div></div>
-      <div class="spec-box"><div class="k">Features</div><div class="v">Code 128 &middot; Card OCR</div></div>
-      <div class="spec-box"><div class="k">Hosting</div><div class="v">Cloudflare Pages</div></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">Vishesh Goyal</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </nav>
     </div>
   </header>
-
-  <section class="case-section">
-    <h2>System Architecture</h2>
-    <figure class="figure dark" style="padding:22px; background:#0F2342;">
-      <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
-          </marker>
-        </defs>
-        <rect x="6" y="20" width="174" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Phone Camera</text>
-        <text x="93" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Code 128 + Card OCR</text>
-        <line x1="184" y1="60" x2="216" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="218" y="20" width="180" height="80" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
-        <text x="308" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Offline-First PWA</text>
-        <text x="308" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Cloudflare Pages</text>
-        <line x1="402" y1="60" x2="434" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="436" y="20" width="180" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <text x="526" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Apps Script API</text>
-        <text x="526" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Google Sheets Sync</text>
-        <line x1="620" y1="60" x2="652" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="654" y="20" width="160" height="80" rx="12" fill="#2563EB"/>
-        <text x="734" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">PDF Order Sheet</text>
-        <text x="734" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Auto-Emailed PO</text>
-      </svg>
-    </figure>
-  </section>
-
-  <section class="case-section">
-    <h2>1. What</h2>
-    <p>Built for my parents' wholesale business ahead of a major trade show where dozens of vendors place high-quantity orders (hundreds of pieces totaling thousands of dollars). Their previous pen-and-paper workflow caused missed quantities and mistakes &mdash; this mobile-first PWA replaces it with instant Code 128 barcode scanning, client-side business card OCR, and automated PDF purchase orders synced directly to Google Sheets for a faster, more secure, and smoother booth experience.</p>
-  </section>
-
-  <section class="case-section">
-    <h2>2. How (Architecture &amp; Decisions)</h2>
-    <ul>
-      <li><strong>Offline-Resilient Trade-Show UX:</strong> Built as an installable PWA with a service worker, local queueing, and automatic retry so orders are never lost on crowded venue Wi-Fi or LTE.</li>
-      <li><strong>Automated Barcode &amp; OCR Capture:</strong> Scans custom Code 128 product labels and runs client-side business card OCR to auto-populate customer email, phone, and shipping details.</li>
-      <li><strong>Structured Backend &amp; PDF PO Export:</strong> Syncs scanned size breakdowns (<span class="mono">XS&ndash;XXL</span>) to Google Sheets via Apps Script, aggregates totals automatically, and exports formatted customer purchase orders as PDFs with embedded product photos.</li>
-      <li><strong>Key Decisions &amp; What Broke:</strong> Switched away from CSV attachments to formatted PDF POs for professionalism; added manual <em>Type Code</em> fallback when browser camera APIs are blocked; enforced script-property API token validation and never stores raw credit card numbers or CVVs.</li>
-    </ul>
-  </section>
-
-  <section class="case-section">
-    <h2>3. Results</h2>
-    <ul>
-      <li><strong>Eliminates software cost:</strong> Replaced paid third-party trade-show ordering software with a custom Cloudflare Pages + Google Apps Script stack at zero monthly hosting cost.</li>
-      <li><strong>~87% faster orders (15 min &rarr; 2 min):</strong> Cut end-to-end order entry from ~15 minutes of handwritten style numbers, quantities, and customer contact details down to ~2 minutes using Code 128 barcode scanning, tap-to-enter quantities (<span class="mono">XS&ndash;XXL</span>), and camera-based business card OCR.</li>
-      <li><strong>Fewer order mistakes:</strong> Automated data capture and structured Google Sheets sync across <strong>87 catalog items</strong> eliminate missed quantities and illegible handwriting errors, with 1-tap PDF purchase order generation on the show floor.</li>
-    </ul>
-  </section>
-
-  <section class="case-section">
-    <h2>Links</h2>
-    <div class="link-row">
-      <a class="pill-link primary" href="https://montanaco-scanner.pages.dev" target="_blank" rel="noopener noreferrer">Live Scanner App &nearr;</a>
-      <a class="pill-link" href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a>
+  
+  <main class="container">
+    <div class="case-hero">
+      <a href="../index.html">← Back to portfolio</a>
+      <span class="eyebrow" style="display:block; margin-top:12px;">Client Engineering Case Study · Montana Co Clothing</span>
+      <h1>Wholesale Barcode Scanner &amp; Order-Sheet PWA</h1>
+      <p class="lead">
+        Commissioned mobile-first Progressive Web App (PWA) built for <strong>Montana Co Clothing</strong> to modernize live
+        trade-show wholesale ordering — combining Code 128 barcode scanning, dynamic scan-to-add SKU cataloging, client-side
+        business card OCR, offline queueing, and 1-tap automated PDF purchase orders.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="k">Client</span><span class="v">Montana Co Clothing</span></div>
+        <div class="meta-item"><span class="k">Frontend</span><span class="v">Offline-First PWA · JS</span></div>
+        <div class="meta-item"><span class="k">Backend</span><span class="v">Google Apps Script &amp; Sheets</span></div>
+        <div class="meta-item"><span class="k">Impact</span><span class="v">15 min → 2 min (~87% faster)</span></div>
+      </div>
     </div>
-  </section>
 
-  <footer style="margin-top:44px;">
-    <div class="foot-inner">
-      <a href="micro-robot.html">&larr; Prev: Autonomous EV &amp; Micro-Robot</a>
-      <a href="salinity-sensor.html">Next: Salinity Sensing Platform &rarr;</a>
+    <article class="prose">
+      <figure class="figure">
+        <img src="../assets/pwa_mobile_flow.png" alt="Three-screen mobile PWA walkthrough: Code 128 camera scanner, catalog lookup with Save barcode to Catalog toggle, and Snap Business Card customer form" />
+        <figcaption><strong>Production Mobile UI (Buyer PII Anonymized):</strong> Live Code 128 barcode scanner, catalog lookup with inline <em>Save barcode → style to Catalog</em> toggle and XS–XXL quantity steppers, and on-device business card OCR capture.</figcaption>
+      </figure>
+
+      <figure class="figure">
+        <img src="../assets/pwa_pdf_po.png" alt="Automated Wholesale Order Sheet PDF generated by Google Apps Script showing embedded product photo, XS-XXL quantities, unit price, and order total" />
+        <figcaption><strong>1-Tap Automated PDF Purchase Order (Buyer PII Anonymized):</strong> Generated via Google Apps Script and emailed directly to buyers with embedded catalog photos, full XS–XXL breakdown, and auto-calculated totals.</figcaption>
+      </figure>
+      <h2>1. Client Problem</h2>
+      <p>
+        <strong>Montana Co Clothing</strong> reached out ahead of a major wholesale apparel trade show where dozens of retail
+        buyers place high-volume multi-size orders (hundreds of units totaling thousands of dollars per booth session).
+        Their legacy pen-and-paper order sheets created long buyer wait times, transcription errors on style codes and XS–XXL
+        size breakdowns, and slow post-show invoicing — while off-the-shelf trade-show ordering platforms carried steep
+        recurring seat fees.
+      </p>
+
+      <h2>2. System Architecture &amp; Key Engineering Decisions</h2>
+      <ul>
+        <li><strong>Offline-Resilient Trade-Show UX:</strong> Built as an installable PWA hosted on Cloudflare Pages with a Service Worker, local IndexedDB/storage queueing, and automatic retry so zero orders are dropped on congested convention-center Wi-Fi or LTE.</li>
+        <li><strong>Code 128 Scanning &amp; Dynamic Scan-to-Add Catalog:</strong> Associates scan hang-tag Code 128 barcodes directly from their phone camera to add styles and tap XS–XXL quantities. If a scanned barcode is <strong>not yet in the existing 87-item catalog</strong>, the app triggers an inline <strong>Add-to-Catalog workflow</strong> allowing staff to enter style metadata, pricing, and size runs on the show floor and persist the new SKU directly to the master Google Sheets catalog in real time.</li>
+        <li><strong>Client-Side Business Card OCR:</strong> Extracts buyer name, store, email, phone, and shipping details from a snapped business card directly on-device before syncing.</li>
+        <li><strong>Automated PDF Purchase Orders &amp; Security:</strong> Google Apps Script aggregates line totals, generates branded PDF POs with embedded product photos, emails buyers in one tap, enforces script-property API token validation, and never stores raw credit card numbers or CVVs.</li>
+      </ul>
+
+      <h2>3. Measurable Outcomes</h2>
+      <ul>
+        <li><strong>~87% faster order capture (15 min → 2 min):</strong> Replaced handwritten style codes, quantity tallies, and manual contact entry with instant barcode scanning and card OCR.</li>
+        <li><strong>Zero recurring SaaS cost ($0/mo):</strong> Replaced paid third-party trade-show ordering software with a custom Cloudflare Pages + Google Apps Script stack.</li>
+        <li><strong>Live catalog agility &amp; fewer fulfillment errors:</strong> Real-time scan-to-add SKU onboarding plus structured Google Sheets sync eliminated missed size counts and illegible handwriting across 87+ wholesale items.</li>
+      </ul>
+
+      <div class="hero-actions" style="margin-top:16px;">
+        <a class="btn btn-primary" href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview" target="_blank" rel="noopener">GitHub Repository ↗</a>
+      </div>
+
+      <div class="pager">
+        <a href="micro-robot.html">← Prev: Autonomous Micro-Robot</a>
+        <a href="salinity-sensor.html">Next: Salinity Sensing Platform →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
+      <div class="nav-links">
+        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">Email</a>
+      </div>
     </div>
   </footer>
-</main>
-<script src="../assets/lightbox.js"></script>
+  <script src="../lightbox.js"></script>
 </body>
 </html>

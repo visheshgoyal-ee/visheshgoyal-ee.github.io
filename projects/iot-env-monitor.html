@@ -1,116 +1,163 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IoT Temp &amp; Humidity Monitor — Vishesh Goyal</title>
-<meta name="description" content="Salvaged temp/humidity sensors on Raspberry Pi Pico (C++), LED ambient light-sensor power automation, Linux REST API, and Fire HD 10 tablet UI.">
-<meta property="og:title" content="IoT Temp &amp; Humidity Monitor — Vishesh Goyal">
-<meta property="og:description" content="Salvaged temp/humidity sensors on Raspberry Pi Pico (C++), LED ambient light-sensor power automation, Linux REST API, and Fire HD 10 tablet UI.">
-<meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/iot-env-monitor.html">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/fsae/fsae_pcb_iso.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3EVG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Temp &amp; Humidity Monitor — Vishesh Goyal</title>
+  <meta name="description" content="Reverse-engineered LCD hygrometer tapped by a Raspberry Pi Pico using ratiometric RC-oscillator phase counting, single-core LED ambient sensing, and permanent raw telemetry logging on Ubuntu Linux." />
+  <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/iot-env-monitor.html" />
+  <meta property="og:title" content="IoT Temp &amp; Humidity Monitor — Vishesh Goyal" />
+  <meta property="og:description" content="Reverse-engineered LCD hygrometer tapped by a Raspberry Pi Pico using ratiometric RC-oscillator phase counting, single-core LED ambient sensing, and permanent raw telemetry logging on Ubuntu Linux." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/iot-env-monitor.html" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    table.debug-tbl { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+    table.debug-tbl th, table.debug-tbl td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    table.debug-tbl th { background: var(--surface-alt); color: var(--text); font-weight: 700; }
+    table.debug-tbl td { color: var(--muted); }
+    table.debug-tbl td strong { color: var(--text); }
+  </style>
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">Vishesh Goyal</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Projects</a>
-      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
-
-  <header class="case-head">
-    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Embedded IoT &amp; Telemetry</div>
-    <h1>IoT Temp &amp; Humidity Monitor</h1>
-    <p class="sub">
-      End-to-end hardware-to-app build repurposing salvaged temperature and humidity sensors on a Raspberry Pi Pico, streaming calibrated room readings through a local Linux server to a custom tablet app.
-    </p>
-    <div class="spec-strip">
-      <div class="spec-box"><div class="k">MCU</div><div class="v">Raspberry Pi Pico</div></div>
-      <div class="spec-box"><div class="k">Firmware</div><div class="v">C++ (Arduino IDE)</div></div>
-      <div class="spec-box"><div class="k">Backend</div><div class="v">Local Linux Server</div></div>
-      <div class="spec-box"><div class="k">Client</div><div class="v">Custom Tablet App</div></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">Vishesh Goyal</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </nav>
     </div>
   </header>
 
-  <section class="case-section">
-    <h2>System Architecture</h2>
-    <figure class="figure dark" style="padding:20px; background:#0F2342;">
-      <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
-          </marker>
-        </defs>
-        <rect x="6" y="20" width="174" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Salvaged Sensors</text>
-        <text x="93" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Temp + Humidity</text>
-        <line x1="184" y1="60" x2="216" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="218" y="20" width="180" height="80" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
-        <text x="308" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Raspberry Pi Pico</text>
-        <text x="308" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">C++ &middot; Calibration</text>
-        <line x1="402" y1="60" x2="434" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="436" y="20" width="180" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <text x="526" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Local Linux Server</text>
-        <text x="526" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Telemetry Relay</text>
-        <line x1="620" y1="60" x2="652" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="654" y="20" width="160" height="80" rx="12" fill="#2563EB"/>
-        <text x="734" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Custom Tablet App</text>
-        <text x="734" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Real-Time Display</text>
-      </svg>
-    </figure>
-  </section>
+  <main class="container">
+    <div class="case-hero">
+      <a href="../index.html">← Back to portfolio</a>
+      <span class="eyebrow" style="display:block; margin-top:12px;">Engineering Case Study · Embedded IoT &amp; Telemetry</span>
+      <h1>IoT Temp &amp; Humidity Monitor with LED Ambient Sensing</h1>
+      <p class="lead">
+        End-to-end room telemetry node reverse-engineering a cheap LCD hygrometer's multiplexed RC-oscillator phases on a
+        <strong>Raspberry Pi Pico (RP2040)</strong>, paired with single-core reverse-biased LED light sensing and permanent raw
+        logging on a local <strong>Ubuntu Linux</strong> server driving a custom <strong>Fire HD 10</strong> dashboard.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="k">MCU &amp; Acquisition</span><span class="v">RPi Pico · RC-Osc Phase Count</span></div>
+        <div class="meta-item"><span class="k">Calibration Fit</span><span class="v">±0.5 °F / ±2.1 %RH vs. LCD</span></div>
+        <div class="meta-item"><span class="k">Backend</span><span class="v">Ubuntu Linux (:8095 + Raw DB)</span></div>
+        <div class="meta-item"><span class="k">Client UI</span><span class="v">Fire HD 10 + Auto-Sleep</span></div>
+      </div>
+    </div>
 
-  <section class="case-section">
-    <h2>1. What</h2>
-    <p>An end-to-end room monitoring and power-saving node that repurposes salvaged temperature and humidity sensors on a <strong>Raspberry Pi Pico</strong>, adds an <strong>LED-based ambient light sensor</strong>, and relays live telemetry through a local Linux server to a custom Fire HD 10 tablet app.</p>
-  </section>
+    <article class="prose">
+      <figure class="figure">
+        <img src="../assets/iot_tablet_ui.png" alt="Custom Fire HD 10 Room Environment dashboard displaying live 71.4°F temperature and 44.2% relative humidity" />
+        <figcaption><strong>Live Room Environment Tablet Dashboard:</strong> Custom dark-mode wall display served from the local Ubuntu Linux REST server, automatically woken and put to sleep by the Pico's reverse-biased LED ambient light sensor.</figcaption>
+      </figure>
 
-  <section class="case-section">
-    <h2>2. How</h2>
-    <ul>
-      <li><strong>Sensor Salvage &amp; Calibration:</strong> Extracted separate temperature and humidity sensors from scrap devices, wired them to a Raspberry Pi Pico (12-bit oversampled ADC), and calibrated outputs in C++ (Arduino IDE) to match ambient room conditions.</li>
-      <li><strong>LED-as-Light-Sensor Screen Automation:</strong> Repurposed an LED wired to the Pico (<span class="mono">GP16</span>/<span class="mono">GP17</span>) as a room light detector. When ambient light drops below the threshold (lights off), the server automatically turns off/sleeps all room screens to save power; when light rises above the threshold (someone enters), the screens wake back up.</li>
-      <li><strong>Server Relay &amp; Live Display:</strong> Connected the node to a local Ubuntu Linux server (<span class="mono">:8095</span> REST API) streaming live temperature, humidity, and light state to the custom Android tablet dashboard.</li>
-    </ul>
-  </section>
+      <h2>1. System Architecture</h2>
+      <div class="figure">
+        <div class="flow-preview" style="padding:18px 6px;">
+          <div class="flow-node"><strong>LCD Hygrometer</strong><span>Ref / Therm / RH Phases</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><strong>RPi Pico (RP2040)</strong><span>Raw Counts + LED Sense</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><strong>Ubuntu Linux Server</strong><span>Ratiometric Fit + Raw DB</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><strong>Fire HD 10 App</strong><span>Live UI &amp; Auto-Sleep</span></div>
+        </div>
+      </div>
 
-  <section class="case-section">
-    <h2>3. Results</h2>
-    <ul>
-      <li><strong>~5.5 s continuous polling</strong> for live room temperature (&deg;F/&deg;C) and relative humidity (%RH) with zero off-the-shelf smart-home hubs.</li>
-      <li><strong>Automated screen power-saving (measured thresholds):</strong> Lights ON &asymp; <strong>78&ndash;83 ms</strong>, dark &asymp; <strong>113&ndash;127 ms</strong>; switches <strong>ON</strong> after <strong>2 s &lt; 95 ms</strong> and <strong>OFF</strong> after <strong>60 s &gt; 103 ms</strong> so passing shadows never falsely sleep/wake the displays.</li>
-    </ul>
-  </section>
+            <h2>2. Hardware Teardown &amp; Rev 1 Bring-Up</h2>
+      <p>
+        Before committing to a final soldered assembly, I cracked open an inexpensive LCD hygrometer (<code>D29_R1.1</code>),
+        probed its thermistor (<code>RT1</code>) and capacitive humidity plate (<code>RH1</code>) against the Raspberry Pi Pico
+        using a taped bench test rig, and then soldered tap leads directly onto the green PCB's oscillator and power nodes.
+        The photos below document the Rev 1 teardown and bench bring-up.
+      </p>
+      <div class="two-col">
+        <figure class="figure">
+          <img src="../assets/iot_pcb_rev1.jpg" alt="Close-up of reverse-engineered D29_R1.1 hygrometer PCB showing COB ASIC U1, RT1 thermistor, RH1 humidity plate, and soldered tap wires" style="height:260px; width:100%; object-fit:cover;" />
+          <figcaption><strong>Rev 1 Soldered PCB Tap:</strong> <code>D29_R1.1</code> hygrometer PCB showing the black COB ASIC (<code>U1</code>), capacitive humidity plate (<code>RH1</code>), thermistor pads (<code>RT1</code>), passives (<code>C1–C5</code>, <code>R1–R3</code>), and soldered jumper taps.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../assets/iot_bench_rev1.jpg" alt="Initial taped-on reverse-engineering bench setup probing hygrometer thermistor and humidity plate into Raspberry Pi Pico" style="height:260px; width:100%; object-fit:cover;" />
+          <figcaption><strong>Initial Bench Probing Rig:</strong> Taped-on test setup tapping the cracked-open hygrometer housing and sensor leads into the Raspberry Pi Pico to verify the ~5.55 s multiplexed RC-oscillator phases.</figcaption>
+        </figure>
+      </div>
 
-  <section class="case-section">
-    <h2>Pico Firmware (<span class="mono">pico_temp_humidity.ino</span>)</h2>
-    <p>C++ firmware written in Arduino IDE sampling both salvaged analog sensors (12-bit oversampled ADC), applying empirical calibration, and streaming JSON telemetry over USB serial to the local Linux server:
-      <a href="../assets/iot/pico_temp_humidity.ino" style="color:var(--accent);font-weight:600;">Download <span class="mono">.ino</span> &darr;</a>
-      &nbsp;&middot;&nbsp;
-      <a href="https://github.com/visheshgoyal-ee/pico-temp-humidity-iot" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub Repo &nearr;</a>
-    </p>
-  </section>
+      <h2>3. Key Engineering Decisions</h2>
+      <ul>
+        <li><strong>Tapped the Existing LCD Hygrometer Instead of Adding a Sensor Chip:</strong> Reverse-engineered an inexpensive digital hygrometer whose internal ASIC sequentially switches a <em>reference resistor</em>, a <em>thermistor</em>, and a <em>capacitive humidity plate</em> into a shared RC oscillator every <strong>~5.55 s</strong>. The Pico counts oscillations during each phase directly.</li>
+        <li><strong>Ratiometric Ratios Instead of Raw Frequencies:</strong> Each thermistor and humidity count is normalized against the reference-resistor count captured in the <em>same</em> 5.55 s cycle, canceling common-mode supply voltage, capacitor aging, and clock drift.</li>
+        <li><strong>Empirical Calibration Against the LCD Display:</strong> Generic datasheet equations read ~6 °F low. Fitted <strong>33 temperature</strong> and <strong>34 humidity</strong> calibration points to reach <strong>±0.5 °F</strong> and <strong>±2.1 %RH</strong> agreement with the LCD reference (explicitly distinguished as display agreement rather than NIST-traceable absolute accuracy).</li>
+        <li><strong>Thin MCU, Thick Server + Permanent Raw Logging:</strong> The Pico streams uncalibrated raw cycle counts only; the Ubuntu Linux server performs conversion, database persistence, and web rendering. Storing raw counts permanently enables full historical reprocessing whenever calibration or filtering logic improves.</li>
+        <li><strong>Single-Core Deterministic Scheduling for LED Ambient Sensing (<code>GP16/GP17</code>):</strong> Repurposed a standard LED as a reverse-biased p-n junction-capacitance discharge photodiode (<strong>78–83 ms</strong> lights ON vs. <strong>113–127 ms</strong> dark; asymmetric <strong>2 s &lt; 95 ms</strong> wake / <strong>60 s &gt; 103 ms</strong> sleep). Running light sensing on the RP2040's second core caused bus/interrupt contention that skewed hygrometer counts by <strong>9–50%</strong>—moving LED sensing onto the <strong>same core between hygrometer cycles</strong> eliminated the skew completely.</li>
+      </ul>
 
-  <footer style="margin-top:44px;">
-    <div class="foot-inner">
-      <a href="fsae-shutdown.html">&larr; Prev: FSAE Wiring &amp; PCB</a>
-      <a href="micro-robot.html">Next: Autonomous EV &amp; Micro-Robot &rarr;</a>
+      <h2>4. What Broke &amp; Root-Cause Fixes</h2>
+      <table class="debug-tbl">
+        <thead>
+          <tr><th>Failure Mode Observed</th><th>Root Cause</th><th>Engineering Fix &amp; Outcome</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Skipped measurement cycles</strong> after adding LED sensing</td>
+            <td>Firmware attempted to predict hygrometer cycle start times open-loop, drifting out of sync.</td>
+            <td>Reverted to deterministic cycle-start edge detection on every 5.55 s cycle.</td>
+          </tr>
+          <tr>
+            <td><strong>9–50% oscillation count skew</strong> across cores</td>
+            <td>Running LED discharge timing on RP2040 Core 1 contended with Core 0 phase counting.</td>
+            <td>Scheduled LED discharge sensing strictly on the same core in the dead-time between cycles.</td>
+          </tr>
+          <tr>
+            <td><strong>“Sensor offline” on tablet</strong> while Pico stayed alive</td>
+            <td>Every HTTP dashboard request leaked an open database handle until hitting Linux's <code>1,024</code> file-descriptor limit.</td>
+            <td>Enforced deterministic connection closing in all request handlers; zero FD leaks since.</td>
+          </tr>
+          <tr>
+            <td><strong>Up to 50% of valid daily readings discarded</strong></td>
+            <td>(1) Reference frequency jumped between two levels ~2% apart and historical checks judged old cycles against the latest level; (2) weak-thermistor cutoff at 90% rejected 80–89% signals that were only <code>0.02 °F</code> off (median).</td>
+            <td>Evaluated each cycle against its own time-local reference baseline and lowered the cutoff to <strong>80%</strong> — then reprocessed permanent raw logs to <strong>recover ~20,900 readings</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Field reliability finding:</strong> intermittent thermistor/cycle dropouts</td>
+            <td>Mechanical fatigue on hand-soldered fly-wires (<code>GP26</code> thermistor / <code>GP27</code> cap leads).</td>
+            <td>Identified solder-joint strain relief as the primary physical weakness; queued for header/strain-relieved rework.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="hero-actions" style="margin-top:16px;">
+        <a class="btn btn-primary" href="https://github.com/visheshgoyal-ee/pico-temp-humidity-iot" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+
+      <div class="pager">
+        <a href="fsae-shutdown.html">← Prev: FSAE Harnesses &amp; PCB</a>
+        <a href="micro-robot.html">Next: Autonomous Micro-Robot →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
+      <div class="nav-links">
+        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">Email</a>
+      </div>
     </div>
   </footer>
-</main>
-<script src="../assets/lightbox.js"></script>
+  <script src="../lightbox.js"></script>
 </body>
 </html>

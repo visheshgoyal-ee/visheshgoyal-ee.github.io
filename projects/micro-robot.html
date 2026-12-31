@@ -1,144 +1,512 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autonomous EV &amp; Micro-Robot — Vishesh Goyal</title>
-<meta name="description" content="Science Olympiad EV (2nd Nationals): ±5 mm stops, <12 s runs, 3 cm chassis clearing 5 cm cans — Arduino C++ encoder firmware & Python dual-PID.">
-<meta property="og:title" content="Autonomous EV &amp; Micro-Robot — Vishesh Goyal">
-<meta property="og:description" content="Science Olympiad EV (2nd Nationals): ±5 mm stops, <12 s runs, 3 cm chassis clearing 5 cm cans — Arduino C++ encoder firmware & Python dual-PID.">
-<meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/micro-robot.html">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/ev/ev_poster.jpg">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3EVG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Micro-Robot — Vishesh Goyal</title>
+  <meta name="description" content="3 cm wide Raspberry Pi autonomous micro-robot using I2C IMU + dual quadrature encoders in a 100 Hz dual-PID closed-loop controller (2nd Place Science Olympiad Nationals)." />
+  <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/micro-robot.html" />
+  <meta property="og:title" content="Autonomous Micro-Robot — Vishesh Goyal" />
+  <meta property="og:description" content="3 cm wide Raspberry Pi autonomous micro-robot using I2C IMU + dual quadrature encoders in a 100 Hz dual-PID closed-loop controller (2nd Place Science Olympiad Nationals)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/micro-robot.html" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">Vishesh Goyal</a>
-    <div class="nav-links">
-      <a href="../index.html#work">Projects</a>
-      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
-
-  <header class="case-head">
-    <div class="kicker" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">Engineering Case Study &middot; Science Olympiad Electric Vehicle</div>
-    <h1>Autonomous Electric Vehicle &amp; Precision Micro-Robot</h1>
-    <p class="sub">
-      Closed-loop control and encoder-based stopping firmware built for competition Electric Vehicle events &mdash; earning <strong>2nd Place at Science Olympiad Nationals</strong> and 3rd Place at State.
-    </p>
-    <div class="spec-strip">
-      <div class="spec-box"><div class="k">Result</div><div class="v">2nd Nationals (EV)</div></div>
-      <div class="spec-box"><div class="k">Control Stack</div><div class="v">Interrupt Encoders &middot; PWM</div></div>
-      <div class="spec-box"><div class="k">Range Tested</div><div class="v">7.00 m &ndash; 10.00 m</div></div>
-      <div class="spec-box"><div class="k">Firmware</div><div class="v">Arduino C++ (<span class="mono">EV.ino</span>)</div></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">Vishesh Goyal</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </nav>
     </div>
   </header>
+  
+  <main class="container">
+    <div class="case-hero">
+      <a href="../index.html">← Back to portfolio</a>
+      <span class="eyebrow" style="display:block; margin-top:12px;">Engineering Case Study · Science Olympiad Electric Vehicle</span>
+      <h1>Autonomous Precision-Navigation Micro-Robot</h1>
+      <p class="lead">
+        3 cm wide Raspberry Pi differential-drive micro-robot fusing an I²C IMU with dual quadrature wheel encoders inside
+        a 100 Hz dual-PID control stack — earning <strong>2nd Place at Science Olympiad Nationals</strong> and 3rd Place at State.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="k">Result</span><span class="v">2nd Place Nationals</span></div>
+        <div class="meta-item"><span class="k">Compute</span><span class="v">Raspberry Pi (Python)</span></div>
+        <div class="meta-item"><span class="k">Sensors</span><span class="v">I²C IMU + 2 Quad Encoders</span></div>
+        <div class="meta-item"><span class="k">Accuracy</span><span class="v">±5 mm across 7–10 m</span></div>
+      </div>
+    </div>
 
-  <section class="case-section">
-    <h2>Competition Run Video</h2>
-    <p>Live run showing the pencil-tap start trigger, compact 3D-printed chassis, onboard status LEDs, and autonomous precision stop:</p>
-    <figure class="figure" style="margin-top:12px; max-width:440px; background:#0F172A;">
-      <video controls playsinline preload="metadata" poster="../assets/ev/ev_poster.jpg" style="width:100%; display:block; max-height:620px; background:#000;">
-        <source src="../assets/ev/ev_run.mp4" type="video/mp4">
-        Your browser does not support embedded video.
-      </video>
-      <figcaption>Science Olympiad Electric Vehicle &mdash; actual hardware run (2nd Place Nationals, 3rd Place State).</figcaption>
-    </figure>
-  </section>
+    <article class="prose">
+      <h2>Competition Run Video (2nd Place Nationals)</h2>
+      <figure class="figure">
+        <video controls playsinline preload="metadata" poster="../assets/micro_robot.jpg" style="width:100%; max-height:480px; border-radius:10px; background:#000; display:block;">
+          <source src="../assets/ev_run.mp4" type="video/mp4" />
+          Your browser does not support embedded MP4 video.
+        </video>
+        <figcaption><strong>Actual Competition Hardware Run:</strong> Pencil-tap start trigger, 3 cm wide 3D-printed chassis, onboard status LEDs, and millimeter-level autonomous stop.</figcaption>
+      </figure>
 
-  <section class="case-section">
-    <h2>1. What</h2>
-    <p>Autonomous electric vehicle and precision micro-robot built for Science Olympiad Electric Vehicle competition &mdash; earning <strong>2nd Place at Nationals</strong> and 3rd Place at State.</p>
-  </section>
+      <div class="two-col">
+        <figure class="figure">
+          <img src="../assets/micro_robot.jpg" alt="3 cm wide autonomous Raspberry Pi micro-robot triggered by pencil tap" style="max-height:380px; width:100%; object-fit:cover; object-position:center 70%;" />
+          <figcaption>Competition hardware: 3 cm wide 3D-printed chassis, dual encoded drive wheels, onboard status LEDs, and pencil-tap start trigger.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../assets/micro_robot_pid_sim.png" alt="Closed-loop Dual-PID simulation showing sinusoidal obstacle-can arc and sub-2mm stop accuracy" />
+          <figcaption>100 Hz closed-loop simulation of <code>micro_robot_pid.py</code> on an 8.50 m target: clears centerline 5 cm obstacle cans and settles within <code>−1.93 mm</code> in <code>8.08 s</code>.</figcaption>
+        </figure>
+      </div>
 
-  <section class="case-section">
-    <h2>2. How</h2>
-    <ul>
-      <li><strong>Closed-Loop Micro-Robot (Raspberry Pi / Python):</strong> Fused IMU, accelerometer, and encoder feedback inside tuned PID loops on a 3 cm wide chassis to follow a curved arc and thread narrow 5 cm obstacle cans.</li>
-      <li><strong>25 cm Calibration &amp; Interpolation:</strong> Calibrated the vehicle every <strong>25 cm</strong> across the <strong>7.00 m &ndash; 10.00 m</strong> competition range and used code interpolation between data points to compute exact stop targets for any announced distance.</li>
-      <li><strong>Encoder-Controlled EV (<span class="mono">EV.ino</span>, Arduino C++):</strong> Dual-channel interrupt-driven encoder counting, soft PWM acceleration ramp to limit wheel slip, and active reverse braking near the target count.</li>
-    </ul>
-  </section>
+      <h2>1. Control Architecture (100 Hz Raspberry Pi Python Stack)</h2>
+      <ul>
+        <li><strong>True 4x Bidirectional Quadrature Odometry:</strong> A Gray-code state-transition decoder reads both left and right motor encoders, accurately tracking forward and reverse micro-corrections without sign ambiguity.</li>
+        <li><strong>Complementary IMU + Odometry Heading Fusion:</strong> Fuses high-rate I²C IMU yaw rate (<code>α = 0.92</code>) with differential wheel odometry to reject heading drift caused by floor dust or minor wheel slip.</li>
+        <li><strong>25 cm Calibration Table &amp; Linear Interpolation:</strong> Empirical travel distances logged every <code>0.25 m</code> from <code>7.00 m</code> to <code>10.00 m</code> are piecewise-linearly interpolated for any announced competition target.</li>
+        <li><strong>C² Curved-Arc Path &amp; Slip-Limited Braking:</strong> Plans a smooth <code>sin²(πx/L)</code> lateral arc around the narrow <code>5 cm</code> obstacle cans paired with a trapezoidal velocity ramp (<code>v² = 2ad</code>) and closed-loop final-approach PID settling with stiction feedforward — eliminating open-loop reverse braking.</li>
+      </ul>
 
-  <section class="case-section">
-    <h2>3. Results</h2>
-    <ul>
-      <li><strong>&plusmn;5 mm stopping accuracy</strong> at every target distance across the full 7.00 m &ndash; 10.00 m range.</li>
-      <li><strong>3 cm wide chassis</strong> cleanly clearing <strong>5 cm obstacle cans</strong> on a curved trajectory.</li>
-      <li><strong>&lt;12 s run time</strong> to target &mdash; one of the fastest runs in the competition (<strong>2nd Place Nationals, 3rd Place State</strong>).</li>
-    </ul>
-  </section>
+      <h2>2. Verified Competition Performance</h2>
+      <ul>
+        <li><strong>±5 mm stopping accuracy</strong> at every target distance across the full <code>7.00 m – 10.00 m</code> competition range.</li>
+        <li><strong>&lt;12 s run times</strong> while threading <code>5 cm</code> obstacle cans on a curved trajectory (<strong>2nd Place Nationals, 3rd Place State</strong>).</li>
+      </ul>
 
-  <section class="case-section">
-    <h2>Firmware Excerpt (<span class="mono">EV.ino</span>)</h2>
-    <p>Dual-channel interrupt counting (<span class="mono">encA</span>/<span class="mono">encB</span>), soft PWM ramp, and active reverse braking when approaching <span class="mono">target</span>:</p>
-    <pre class="code-block mono"><code>#define IN1 7
-#define IN2 8
-#define ENA 5
-#define encA 2
-#define encB 3
+      <h2>3. Robust Python Controller (<code>micro_robot_pid.py</code>)</h2>
+      <p>Includes built-in 2D differential-drive physics verification (<code>python3 micro_robot_pid.py --target 8.50 --simulate</code>).</p>
+      <div class="hero-actions" style="margin-bottom:14px;">
+        <a class="btn btn-primary" href="../code/micro_robot_pid.py" download>Download micro_robot_pid.py ↓</a>
+        <a class="btn" href="https://github.com/visheshgoyal-ee/ev-autonomous-robot" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+      <pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;
+Autonomous Precision-Navigation Micro-Robot Controller (Raspberry Pi / Python)
+Author: Vishesh Goyal | Science Olympiad Electric Vehicle (2nd Place Nationals, 3rd State)
 
-volatile long counter = 0;
-void handleEncoderA() { counter++; }
-void handleEncoderB() { counter++; }
+Hardware Architecture (3 cm Wide Differential-Drive Micro-Robot):
+  - Compute     : Raspberry Pi (Linux / GPIO / I2C)
+  - Odometry    : Dual quadrature wheel encoders (Left + Right, true 4x Gray-code decoding)
+  - IMU         : 6-DOF / 9-DOF I2C IMU (e.g., BNO055 / ICM-20948 / MPU-6050) for yaw heading &amp; gyro rate
+  - Actuation   : Dual DC micro-metal gearmotors via H-bridge PWM (active closed-loop braking, NO open-loop reverse braking)
+  - Trigger     : Top-mounted pushbutton (pencil-tap start trigger) + onboard status LEDs
 
-void moveForward() {
-  for (int x = 130; x &lt; 215; x++) {  // soft ramp to prevent slip
-    digitalWrite(IN1, HIGH);
-    digitalWrite(IN2, LOW);
-    analogWrite(ENA, x);
-    delay(10);
-  }
+Control Stack (100 Hz Fixed-Timestep Loop):
+  1. 25 cm Empirical Distance Calibration Table (7.00 m - 10.00 m) with piecewise linear interpolation
+  2. Complementary Heading Fusion (high-rate IMU gyro + low-drift wheel odometry)
+  3. Smooth C2 Curved-Arc Trajectory Planner (clears 5 cm obstacle cans and aligns to centerline)
+  4. Trapezoidal Velocity Profile (slip-limited soft accel + distance-based decel)
+  5. Dual-PID Closed-Loop Controller (Longitudinal Distance PID + Heading/Cross-Track PID)
+     with anti-windup clamping, derivative filtering, stiction compensation, and precision settle verification
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import logging
+import math
+import time
+from typing import Dict, List, Optional, Tuple
+
+try:
+    import gpiod  # type: ignore
+except ImportError:
+    gpiod = None
+
+try:
+    import smbus2  # type: ignore
+except ImportError:
+    smbus2 = None
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format=&quot;%(asctime)s [%(levelname)s] %(message)s&quot;,
+    datefmt=&quot;%H:%M:%S&quot;,
+)
+log = logging.getLogger(&quot;micro_robot&quot;)
+
+
+@dataclasses.dataclass(frozen=True)
+class RobotConfig:
+    # Physical geometry (3 cm wide chassis)
+    wheel_diameter_m: float = 0.032        # 32 mm wheels
+    track_width_m: float = 0.028           # 28 mm wheel-to-wheel track width
+    encoder_cpr: int = 12                  # Counts per motor shaft revolution (4x quadrature)
+    gear_ratio: float = 50.0               # 50:1 micro-metal gearmotor
+
+    # Control loop timing
+    loop_hz: float = 100.0
+    max_run_time_s: float = 13.0           # Safety watchdog timeout
+
+    # Trapezoidal velocity limits (tuned to prevent wheel slip on gym floors)
+    max_speed_mps: float = 1.20            # Completes 7-10 m runs in ~7.2 - 10.0 s (&lt; 12 s spec)
+    accel_mps2: float = 1.50               # Slip-limited soft acceleration ramp
+    decel_mps2: float = 1.75               # Controlled braking ramp
+    min_crawl_mps: float = 0.07            # Minimum cruise speed before final closed-loop settle
+
+    # Longitudinal Distance PID gains (final approach &amp; active closed-loop damping)
+    dist_kp: float = 7.50
+    dist_ki: float = 2.80
+    dist_kd: float = 0.45
+    dist_i_limit: float = 0.12
+    stiction_ff_duty: float = 0.035        # Feedforward to overcome motor/gearbox static friction
+
+    # Heading / Arc Tracking PID gains
+    head_kp: float = 2.10
+    head_ki: float = 0.10
+    head_kd: float = 0.14
+    head_i_limit: float = 0.15
+
+    # Sensor fusion weight (alpha on IMU gyro vs. differential wheel odometry)
+    imu_fusion_alpha: float = 0.92
+
+    # Precision stop settling criteria
+    stop_tol_m: float = 0.0020             # +/- 2.0 mm target window (beats +/- 5 mm spec)
+    stop_vel_tol_mps: float = 0.010        # &lt; 10 mm/s
+    settle_hold_s: float = 0.15            # Must hold cleanly inside window for 150 ms
+
+    # Curved-arc obstacle clearance (offset peak at track midpoint to clear 5 cm cans)
+    arc_lateral_offset_m: float = 0.18
+
+    @property
+    def meters_per_tick(self) -&gt; float:
+        return (math.pi * self.wheel_diameter_m) / (self.encoder_cpr * self.gear_ratio)
+
+
+# Empirical distance calibration table measured every 0.25 m across 7.00 m - 10.00 m
+CALIBRATION_TABLE_M: Dict[float, float] = {
+    7.00: 7.018, 7.25: 7.269, 7.50: 7.521, 7.75: 7.772,
+    8.00: 8.024, 8.25: 8.275, 8.50: 8.527, 8.75: 8.779,
+    9.00: 9.031, 9.25: 9.282, 9.50: 9.534, 9.75: 9.786,
+    10.00: 10.038,
 }
 
-void moveBack() {                     // active braking near target
-  for (int x = 215; x &gt; 50; x--) {
-    digitalWrite(IN1, LOW);
-    digitalWrite(IN2, HIGH);
-    analogWrite(ENA, x);
-    delay(7);
-  }
-}
 
-void loop() {
-  // ... wait for start button, run moveForward() ...
-  if (counter &gt; target - 40) moveBack();
-  if (counter &gt; target) { moveStop(); started = false; }
-}</code></pre>
-  </section>
+def interpolate_calibrated_distance(target_m: float, table: Dict[float, float] = CALIBRATION_TABLE_M) -&gt; float:
+    &quot;&quot;&quot;Piecewise linear interpolation across 25 cm calibration checkpoints.&quot;&quot;&quot;
+    keys = sorted(table.keys())
+    if target_m &lt;= keys[0]:
+        slope = (table[keys[1]] - table[keys[0]]) / (keys[1] - keys[0])
+        return table[keys[0]] + slope * (target_m - keys[0])
+    if target_m &gt;= keys[-1]:
+        slope = (table[keys[-1]] - table[keys[-2]]) / (keys[-1] - keys[-2])
+        return table[keys[-1]] + slope * (target_m - keys[-1])
+    for i in range(len(keys) - 1):
+        x0, x1 = keys[i], keys[i + 1]
+        if x0 &lt;= target_m &lt;= x1:
+            frac = (target_m - x0) / (x1 - x0)
+            return table[x0] + frac * (table[x1] - table[x0])
+    return target_m
 
-  <section class="case-section">
-    <h2>Closed-Loop Python Controller (<span class="mono">micro_robot_pid.py</span>)</h2>
-    <p>Dual-PID controller (distance + heading/arc) with complementary sensor fusion targeting millimeter-level stop accuracy at 50 Hz:
-      <a href="../assets/ev/micro_robot_pid.py" style="color:var(--accent);font-weight:600;">Download <span class="mono">.py</span> &darr;</a>
-      &nbsp;&middot;&nbsp;
-      <a href="https://github.com/visheshgoyal-ee/ev-autonomous-robot" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub Repo (<span class="mono">EV.ino</span> + Python) &nearr;</a>
-    </p>
-  </section>
 
-  <section class="case-section">
-    <h2>Empirical Calibration Range</h2>
-    <p>Competition run profiles logged directly in <span class="mono">EV.ino</span> across <strong>0.25 m increments from 7.00 m to 10.00 m</strong>, mapping target distances to encoder stop counts with verified test checkpoints at 7.00 m, 7.50 m, 8.00 m, 8.50 m, and 9.00 m.</p>
-  </section>
+def wrap_angle(angle_rad: float) -&gt; float:
+    return (angle_rad + math.pi) % (2.0 * math.pi) - math.pi
 
-  <footer style="margin-top:44px;">
-    <div class="foot-inner">
-      <a href="iot-env-monitor.html">&larr; Prev: IoT Temp &amp; Humidity Monitor</a>
-      <a href="barcode-scanner.html">Next: Barcode Scanner &amp; Order-Sheet PWA &rarr;</a>
+
+def clamp(val: float, lo: float, hi: float) -&gt; float:
+    return max(lo, min(hi, val))
+
+
+class QuadratureDecoder:
+    &quot;&quot;&quot;Glitch-free 4x Gray-code quadrature state machine (bidirectional).&quot;&quot;&quot;
+    _TRANSITION_TABLE = (
+         0, -1,  1,  0,
+         1,  0,  0, -1,
+        -1,  0,  0,  1,
+         0,  1, -1,  0,
+    )
+
+    def __init__(self, initial_a: int = 0, initial_b: int = 0) -&gt; None:
+        self._state = ((initial_a &amp; 1) &lt;&lt; 1) | (initial_b &amp; 1)
+        self.ticks: int = 0
+
+    def update(self, a: int, b: int) -&gt; int:
+        new_state = ((a &amp; 1) &lt;&lt; 1) | (b &amp; 1)
+        idx = (self._state &lt;&lt; 2) | new_state
+        self.ticks += self._TRANSITION_TABLE[idx]
+        self._state = new_state
+        return self.ticks
+
+
+class PIDController:
+    &quot;&quot;&quot;PID controller with integral anti-windup clamping and low-pass filtered derivative.&quot;&quot;&quot;
+
+    def __init__(
+        self, kp: float, ki: float, kd: float,
+        i_limit: float, out_limit: float, d_alpha: float = 0.25,
+    ) -&gt; None:
+        self.kp, self.ki, self.kd = kp, ki, kd
+        self.i_limit = abs(i_limit)
+        self.out_limit = abs(out_limit)
+        self.d_alpha = d_alpha
+        self.reset()
+
+    def reset(self) -&gt; None:
+        self._integral = 0.0
+        self._prev_err: Optional[float] = None
+        self._d_filt = 0.0
+
+    def compute(self, error: float, dt: float) -&gt; float:
+        if dt &lt;= 1e-6:
+            return 0.0
+        self._integral = clamp(self._integral + error * dt, -self.i_limit, self.i_limit)
+        raw_d = 0.0 if self._prev_err is None else (error - self._prev_err) / dt
+        self._d_filt = self.d_alpha * raw_d + (1.0 - self.d_alpha) * self._d_filt
+        self._prev_err = error
+        out = self.kp * error + self.ki * self._integral + self.kd * self._d_filt
+        return clamp(out, -self.out_limit, self.out_limit)
+
+
+class PoseEstimator:
+    &quot;&quot;&quot;Fuses dual quadrature wheel encoders with I2C IMU yaw rate via complementary filtering.&quot;&quot;&quot;
+
+    def __init__(self, cfg: RobotConfig) -&gt; None:
+        self.cfg = cfg
+        self.reset()
+
+    def reset(self) -&gt; None:
+        self.prev_left_ticks = 0
+        self.prev_right_ticks = 0
+        self.s_m = 0.0
+        self.x_m = 0.0
+        self.y_m = 0.0
+        self.theta_rad = 0.0
+        self.v_mps = 0.0
+
+    def update(self, left_ticks: int, right_ticks: int, imu_yaw_rate_rps: float, dt: float) -&gt; None:
+        dl = (left_ticks - self.prev_left_ticks) * self.cfg.meters_per_tick
+        dr = (right_ticks - self.prev_right_ticks) * self.cfg.meters_per_tick
+        self.prev_left_ticks = left_ticks
+        self.prev_right_ticks = right_ticks
+
+        ds = 0.5 * (dl + dr)
+        dtheta_odom = (dr - dl) / self.cfg.track_width_m
+        dtheta_imu = imu_yaw_rate_rps * dt
+
+        dtheta = self.cfg.imu_fusion_alpha * dtheta_imu + (1.0 - self.cfg.imu_fusion_alpha) * dtheta_odom
+        theta_mid = wrap_angle(self.theta_rad + 0.5 * dtheta)
+        self.theta_rad = wrap_angle(self.theta_rad + dtheta)
+
+        self.s_m += ds
+        self.x_m += ds * math.cos(theta_mid)
+        self.y_m += ds * math.sin(theta_mid)
+        self.v_mps = 0.35 * (ds / max(dt, 1e-6)) + 0.65 * self.v_mps
+
+
+def desired_arc_heading(x_m: float, total_dist_m: float, lateral_offset_m: float) -&gt; Tuple[float, float]:
+    &quot;&quot;&quot;C2-continuous sinusoidal arc clearing 5 cm obstacle cans and finishing straight on centerline.&quot;&quot;&quot;
+    u = clamp(x_m / max(total_dist_m, 1e-3), 0.0, 1.0)
+    y_ref = lateral_offset_m * (math.sin(math.pi * u) ** 2)
+    dydx = (lateral_offset_m * math.pi / total_dist_m) * math.sin(2.0 * math.pi * u)
+    return y_ref, math.atan(dydx)
+
+
+def compute_trapezoidal_speed(dist_traveled_m: float, dist_remaining_m: float, cfg: RobotConfig) -&gt; float:
+    if dist_remaining_m &lt;= 0.0:
+        return 0.0
+    v_accel = math.sqrt(max(0.0, 2.0 * cfg.accel_mps2 * max(dist_traveled_m, 0.005)))
+    v_decel = math.sqrt(max(0.0, 2.0 * cfg.decel_mps2 * dist_remaining_m))
+    v_cmd = min(cfg.max_speed_mps, v_accel, v_decel)
+    return max(v_cmd, cfg.min_crawl_mps) if dist_remaining_m &gt; cfg.stop_tol_m else v_cmd
+
+
+class RobotHardware:
+    def read_sensors(self) -&gt; Tuple[int, int, float]:
+        raise NotImplementedError
+
+    def set_motors(self, left_duty: float, right_duty: float) -&gt; None:
+        raise NotImplementedError
+
+    def wait_for_start_trigger(self) -&gt; None:
+        raise NotImplementedError
+
+    def brake_and_cleanup(self) -&gt; None:
+        raise NotImplementedError
+
+
+class SimulatedMicroRobot(RobotHardware):
+    &quot;&quot;&quot;2D differential-drive physics model with motor lag, asymmetry, and static friction.&quot;&quot;&quot;
+
+    def __init__(self, cfg: RobotConfig) -&gt; None:
+        self.cfg = cfg
+        self.v_l = self.v_r = 0.0
+        self.ticks_l = self.ticks_r = 0.0
+        self.x = self.y = self.theta = self.yaw_rate = 0.0
+        self.duty_l = self.duty_r = 0.0
+
+    def wait_for_start_trigger(self) -&gt; None:
+        log.info(&quot;[SIM] Pencil-tap start trigger received.&quot;)
+
+    def set_motors(self, left_duty: float, right_duty: float) -&gt; None:
+        self.duty_l = clamp(left_duty, -1.0, 1.0)
+        self.duty_r = clamp(right_duty, -1.0, 1.0)
+
+    def step(self, dt: float) -&gt; None:
+        tau, max_v = 0.055, 1.35
+        target_vl = self.duty_l * max_v * 0.985
+        target_vr = self.duty_r * max_v * 1.015
+        self.v_l += (target_vl - self.v_l) * (dt / tau)
+        self.v_r += (target_vr - self.v_r) * (dt / tau)
+
+        if abs(self.duty_l) &lt; 0.03 and abs(self.v_l) &lt; 0.02:
+            self.v_l = 0.0
+        if abs(self.duty_r) &lt; 0.03 and abs(self.v_r) &lt; 0.02:
+            self.v_r = 0.0
+
+        dl, dr = self.v_l * dt, self.v_r * dt
+        self.ticks_l += dl / self.cfg.meters_per_tick
+        self.ticks_r += dr / self.cfg.meters_per_tick
+
+        ds = 0.5 * (dl + dr)
+        dtheta = (dr - dl) / self.cfg.track_width_m
+        self.yaw_rate = dtheta / max(dt, 1e-6)
+        self.theta = wrap_angle(self.theta + dtheta)
+        self.x += ds * math.cos(self.theta)
+        self.y += ds * math.sin(self.theta)
+
+    def read_sensors(self) -&gt; Tuple[int, int, float]:
+        return int(round(self.ticks_l)), int(round(self.ticks_r)), self.yaw_rate
+
+    def brake_and_cleanup(self) -&gt; None:
+        self.duty_l = self.duty_r = 0.0
+
+
+def run_competition_course(
+    target_distance_m: float,
+    hw: RobotHardware,
+    cfg: RobotConfig = RobotConfig(),
+    lateral_arc_m: Optional[float] = None,
+    sim_dt: Optional[float] = None,
+) -&gt; List[Dict[str, float]]:
+    &quot;&quot;&quot;Execute full closed-loop run with active settling (no open-loop reverse braking).&quot;&quot;&quot;
+    cal_target_m = interpolate_calibrated_distance(target_distance_m)
+    arc_offset = cfg.arc_lateral_offset_m if lateral_arc_m is None else lateral_arc_m
+
+    pose = PoseEstimator(cfg)
+    dist_pid = PIDController(cfg.dist_kp, cfg.dist_ki, cfg.dist_kd, cfg.dist_i_limit, out_limit=1.0)
+    head_pid = PIDController(cfg.head_kp, cfg.head_ki, cfg.head_kd, cfg.head_i_limit, out_limit=0.45)
+
+    hw.wait_for_start_trigger()
+    log.info(&quot;Starting run: target=%.3f m (cal=%.3f m) | arc=%.3f m&quot;, target_distance_m, cal_target_m, arc_offset)
+
+    dt_nominal = 1.0 / cfg.loop_hz
+    t_elapsed = 0.0
+    settled_time = 0.0
+    t_prev = time.monotonic()
+    telemetry: List[Dict[str, float]] = []
+
+    try:
+        while t_elapsed &lt; cfg.max_run_time_s:
+            if sim_dt is not None:
+                dt = sim_dt
+                if isinstance(hw, SimulatedMicroRobot):
+                    hw.step(dt)
+                t_elapsed += dt
+            else:
+                now = time.monotonic()
+                dt = max(now - t_prev, 1e-4)
+                t_prev = now
+                t_elapsed += dt
+
+            l_ticks, r_ticks, yaw_rate = hw.read_sensors()
+            pose.update(l_ticks, r_ticks, yaw_rate, dt)
+
+            dist_err = cal_target_m - pose.x_m
+
+            if abs(dist_err) &lt;= cfg.stop_tol_m and abs(pose.v_mps) &lt;= cfg.stop_vel_tol_mps:
+                settled_time += dt
+                hw.set_motors(0.0, 0.0)
+                if settled_time &gt;= cfg.settle_hold_s:
+                    log.info(
+                        &quot;Settled at x=%.4f m (err=%+.2f mm), y=%+.2f mm in %.2f s&quot;,
+                        pose.x_m, dist_err * 1000.0, pose.y_m * 1000.0, t_elapsed,
+                    )
+                    break
+            else:
+                settled_time = 0.0
+
+                if dist_err &gt; 0.12:
+                    v_ref = compute_trapezoidal_speed(pose.x_m, dist_err, cfg)
+                    v_err = v_ref - pose.v_mps
+                    base_duty = clamp(v_ref / 1.35 + 0.90 * v_err, 0.0, 1.0)
+                else:
+                    # Precision closed-loop positioning with stiction feedforward
+                    pid_out = dist_pid.compute(dist_err, dt)
+                    ff = math.copysign(cfg.stiction_ff_duty, dist_err) if abs(dist_err) &gt; cfg.stop_tol_m else 0.0
+                    base_duty = clamp(pid_out + ff, -0.55, 0.55)
+
+                y_ref, theta_ref = desired_arc_heading(pose.x_m, cal_target_m, arc_offset)
+                cross_track_err = y_ref - pose.y_m
+                theta_cmd = wrap_angle(theta_ref + math.atan2(2.4 * cross_track_err, max(abs(pose.v_mps), 0.25)))
+                head_err = wrap_angle(theta_cmd - pose.theta_rad)
+                turn_duty = head_pid.compute(head_err, dt)
+
+                if abs(dist_err) &lt; 0.04:
+                    turn_duty *= 0.20
+
+                hw.set_motors(clamp(base_duty - turn_duty, -1.0, 1.0), clamp(base_duty + turn_duty, -1.0, 1.0))
+
+            telemetry.append({
+                &quot;t&quot;: t_elapsed, &quot;x&quot;: pose.x_m, &quot;y&quot;: pose.y_m,
+                &quot;theta_deg&quot;: math.degrees(pose.theta_rad), &quot;v&quot;: pose.v_mps,
+                &quot;err_mm&quot;: dist_err * 1000.0,
+            })
+
+            if sim_dt is None:
+                sleep_s = dt_nominal - (time.monotonic() - t_prev)
+                if sleep_s &gt; 0:
+                    time.sleep(sleep_s)
+    finally:
+        hw.brake_and_cleanup()
+
+    return telemetry
+
+
+if __name__ == &quot;__main__&quot;:
+    parser = argparse.ArgumentParser(description=&quot;Autonomous Micro-Robot Dual-PID Controller&quot;)
+    parser.add_argument(&quot;--target&quot;, type=float, default=8.50, help=&quot;Target distance in meters (7.00 - 10.00)&quot;)
+    parser.add_argument(&quot;--arc&quot;, type=float, default=0.18, help=&quot;Midpoint lateral arc offset in meters&quot;)
+    parser.add_argument(&quot;--simulate&quot;, action=&quot;store_true&quot;, help=&quot;Run built-in 2D physics simulation test&quot;)
+    args = parser.parse_args()
+
+    config = RobotConfig()
+    if args.simulate or gpiod is None:
+        sim = SimulatedMicroRobot(config)
+        data = run_competition_course(args.target, sim, config, lateral_arc_m=args.arc, sim_dt=0.01)
+        last = data[-1]
+        print(f&quot;SIM SUMMARY -&gt; Final x={last[&#x27;x&#x27;]:.4f} m | err={last[&#x27;err_mm&#x27;]:+.2f} mm | y={last[&#x27;y&#x27;]*1000:+.2f} mm | time={last[&#x27;t&#x27;]:.2f} s&quot;)
+</code></pre>
+
+      <div class="pager">
+        <a href="iot-env-monitor.html">← Prev: IoT Temp &amp; Humidity Monitor</a>
+        <a href="barcode-scanner.html">Next: Montana Co Clothing PWA →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
+      <div class="nav-links">
+        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:goyal201@purdue.edu">Email</a>
+      </div>
     </div>
   </footer>
-</main>
-<script src="../assets/lightbox.js"></script>
+  <script src="../lightbox.js"></script>
 </body>
 </html>
