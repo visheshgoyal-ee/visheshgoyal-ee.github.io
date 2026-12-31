@@ -39,30 +39,46 @@
   </header>
 
   <section class="case-section">
-    <h2>Iterative Validation Cycle</h2>
-    <figure class="figure" style="padding:20px; background:#0F2342;">
-      <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 1 L10 5 L0 9 z" fill="#60A5FA"/>
-          </marker>
-        </defs>
-        <rect x="6" y="20" width="174" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Mass Characterization</text>
-        <text x="93" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Variable Payloads</text>
-        <line x1="184" y1="60" x2="216" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="218" y="20" width="180" height="80" rx="12" fill="rgba(37,99,235,0.35)" stroke="#60A5FA"/>
-        <text x="308" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Stopping Mechanism</text>
-        <text x="308" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">Iterative Redesign</text>
-        <line x1="402" y1="60" x2="434" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="436" y="20" width="180" height="80" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <text x="526" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Drop-Test Trials</text>
-        <text x="526" y="75" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono,monospace" font-size="11">Error Logging</text>
-        <line x1="620" y1="60" x2="652" y2="60" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr)"/>
-        <rect x="654" y="20" width="160" height="80" rx="12" fill="#2563EB"/>
-        <text x="734" y="54" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Target Arrest</text>
-        <text x="734" y="75" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono,monospace" font-size="11">mm Accuracy</text>
+    <h2>Two-Stage Cord Architecture</h2>
+    <figure class="figure" style="padding:22px; background:#0F2342;">
+      <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <!-- Drop Bar / Anchor -->
+        <rect x="110" y="18" width="220" height="14" rx="4" fill="#94A3B8"/>
+        <circle cx="220" cy="36" r="6" fill="#E2E8F0"/>
+        <text x="348" y="30" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="12" font-weight="600">Drop Anchor / Release Rig</text>
+
+        <!-- Upper Paracord (non-elastic) -->
+        <line x1="220" y1="42" x2="220" y2="112" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+        <text x="242" y="76" fill="#FDE68A" font-family="Inter,sans-serif" font-size="12.5" font-weight="700">Upper Cord: Paracord</text>
+        <text x="242" y="93" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="10.5">Non-elastic &middot; sets coarse drop length</text>
+
+        <!-- Coupling knot / ring -->
+        <circle cx="220" cy="116" r="7" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="242" y="120" fill="#BAE6FD" font-family="JetBrains Mono,monospace" font-size="10">Low-slip coupler</text>
+
+        <!-- Lower Elastic Cord (zigzag spring) -->
+        <path d="M220 123 L220 132 L210 138 L230 146 L210 154 L230 162 L210 170 L230 178 L220 184 L220 192" fill="none" stroke="#60A5FA" stroke-width="3.5" stroke-linejoin="round"/>
+        <text x="242" y="154" fill="#93C5FD" font-family="Inter,sans-serif" font-size="12.5" font-weight="700">Lower Cord: Elastic Segment</text>
+        <text x="242" y="171" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="10.5">Absorbs kinetic energy safely</text>
+
+        <!-- Payload Mass -->
+        <rect x="192" y="192" width="56" height="36" rx="8" fill="#2563EB" stroke="#BFDBFE" stroke-width="1.5"/>
+        <text x="220" y="214" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">MASS</text>
+
+        <!-- Target line -->
+        <line x1="90" y1="242" x2="350" y2="242" stroke="#34D399" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <text x="360" y="246" fill="#A7F3D0" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">Target Height (mm repeatability)</text>
+
+        <!-- Right-side energy balance summary -->
+        <rect x="500" y="42" width="290" height="172" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+        <text x="524" y="72" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">Why Two-Stage Cord?</text>
+        <text x="524" y="98" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="12">&bull; Adjustable paracord handles</text>
+        <text x="536" y="116" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="12">large drop-height changes cleanly</text>
+        <text x="524" y="142" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="12">&bull; Consistent elastic lower cord</text>
+        <text x="536" y="160" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="12">keeps stiffness k predictable</text>
+        <text x="524" y="186" fill="#86EFAC" font-family="JetBrains Mono,monospace" font-size="10.5">m&middot;g&middot;h = &frac12;&middot;k&middot;&Delta;x&sup2; (+ loss fit)</text>
       </svg>
+      <figcaption>Dual-cord Bungee Drop configuration &mdash; non-elastic paracord upper segment paired with an elastic lower segment for repeatable stopping across variable masses.</figcaption>
     </figure>
   </section>
 
