@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Embedded Salinity Sensing Platform — Vishesh Goyal</title>
+<meta name="description" content="Science Olympiad Detector Building (2nd State): Rev 1.3 to Rev 3.4 noise-hardened ORP/conductivity front-end achieving nearest 10 ppm accuracy.">
+<meta property="og:title" content="Embedded Salinity Sensing Platform — Vishesh Goyal">
+<meta property="og:description" content="Science Olympiad Detector Building (2nd State): Rev 1.3 to Rev 3.4 noise-hardened ORP/conductivity front-end achieving nearest 10 ppm accuracy.">
+<meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/salinity-sensor.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/fsae/fsae_pcb_iso.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2342'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3EVG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +23,7 @@
     <a class="brand" href="../index.html">Vishesh Goyal</a>
     <div class="nav-links">
       <a href="../index.html#work">Projects</a>
-      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+      <a class="nav-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
     </div>
   </div>
 </nav>
@@ -440,7 +447,11 @@ void updateZoneLeds(int ppm) {
   digitalWrite(LED_GREEN, ppm &gt; LOW_MAX_PPM &amp;&amp; ppm &lt;= MID_MAX_PPM ? HIGH : LOW);
   digitalWrite(LED_BLUE,  ppm &gt; MID_MAX_PPM ? HIGH : LOW);
 }</code></pre>
-    <p style="margin-top:8px;"><a href="../assets/salinity/salinity_detector_reference.ino" style="color:var(--accent);font-weight:600;">Download full reference sketch (<span class="mono">.ino</span>) &darr;</a></p>
+    <p style="margin-top:8px;">
+      <a href="../assets/salinity/salinity_detector_reference.ino" style="color:var(--accent);font-weight:600;">Download reference sketch (<span class="mono">.ino</span>) &darr;</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/visheshgoyal-ee/salinity-detector" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub Repo &nearr;</a>
+    </p>
   </section>
 
   <footer style="margin-top:44px;">
@@ -450,5 +461,6 @@ void updateZoneLeds(int ppm) {
     </div>
   </footer>
 </main>
+<script src="../assets/lightbox.js"></script>
 </body>
 </html>

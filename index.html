@@ -99,11 +99,11 @@
   <div class="nav-inner">
     <a class="brand" href="index.html">Vishesh Goyal</a>
     <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:Goyal201@purdue.edu">Email</a>
-      <a class="nav-btn" href="Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
+      <a class="hide-xs" href="#work">Work</a>
+      <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="hide-xs" href="mailto:Goyal201@purdue.edu">Email</a>
+      <a class="nav-btn" href="Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
     </div>
   </div>
 </nav>
@@ -118,21 +118,22 @@
     </p>
       <div class="link-row">
       <a class="pill-link primary" href="#work">Browse Builds</a>
-      <a class="pill-link" href="Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
-      <a class="pill-link" href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-      <a class="pill-link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill-link" href="Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      <a class="pill-link" href="Vishesh_Goyal_Project_Portfolio.pdf" target="_blank" rel="noopener noreferrer">Portfolio PDF</a>
+      <a class="pill-link" href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="pill-link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a class="pill-link" href="mailto:Goyal201@purdue.edu">Goyal201@purdue.edu</a>
     </div>
   </section>
 
   <div class="section-bar" id="work">
     <div class="section-label">Selected Experience &amp; Engineering Projects</div>
-    <div class="filters" role="tablist" aria-label="Filter projects">
-      <button class="fbtn active" data-filter="all" type="button">All (6)</button>
-      <button class="fbtn" data-filter="embedded" type="button">Embedded</button>
-      <button class="fbtn" data-filter="hardware" type="button">PCB &amp; Hardware</button>
-      <button class="fbtn" data-filter="controls" type="button">Controls &amp; Mech</button>
-      <button class="fbtn" data-filter="software" type="button">Software</button>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="fbtn active" data-filter="all" type="button" aria-pressed="true">All (6)</button>
+      <button class="fbtn" data-filter="embedded" type="button" aria-pressed="false">Embedded</button>
+      <button class="fbtn" data-filter="hardware" type="button" aria-pressed="false">PCB &amp; Hardware</button>
+      <button class="fbtn" data-filter="controls" type="button" aria-pressed="false">Controls &amp; Mech</button>
+      <button class="fbtn" data-filter="software" type="button" aria-pressed="false">Software</button>
     </div>
   </div>
 
@@ -148,6 +149,7 @@
         <div class="meta">Purdue Formula SAE Electric (PF26) &middot; Aug 2026 &ndash; Present</div>
         <h2>Low-Voltage Wiring Harnesses &amp; 5V Latching Circuit PCB</h2>
         <p>Rapid Harness low-voltage integration, safety/shutdown system work, and a KiCad/ngspice 5V SCR latching fault-indicator PCB for Purdue's electric formula team.</p>
+        <div class="metric-row mono"><span class="metric-pill">Rapid Harness</span><span class="metric-pill">KiCad 10 + ngspice</span><span class="metric-pill">0 DRC Errors</span></div>
         <span class="open-link">Open harness photo, PCB renders &amp; debugging notes &rarr;</span>
       </div>
     </a>
@@ -183,6 +185,7 @@
         <div class="meta">Embedded IoT &middot; Hardware-to-App Pipeline</div>
         <h2>IoT Temp &amp; Humidity Monitor</h2>
         <p>Salvaged temp/humidity sensors wired to a Raspberry Pi Pico, calibrated in C++, relayed over a Linux server to a custom tablet app.</p>
+        <div class="metric-row mono"><span class="metric-pill">~5.5 s Poll</span><span class="metric-pill">LED Auto-Sleep</span><span class="metric-pill">RP2040 C++</span></div>
         <span class="open-link">Open system write-up &rarr;</span>
       </div>
     </a>
@@ -198,6 +201,7 @@
         <div class="meta">Embedded Controls &middot; Science Olympiad EV</div>
         <h2>Autonomous Precision-Navigation Micro-Robot</h2>
         <p>Closed-loop Raspberry Pi PID robot and Arduino C++ encoder-controlled electric vehicle firmware tuned for millimeter-level stops.</p>
+        <div class="metric-row mono"><span class="metric-pill">&plusmn;5 mm Stop</span><span class="metric-pill">&lt;12 s Run</span><span class="metric-pill">3 cm / 5 cm Cans</span></div>
         <span class="open-link">Watch run video &amp; inspect code &rarr;</span>
       </div>
     </a>
@@ -234,6 +238,7 @@
         <div class="meta">Full-Stack Web App &middot; JavaScript, PWA, Apps Script</div>
         <h2>Wholesale Barcode Scanner &amp; Order-Sheet PWA</h2>
         <p>Mobile-first offline-capable Code 128 barcode scanner with client-side business card OCR, Google Sheets backend, and automated PDF purchase orders.</p>
+        <div class="metric-row mono"><span class="metric-pill">15m &rarr; 2m Orders</span><span class="metric-pill">87 Items</span><span class="metric-pill">$0/mo Stack</span></div>
         <span class="open-link">Open project page &rarr;</span>
       </div>
     </a>
@@ -266,6 +271,7 @@
         <div class="meta">Instrumentation &middot; Detector Building</div>
         <h2>Embedded Salinity Sensing Platform</h2>
         <p>Arduino C/C++ data acquisition platform benchmarking probe materials and calibration curves for unknown aqueous solutions.</p>
+        <div class="metric-row mono"><span class="metric-pill">Nearest 10 ppm</span><span class="metric-pill">Rev 1.3 &rarr; 3.4</span><span class="metric-pill">0&ndash;5000 ppm</span></div>
         <span class="open-link">Open project page &rarr;</span>
       </div>
     </a>
@@ -288,6 +294,7 @@
         <div class="meta">Mechanical Design &amp; Test &middot; Bungee Drop</div>
         <h2>Variable-Payload Precision Deployment System</h2>
         <p>Iterative deployment and stopping mechanism arresting variable-mass payloads at a target height with millimeter repeatability.</p>
+        <div class="metric-row mono"><span class="metric-pill">&plusmn;1 cm</span><span class="metric-pill">5&ndash;10 m / 100&ndash;500 g</span><span class="metric-pill">RStudio Fit</span></div>
         <span class="open-link">Open project page &rarr;</span>
       </div>
     </a>
@@ -329,9 +336,9 @@
     <div class="foot-inner">
       <div><strong>Vishesh Goyal</strong> &middot; Purdue B.S. EE (May 2029) &middot; West Lafayette, IN / Solon, OH</div>
       <div style="display:flex; gap:16px;">
-        <a href="Vishesh_Goyal_Resume_EE.pdf" target="_blank">Resume PDF</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:Goyal201@purdue.edu">Email</a>
       </div>
     </div>
@@ -343,8 +350,9 @@ const btns = document.querySelectorAll('.fbtn');
 const cards = document.querySelectorAll('.work-card');
 btns.forEach(b => {
   b.addEventListener('click', () => {
-    btns.forEach(x => x.classList.remove('active'));
+    btns.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
     b.classList.add('active');
+    b.setAttribute('aria-pressed', 'true');
     const f = b.dataset.filter;
     cards.forEach(c => {
       const cats = (c.dataset.cat || '').split(/\s+/);
