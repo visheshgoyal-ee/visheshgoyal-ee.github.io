@@ -5,7 +5,7 @@ Live site: **[https://visheshgoyal-ee.github.io/](https://visheshgoyal-ee.github
 Static multi-page portfolio showcasing electrical engineering, embedded systems, controls, and full-stack projects from Purdue University B.S. Electrical Engineering (`Expected May 2029 · 68 Credits, 3-Year Track`).
 
 ## Included Case Studies
-1. **Purdue Formula SAE Electric (PF26)** — Concentric-twisted low-voltage chassis wiring harness (`Rapid Harness`) plus standalone 5V SCR/2N7000 hardware-latched shutdown bench PCB (`KiCad 10` schematic, `.tran` verification, 3D renders).
+1. **Purdue Formula SAE (PF26)** — Concentric-twisted low-voltage chassis wiring harness (`Rapid Harness`) plus standalone 5V SCR/2N7000 hardware-latched shutdown bench PCB (`KiCad 10` schematic, `.tran` verification, 3D renders).
 2. **IoT Temp & Humidity Monitor** — Reverse-engineered LCD hygrometer (`D29_R1.1`) tapped via multiplexed RC-oscillator phase counting on a Raspberry Pi Pico (`RP2040`), single-core reverse-biased LED ambient sensing (`GP16/GP17`), permanent Ubuntu raw logging (`~20.9k` readings recovered), and custom Fire HD 10 wall dashboard.
 3. **Autonomous Precision-Navigation Micro-Robot** — **2nd Place Science Olympiad Nationals** (`±5 mm` stopping accuracy across `7.00–10.00 m`, `<12 s` runs, `3 cm` chassis clearing `5 cm` cans), 100 Hz Raspberry Pi Python Dual-PID controller fusing an I²C IMU and 4× bidirectional quadrature encoders.
 4. **Wholesale Barcode Scanner & Order-Sheet PWA (Montana Co Clothing)** — Commissioned offline-first trade-show PWA cutting order entry from `15 min → 2 min` (`~87%` faster) with Code 128 scanning, dynamic scan-to-add catalog creation, on-device card OCR, Google Sheets sync, and 1-tap automated PDF purchase orders (`$0/mo` stack).
