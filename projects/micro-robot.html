@@ -73,7 +73,7 @@
       <ul>
         <li><strong>True 4x Bidirectional Quadrature Odometry:</strong> A Gray-code state-transition decoder reads both left and right motor encoders, accurately tracking forward and reverse micro-corrections without sign ambiguity.</li>
         <li><strong>Complementary IMU + Odometry Heading Fusion:</strong> Fuses high-rate I²C IMU yaw rate (<code>α = 0.92</code>) with differential wheel odometry to reject heading drift caused by floor dust or minor wheel slip.</li>
-        <li><strong>25 cm Calibration Table &amp; Linear Interpolation:</strong> Empirical travel distances logged every <code>0.25 m</code> from <code>7.00 m</code> to <code>10.00 m</code> are piecewise-linearly interpolated for any announced competition target.</li>
+        <li><strong>25 cm Calibration Table &amp; Interpolation:</strong> Empirical travel distances logged every <code>0.25 m</code> from <code>7.00 m</code> to <code>10.00 m</code> are interpolated for any announced competition target.</li>
         <li><strong>C² Curved-Arc Path &amp; Slip-Limited Braking:</strong> Plans a smooth <code>sin²(πx/L)</code> lateral arc around the narrow <code>5 cm</code> obstacle cans paired with a trapezoidal velocity ramp (<code>v² = 2ad</code>) and closed-loop final-approach PID settling with stiction feedforward — eliminating open-loop reverse braking.</li>
       </ul>
 
