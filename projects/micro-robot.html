@@ -39,8 +39,16 @@
   </header>
 
   <section class="case-section">
+    <h2>Two Competition Control Builds</h2>
+    <ul>
+      <li><strong>Closed-Loop Micro-Robot (Raspberry Pi / Python):</strong> Fused IMU, accelerometer, and encoder feedback inside tuned PID loops on a 3 cm wide autonomous robot to follow an arc, clear a 5 cm obstacle gap, and stop at a variable target distance with millimeter precision (<strong>2nd Place Nationals, 3rd Place State</strong>).</li>
+      <li><strong>Encoder-Controlled Electric Vehicle (<span class="mono">EV.ino</span>, Arduino C++):</strong> Implemented dual-channel interrupt-driven encoder counting, ramped PWM acceleration to limit wheel slip, and active reverse braking near the target count across empirically calibrated 7.00 m &ndash; 10.00 m runs.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
     <h2>Firmware Excerpt (<span class="mono">EV.ino</span>)</h2>
-    <p>Real interrupt-driven quadrature encoder counting, ramped PWM acceleration to limit wheel slip, and active reverse braking when approaching the target count:</p>
+    <p>Dual-channel interrupt counting (<span class="mono">encA</span>/<span class="mono">encB</span>), soft PWM ramp, and active reverse braking when approaching <span class="mono">target</span>:</p>
     <pre class="code-block mono"><code>#define IN1 7
 #define IN2 8
 #define ENA 5
@@ -77,26 +85,9 @@ void loop() {
   </section>
 
   <section class="case-section">
-    <h2>Empirical Distance Calibration Data</h2>
-    <p>Logged directly inside <span class="mono">EV.ino</span> across 0.25 m increments from 7.00 m to 10.00 m (checkmarks indicate verified competition runs):</p>
-    <table class="data-table mono">
-      <thead>
-        <tr><th>Target Distance</th><th>Encoder / Timing Log</th><th>Adjusted Distance</th><th>Verified</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>7.00 m</td><td>7.23 / 254 / 16000</td><td>7.80 m</td><td>&#10003;</td></tr>
-        <tr><td>7.50 m</td><td>6.71 / 263 / 14200</td><td>8.30 m</td><td>&#10003;</td></tr>
-        <tr><td>8.00 m</td><td>6.80 / 285 / 18920</td><td>8.70 m</td><td>&#10003;</td></tr>
-        <tr><td>8.50 m</td><td>6.40 / 315 / 15860</td><td>9.20 m</td><td>&#10003;</td></tr>
-        <tr><td>9.00 m</td><td>6.23 / 345 / 16680</td><td>9.50 m</td><td>&#10003;</td></tr>
-        <tr><td>10.00 m</td><td>6.06 / 408 / 18500</td><td>10.00 m</td><td>&mdash;</td></tr>
-      </tbody>
-    </table>
+    <h2>Empirical Calibration Range</h2>
+    <p>Competition run profiles logged directly in <span class="mono">EV.ino</span> across <strong>0.25 m increments from 7.00 m to 10.00 m</strong>, mapping target distances to encoder stop counts with verified test checkpoints at 7.00 m, 7.50 m, 8.00 m, 8.50 m, and 9.00 m.</p>
   </section>
-
-  <div class="slot-box">
-    <strong>Photos / video to add later:</strong> Drop a <strong>photo of the vehicle/robot</strong> and a <strong>5&ndash;10 second run video or GIF</strong> (plus the Raspberry Pi Python PID code if you want both builds shown side-by-side) into <span class="mono">Portfolio/assets/ev/</span>.
-  </div>
 
   <footer style="margin-top:44px;">
     <div class="foot-inner">
