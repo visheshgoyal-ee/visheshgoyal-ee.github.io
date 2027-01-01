@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishesh Goyal — Hardware &amp; Embedded Engineering Portfolio</title>
+  <meta name="description" content="Purdue Electrical Engineering portfolio showcasing Purdue FSAE harnesses &amp; PCBs, Raspberry Pi closed-loop robotics, NAU7802 precision instrumentation, and client PWA engineering." />
+  <link rel="canonical" href="https://visheshgoyal-ee.github.io/" />
+  <meta property="og:title" content="Vishesh Goyal — Hardware &amp; Embedded Engineering Portfolio" />
+  <meta property="og:description" content="Purdue Electrical Engineering portfolio showcasing Purdue FSAE harnesses &amp; PCBs, Raspberry Pi closed-loop robotics, NAU7802 precision instrumentation, and client PWA engineering." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visheshgoyal-ee.github.io/" />
+  <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="name" href="index.html" aria-current="page">Vishesh Goyal</a>
+    <nav aria-label="Main">
+      <a class="link" href="#work">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap">
+      <h1>I design, wire, and debug real hardware.</h1>
+      <div class="split">
+        <p class="muted">
+          Electrical engineering, Purdue University<br />
+          3.70 GPA, degree expected May 2029
+        </p>
+        <div>
+          <p class="lead">
+            Embedded firmware, PCBs, low-voltage EV harnesses, and closed-loop robotics.
+            Looking for a Summer 2027 internship in hardware, embedded, or industrial controls.
+          </p>
+          <div class="actions">
+            <a class="button" href="Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+            <a class="link" href="Vishesh_Goyal_Project_Portfolio.pdf">Portfolio PDF</a>
+            <button class="link copy" type="button" data-copy="goyal201@purdue.edu">Copy email<span class="tip" aria-hidden="true">goyal201@purdue.edu</span></button>
+            <span class="visually-hidden" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slides" role="group" aria-roledescription="slideshow" aria-label="Project photos">
+      <div class="stage">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/fsae_harness-mobile.webp" width="900" height="675" />
+          <img src="assets/img/fsae_harness-1600.webp"
+               srcset="assets/img/fsae_harness-800.webp 800w, assets/img/fsae_harness-1600.webp 1600w, assets/img/fsae_harness-1960.webp 1960w"
+               sizes="100vw" width="1960" height="756" fetchpriority="high"
+               alt="A low-voltage chassis wiring harness laid out flat on a bench, with blue, red, and white twisted branches ending in labeled coils" />
+        </picture>
+        <img class="photo" src="assets/img/robot_wide-1600.webp" srcset="assets/img/robot_wide-800.webp 800w, assets/img/robot_wide-1600.webp 1600w"
+             sizes="100vw" width="1600" height="800" loading="lazy" hidden
+             alt="The narrow white robot on a terrazzo floor, seen from above, with a pencil tapping its start trigger" />
+        <img src="assets/img/fsae_pcb_iso-997.webp" width="997" height="697" loading="lazy" hidden
+             alt="3D render of a small green circuit board with test headers, a push button, and a red LED" />
+        <img class="night" src="assets/img/iot_tablet_ui-1316.webp" srcset="assets/img/iot_tablet_ui-800.webp 800w, assets/img/iot_tablet_ui-1316.webp 1316w"
+             sizes="100vw" width="1316" height="850" loading="lazy" hidden
+             alt="Dark wall dashboard reading 71.4 degrees and 44.2 percent humidity" />
+        <img class="night" src="assets/img/pwa_mobile_flow-1424.webp" srcset="assets/img/pwa_mobile_flow-800.webp 800w, assets/img/pwa_mobile_flow-1424.webp 1424w"
+             sizes="100vw" width="1424" height="820" loading="lazy" hidden
+             alt="Three phone screens: scanning a barcode, looking up the style, and filling in the customer from a business card" />
+        <img class="sheet" src="assets/img/salinity_rev3_4_schematic-1600.webp" srcset="assets/img/salinity_rev3_4_schematic-800.webp 800w, assets/img/salinity_rev3_4_schematic-1600.webp 1600w"
+             sizes="100vw" width="1600" height="871" loading="lazy" hidden
+             alt="Schematic of the Rev 3.4 salinity sensor, from probe to 24-bit converter to Arduino" />
+      </div>
+      <div class="slide-bar wrap">
+        <div class="captions" aria-live="polite">
+        <a class="link" href="projects/fsae-shutdown.html">Wiring harness for the PF26 Formula SAE car</a>
+        <a class="link" href="projects/micro-robot.html" hidden>Robot that stops within 5&nbsp;mm of its target</a>
+        <a class="link" href="projects/fsae-shutdown.html" hidden>Board that latches a fault without firmware</a>
+        <a class="link" href="projects/iot-env-monitor.html" hidden>Wall display that wakes with the room light</a>
+        <a class="link" href="projects/barcode-scanner.html" hidden>Order app for wholesale trade shows</a>
+        <a class="link" href="projects/salinity-sensor.html" hidden>Salinity sensor, Rev 3.4 schematic</a>
+        </div>
+        <div class="slide-nav" hidden>
+          <button class="link" type="button" data-step="-1">Previous</button>
+          <span class="muted"><span class="visually-hidden">Photo </span><span class="count">1</span> of 6</span>
+          <button class="link" type="button" data-step="1">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work wrap" id="work">
+      <div class="split">
+        <h2>Work</h2>
+        <fieldset class="filter">
+          <legend class="visually-hidden">Filter projects</legend>
+          <label><input type="radio" name="filter" value="all" checked /><span>All</span></label>
+          <label><input type="radio" name="filter" value="embedded" /><span>Embedded</span></label>
+          <label><input type="radio" name="filter" value="pcb" /><span>Hardware</span></label>
+          <label><input type="radio" name="filter" value="software" /><span>Software</span></label>
+        </fieldset>
+      </div>
+
+      <ul class="projects">
+        <li data-tags="pcb embedded">
+          <a class="split project" href="projects/fsae-shutdown.html">
+            <img src="assets/img/thumb-fsae.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>Formula SAE wiring harness and fault-latching PCB</h3>
+              <p>The PF26 car’s low-voltage harness, plus a bench board that latches a fault in hardware with no firmware involved.</p>
+              <p class="muted small">Purdue Formula SAE, August 2026 to present</p>
+            </div>
+          </a>
+        </li>
+        <li data-tags="embedded software">
+          <a class="split project" href="projects/iot-env-monitor.html">
+            <img src="assets/img/thumb-iot.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>Temperature, humidity, and light monitor</h3>
+              <p>A cheap LCD hygrometer, reverse-engineered, read by a Raspberry Pi Pico, and logged on a Linux server. An LED doubles as the light sensor that wakes the wall display and puts it to sleep.</p>
+              <p class="muted small">Calibration fit of ±0.5&nbsp;°F and ±2.1&nbsp;%RH against the LCD</p>
+            </div>
+          </a>
+        </li>
+        <li data-tags="embedded pcb">
+          <a class="split project" href="projects/micro-robot.html">
+            <img src="assets/img/thumb-robot.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>Autonomous precision-navigation robot</h3>
+              <p>A 3&nbsp;cm wide Raspberry Pi robot that curves around obstacle cans and stops on target using a 100&nbsp;Hz dual-PID loop.</p>
+              <p class="muted small">±5&nbsp;mm stops, 2nd place at Science Olympiad Nationals</p>
+            </div>
+          </a>
+        </li>
+        <li data-tags="software">
+          <a class="split project" href="projects/barcode-scanner.html">
+            <img src="assets/img/thumb-pwa.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>Trade show order app with barcode and card scanning</h3>
+              <p>An offline-first web app for Montana Co Clothing’s trade shows. Scan a tag, tap quantities, photograph a business card, and send a PDF purchase order.</p>
+              <p class="muted small">Order entry cut from 15 minutes to 2</p>
+            </div>
+          </a>
+        </li>
+        <li data-tags="pcb embedded">
+          <a class="split project" href="projects/salinity-sensor.html">
+            <img src="assets/img/thumb-salinity.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>Low-noise 24-bit salinity sensor</h3>
+              <p>A conductivity front end that grew from a bare 10-bit Arduino divider into a buffered, ratiometric 24-bit design.</p>
+              <p class="muted small">Nearest 10&nbsp;ppm from 0 to 5000&nbsp;ppm, 2nd place at State</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="background wrap" aria-labelledby="background">
+      <h2 class="visually-hidden" id="background">Background</h2>
+      <div class="split">
+        <h3>Education</h3>
+        <p>B.S. Electrical Engineering, Purdue University. Expected May 2029 on an accelerated three-year track. 3.70 GPA, Semester Honors in Fall 2026, 68 credits earned.</p>
+      </div>
+      <div class="split">
+        <h3>Bench</h3>
+        <p>Multimeter, oscilloscope, and bench supply bring-up, soldering and rework, wire crimping, concentric harness routing, continuity testing, breadboard prototyping, 3D printing.</p>
+      </div>
+      <div class="split">
+        <h3>PCB, harness, and CAD</h3>
+        <p>KiCad 10 (schematics, layout, DRC), ngspice transient simulation, Rapid Harness, Siemens NX, Onshape, AutoCAD.</p>
+      </div>
+      <div class="split">
+        <h3>Embedded and software</h3>
+        <p>Raspberry Pi and Pico (RP2040), Arduino (ATmega328P), I²C, SPI, PWM, ADC, C, C++, Python, MATLAB, R, Linux (Ubuntu), JavaScript and PWAs, Git and GitHub.</p>
+      </div>
+      <div class="split">
+        <h3>Coursework</h3>
+        <div>
+          <p>Spring 2027: EE Fundamentals I and its lab, Advanced C Programming, E&amp;M Physics, Linear Algebra.</p>
+          <p>Completed: Differential Equations, Multivariate Calculus, Modern Mechanics, C Programming, Statistics.</p>
+        </div>
+      </div>
+      <div class="split">
+        <h3>Awards and outreach</h3>
+        <div>
+          <p>Science Olympiad Nationals: 2nd in Electric Vehicle. State: 2nd in Experimental Design and in Detector Building, 3rd in Electric Vehicle.</p>
+          <p>Founder and president of a Health for Humanity chapter, leading a six-member team that brings community health education to 50+ kids.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="muted">West Lafayette, IN and Solon, OH</p>
+    <nav aria-label="Contact">
+      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
+  </footer>
+
+  <script>
+    let timer;
+    document.querySelector('.copy').addEventListener('click', async (e) => {
+      const button = e.currentTarget, email = button.dataset.copy;
+      const tip = button.querySelector('.tip'), status = document.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(email); } catch { location.href = 'mailto:' + email; return; }
+      tip.textContent = 'Copied';
+      status.textContent = 'Email address copied';
+      button.classList.add('copied');
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.classList.remove('copied'); tip.textContent = email; status.textContent = ''; }, 2000);
+    });
+
+    // Slideshow: photos swap in place, only when asked
+    const slides = document.querySelectorAll('.stage > *'), captions = document.querySelectorAll('.captions a');
+    const stage = document.querySelector('.stage'), nav = document.querySelector('.slide-nav');
+    let current = 0, startX, startY;
+    const step = (by) => {
+      current = (current + by + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      captions.forEach((caption, i) => { caption.hidden = i !== current; });
+      nav.querySelector('.count').textContent = current + 1;
+      const upcoming = slides[(current + by + slides.length) % slides.length];
+      if (upcoming.loading) upcoming.loading = 'eager';
+    };
+    nav.hidden = false;
+    nav.addEventListener('click', (e) => { if (e.target.dataset.step) step(+e.target.dataset.step); });
+    stage.addEventListener('touchstart', (e) => { ({ clientX: startX, clientY: startY } = e.touches[0]); }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const x = e.changedTouches[0].clientX - startX, y = e.changedTouches[0].clientY - startY;
+      if (Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) step(x < 0 ? 1 : -1);
+    });
+  </script>
+</body>
+</html>

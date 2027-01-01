@@ -3,113 +3,183 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FSAE Harnesses & 5V Latching PCB — Vishesh Goyal</title>
+  <title>Formula SAE wiring harness and fault-latching PCB — Vishesh Goyal</title>
   <meta name="description" content="Purdue Formula SAE low-voltage wiring harness and 5V SCR/MOSFET hardware-latched shutdown PCB with KiCad schematic and transient verification." />
   <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/fsae-shutdown.html" />
-  <meta property="og:title" content="FSAE Harnesses & 5V Latching PCB — Vishesh Goyal" />
+  <meta property="og:title" content="Formula SAE wiring harness and fault-latching PCB — Vishesh Goyal" />
   <meta property="og:description" content="Purdue Formula SAE low-voltage wiring harness and 5V SCR/MOSFET hardware-latched shutdown PCB with KiCad schematic and transient verification." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/fsae-shutdown.html" />
-  <link rel="icon" type="image/png" href="../favicon.png" />
-  <link rel="apple-touch-icon" href="../favicon.png" />
   <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <link rel="preload" href="../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="../index.html">Vishesh Goyal</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html#work">Work</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
-        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="name" href="../index.html">Vishesh Goyal</a>
+    <nav aria-label="Main">
+      <a class="link" href="../index.html#work">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </header>
-  
-  <main class="container">
-    <div class="case-hero">
-      <a href="../index.html">← Back to portfolio</a>
-      <span class="eyebrow" style="display:block; margin-top:12px;">Engineering Case Study · Purdue Formula SAE (PF26)</span>
-      <h1>Low-Voltage Vehicle Harnesses &amp; 5V Hardware-Latched Bench PCB</h1>
-      <p class="lead">
-        Two complementary electrical engineering deliverables on Purdue Formula SAE:
-        (1) <strong>PF26 chassis low-voltage wiring harness</strong> fabrication in Rapid Harness, and
-        (2) a <strong>5V SCR/MOSFET hardware-latched shutdown &amp; fault-indicator bench/onboarding PCB</strong>
-        designed, simulated in ngspice, and laid out in KiCad 10.
-      </p>
-      <div class="meta-grid">
-        <div class="meta-item"><span class="k">Role</span><span class="v">Electrical Subteam</span></div>
-        <div class="meta-item"><span class="k">Timeline</span><span class="v">Aug 2026 – Present</span></div>
-        <div class="meta-item"><span class="k">Harness Scope</span><span class="v">PF26 Chassis LV Loom</span></div>
-        <div class="meta-item"><span class="k">PCB Scope</span><span class="v">5V Bench Latch (KiCad 10)</span></div>
+
+  <main id="main" class="wrap">
+    <header class="case-head">
+      <h1>Formula SAE wiring harness and fault-latching PCB</h1>
+      <div class="split">
+        <dl class="facts">
+          <div><dt>Team</dt><dd>Purdue Formula SAE, electrical subteam</dd></div>
+          <div><dt>When</dt><dd>August 2026 to present</dd></div>
+          <div><dt>Harness</dt><dd>PF26 chassis, low voltage</dd></div>
+          <div><dt>PCB</dt><dd>5&nbsp;V bench latch, KiCad 10</dd></div>
+        </dl>
+        <p class="lead">
+          Two pieces of work for Purdue Formula SAE: the PF26 chassis low-voltage wiring harness, built in Rapid Harness,
+          and a 5&nbsp;V SCR/MOSFET shutdown and fault-indicator board for bench use and onboarding, designed and laid out in
+          KiCad 10 and simulated in ngspice.
+        </p>
       </div>
-    </div>
+    </header>
 
-    <article class="prose">
+    <article class="case">
       <figure class="figure">
-        <img src="../assets/fsae_harness.jpg" alt="Purdue FSAE concentric-twisted low-voltage wiring harness" />
-        <figcaption><strong>PF26 Chassis Deliverable:</strong> Concentric-twisted, branch-labeled low-voltage wiring harness laid out for bench continuity verification and chassis integration.</figcaption>
+        <a class="zoom" href="../assets/img/fsae_harness-1960.webp">
+          <img src="../assets/img/fsae_harness-1600.webp"
+               srcset="../assets/img/fsae_harness-800.webp 800w, ../assets/img/fsae_harness-1600.webp 1600w, ../assets/img/fsae_harness-1960.webp 1960w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1960" height="756" fetchpriority="high"
+               alt="Concentric-twisted low-voltage wiring harness for the PF26 car laid out flat on a bench" />
+        </a>
+        <figcaption>The concentric-twisted, branch-labeled PF26 harness, laid out for continuity checks before it goes into the chassis.</figcaption>
       </figure>
 
-      <h2>1. Scope Separation (Vehicle Harness vs. 5V Bench PCB)</h2>
-      <div class="callout">
-        <strong>Design Scope Clarity:</strong> FSAE vehicle shutdown loops operate on the 12V/24V grounded low-voltage (GLV) rail using sealed automotive connectors. The <strong>wiring harness</strong> above is a full PF26 chassis low-voltage loom built in Rapid Harness; the <strong>5V SCR/MOSFET PCB</strong> below is a standalone 5V bench/onboarding hardware-latch module built with 0.1" test headers to prove deterministic, MCU-independent fault latching before migrating concepts to vehicle-voltage boards.
-      </div>
+      <section class="split">
+        <h2>Two separate scopes</h2>
+        <div class="text">
+          <p>
+            FSAE vehicle shutdown loops run on the 12&nbsp;V/24&nbsp;V grounded low-voltage (GLV) rail with sealed automotive
+            connectors. The harness above is a full PF26 chassis low-voltage loom.
+          </p>
+          <p>
+            The PCB below is a standalone 5&nbsp;V module with 0.1″ test headers. It was built to prove deterministic fault latching
+            without a microcontroller before moving the concept to vehicle-voltage boards.
+          </p>
+        </div>
+      </section>
 
-      <h2>2. Circuit Design &amp; Analytical Verification (5V Latch PCB)</h2>
-      <ul>
-        <li><strong>Why Hardware-Latched:</strong> Safety-critical shutdown indicators must never auto-reset via firmware crashes or brownouts. Once triggered, the SCR (<code>D3</code>) latches ON until manual power cycling.</li>
-        <li><strong>RC Delay Network (<code>SW1</code>, <code>R1 = 10 kΩ</code>, <code>C1 = 100 µF</code>):</strong> Sets an unloaded time constant of <code>τ = R1 · C1 = 1.0 s</code> to reject momentary contact bounce/noise. Under the <code>R4 = 1 kΩ</code> / <code>R5 = 10 kΩ</code> gate-divider load, the effective charging time constant is <code>τ_eff = (R1 ∥ (R4+R5)) · C1 ≈ 0.524 s</code>, crossing the SCR gate trigger threshold (<code>V_GT ≈ 0.72 V</code>) cleanly after a sustained press.</li>
-        <li><strong>Active-Low MOSFET Cutoff (<code>R2 = 10 kΩ</code>, <code>D3</code> SCR, <code>Q1</code> 2N7000, <code>R3 = 330 Ω</code>, <code>D1</code> LED):</strong> Before latching, <code>R2</code> pulls <code>Q1</code>'s gate to <code>+5 V</code> (well above <code>V_GS(th) ≈ 2.1 V</code>), driving <code>I_LED ≈ (5 V − 2.0 V) / 330 Ω ≈ 9.1 mA</code>. Once <code>D3</code> fires, its anode clamps <code>Q1</code>'s gate to <code>V_AK ≈ 0.85 V</code>, forcing <code>Q1</code> OFF and holding the indicator latched OFF even after <code>SW1</code> is released.</li>
-        <li><strong>Engineering Tradeoff Note (Rev 2 Improvement):</strong> With <code>R2 = 10 kΩ</code>, SCR anode current is <code>(5 − 0.85)/10k ≈ 0.42 mA</code>—adequate for sensitive-gate SCRs (e.g., 2N5060) and simulation models, while lowering <code>R2</code> to <code>1 kΩ</code> (~4.2 mA) guarantees holding-current (<code>I_H</code>) margin across standard TO-92 SCRs and temperature swings.</li>
-        <li><strong>ECAD / Simulation Hygiene:</strong> Resolved ngspice <code>.tran</code> directive configuration and active SPICE primitive bindings for <code>Q1</code>/<code>D3</code>, verified pin-to-footprint mappings (tactile switch &amp; headers), and passed ERC/DRC cleanly prior to Gerber export.</li>
-      </ul>
+      <section class="split">
+        <h2>Circuit design</h2>
+        <div class="text">
+          <div>
+            <h3>Why latch in hardware</h3>
+            <p>
+              A safety-critical shutdown indicator must never reset itself after a firmware crash or brownout. Once triggered,
+              the SCR (<code>D3</code>) stays on until someone cycles power.
+            </p>
+          </div>
+          <div>
+            <h3>RC delay</h3>
+            <p>
+              <code>SW1</code>, <code>R1 = 10 kΩ</code> and <code>C1 = 100 µF</code> set an unloaded time constant of
+              <code>τ = R1 · C1 = 1.0 s</code>, which rejects contact bounce and noise. Under the <code>R4 = 1 kΩ</code> and
+              <code>R5 = 10 kΩ</code> gate divider, the effective charging constant is
+              <code>τ_eff = (R1 ∥ (R4+R5)) · C1 ≈ 0.524 s</code>, and the gate crosses its trigger threshold
+              (<code>V_GT ≈ 0.72 V</code>) cleanly after a sustained press.
+            </p>
+          </div>
+          <div>
+            <h3>Active-low MOSFET cutoff</h3>
+            <p>
+              Before latching, <code>R2 = 10 kΩ</code> pulls the gate of <code>Q1</code> (2N7000) to <code>+5 V</code>, well above
+              <code>V_GS(th) ≈ 2.1 V</code>, and the LED <code>D1</code> runs through <code>R3 = 330 Ω</code> at
+              <code>I_LED ≈ (5 V − 2.0 V) / 330 Ω ≈ 9.1 mA</code>. Once <code>D3</code> fires, its anode clamps that gate to
+              <code>V_AK ≈ 0.85 V</code>. <code>Q1</code> turns off and the indicator stays off, even after <code>SW1</code> is released.
+            </p>
+          </div>
+          <div>
+            <h3>What Rev 2 should change</h3>
+            <p>
+              With <code>R2 = 10 kΩ</code>, SCR anode current is only <code>(5 − 0.85)/10k ≈ 0.42 mA</code>. That is enough for
+              sensitive-gate SCRs such as the 2N5060 and for the simulation models. Lowering <code>R2</code> to <code>1 kΩ</code>
+              (about 4.2&nbsp;mA) guarantees holding-current (<code>I_H</code>) margin across standard TO-92 SCRs and temperature swings.
+            </p>
+          </div>
+          <div>
+            <h3>Simulation and layout checks</h3>
+            <p>
+              Fixed the ngspice <code>.tran</code> directive configuration and the SPICE primitive bindings for <code>Q1</code> and
+              <code>D3</code>, verified pin-to-footprint mappings for the tactile switch and headers, and passed ERC and DRC
+              cleanly before Gerber export.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <h2>3. Transient Verification &amp; Readable Schematic</h2>
       <figure class="figure">
-        <img src="../assets/fsae_transient_sim.png" alt="Transient simulation waveform showing RC charging, SCR latch trigger, Q1 gate clamp, and LED cutoff" />
-        <figcaption><strong>Transient Verification (.tran):</strong> Holding <code>SW1</code> charges <code>C1</code> until <code>V(SCR Gate)</code> crosses <code>V_GT</code>, firing <code>D3</code>, clamping <code>Q1</code>'s gate below <code>V_GS(th)</code>, and holding <code>I_LED = 0 mA</code> permanently after switch release.</figcaption>
+        <a class="zoom" href="../assets/img/fsae_transient_sim-1600.webp">
+          <img src="../assets/img/fsae_transient_sim-1600.webp"
+               srcset="../assets/img/fsae_transient_sim-800.webp 800w, ../assets/img/fsae_transient_sim-1600.webp 1600w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="1016" loading="lazy"
+               alt="Transient simulation: the RC node charges, the SCR latches at 0.69 seconds, the Q1 gate drops to 0.85 volts and LED current falls to zero and stays there" />
+        </a>
+        <figcaption>
+          Transient simulation. Holding <code>SW1</code> charges <code>C1</code> until the gate crosses <code>V_GT</code>.
+          <code>D3</code> fires, clamps the gate of <code>Q1</code> below <code>V_GS(th)</code>, and <code>I_LED</code> stays at
+          0&nbsp;mA after the switch is released.
+        </figcaption>
       </figure>
 
-      <figure class="figure">
-        <img src="../assets/fsae_schematic_readable.png" alt="High-resolution cropped KiCad 10 schematic of 5V SCR/MOSFET latching circuit" />
-        <figcaption><strong>KiCad 10 Schematic (Tightly Cropped for Readability):</strong> Full 5V rail, <code>SW1/R1/C1</code> timing stage, <code>R4/R5</code> gate divider, <code>D3</code> SCR latch, <code>Q1</code> 2N7000 MOSFET, and <code>R3/D1</code> output indicator. <a href="../assets/fsae_schematic_full.svg" target="_blank" rel="noopener">Open full-screen KiCad SVG ↗</a></figcaption>
+      <figure class="figure side">
+        <a class="zoom" href="../assets/fsae_schematic_full.svg">
+          <img src="../assets/img/fsae_schematic_readable-972.webp" width="972" height="958" loading="lazy"
+               alt="KiCad schematic of the 5 volt SCR and MOSFET latching circuit" />
+        </a>
+        <figcaption>
+          KiCad 10 schematic: 5&nbsp;V rail, <code>SW1/R1/C1</code> timing, <code>R4/R5</code> gate divider, <code>D3</code> SCR latch,
+          <code>Q1</code> 2N7000, and the <code>R3/D1</code> indicator. <a href="../assets/fsae_schematic_full.svg">Open the full sheet as SVG</a>
+        </figcaption>
       </figure>
 
-      <div class="two-col">
+      <div class="pair">
         <figure class="figure">
-          <img src="../assets/fsae_pcb_iso.png" alt="Isometric 3D PCB render of 5V SCR latching board" />
-          <figcaption>Isometric 3D KiCad render — test headers, TO-92 SCR &amp; 2N7000, SMD passives, LED, and tactile switch.</figcaption>
+          <a class="zoom" href="../assets/img/fsae_pcb_iso-997.webp">
+            <img class="tile" src="../assets/img/fsae_pcb_iso-997.webp" width="997" height="697" loading="lazy"
+                 alt="Isometric 3D render of the 5 volt SCR latching board" />
+          </a>
+          <figcaption>KiCad render: test headers, TO-92 SCR and 2N7000, SMD passives, LED, and tactile switch.</figcaption>
         </figure>
         <figure class="figure">
-          <img src="../assets/fsae_pcb_top.png" alt="Top-down PCB layout render" />
-          <figcaption>Top-down layout — single-sided copper routing, clear silkscreen designators, and component spacing.</figcaption>
+          <a class="zoom" href="../assets/img/fsae_pcb_top-909.webp">
+            <img class="tile" src="../assets/img/fsae_pcb_top-909.webp" width="909" height="653" loading="lazy"
+                 alt="Top-down render of the same board" />
+          </a>
+          <figcaption>Top view: single-sided copper routing with clear silkscreen designators and component spacing.</figcaption>
         </figure>
-      </div>
-
-      <div class="pager">
-        <a href="../index.html">← All Projects</a>
-        <a href="iot-env-monitor.html">Next: IoT Temp &amp; Humidity Monitor →</a>
       </div>
     </article>
+
+    <nav class="pager" aria-label="Projects">
+      <a class="link" href="../index.html#work">All work</a>
+      <a class="link" href="iot-env-monitor.html">Next: Temperature, humidity, and light monitor</a>
+    </nav>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
-      <div class="nav-links">
-        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">Email</a>
-      </div>
-    </div>
+  <footer class="site-footer wrap">
+    <p class="muted">West Lafayette, IN and Solon, OH</p>
+    <nav aria-label="Contact">
+      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </footer>
-  <script src="../lightbox.js"></script>
+  <script src="../lightbox.js" defer></script>
 </body>
 </html>

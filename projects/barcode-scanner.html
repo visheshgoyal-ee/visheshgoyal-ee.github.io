@@ -3,108 +3,190 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Montana Co Clothing Wholesale PWA — Vishesh Goyal</title>
+  <title>Trade show order app with barcode and card scanning — Vishesh Goyal</title>
   <meta name="description" content="Offline-first wholesale barcode scanner and order-sheet PWA engineered for Montana Co Clothing with Code 128 scanning, scan-to-add catalog creation, OCR, and PDF PO automation." />
   <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/barcode-scanner.html" />
-  <meta property="og:title" content="Montana Co Clothing Wholesale PWA — Vishesh Goyal" />
+  <meta property="og:title" content="Trade show order app with barcode and card scanning — Vishesh Goyal" />
   <meta property="og:description" content="Offline-first wholesale barcode scanner and order-sheet PWA engineered for Montana Co Clothing with Code 128 scanning, scan-to-add catalog creation, OCR, and PDF PO automation." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/barcode-scanner.html" />
-  <link rel="icon" type="image/png" href="../favicon.png" />
-  <link rel="apple-touch-icon" href="../favicon.png" />
   <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <link rel="preload" href="../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="../index.html">Vishesh Goyal</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html#work">Work</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
-        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="name" href="../index.html">Vishesh Goyal</a>
+    <nav aria-label="Main">
+      <a class="link" href="../index.html#work">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </header>
-  
-  <main class="container">
-    <div class="case-hero">
-      <a href="../index.html">← Back to portfolio</a>
-      <span class="eyebrow" style="display:block; margin-top:12px;">Client Engineering Case Study · Montana Co Clothing</span>
-      <h1>Wholesale Barcode Scanner &amp; Order-Sheet PWA</h1>
-      <p class="lead">
-        Commissioned mobile-first Progressive Web App (PWA) built for <strong>Montana Co Clothing</strong> to modernize live
-        trade-show wholesale ordering — combining Code 128 barcode scanning, dynamic scan-to-add SKU cataloging, client-side
-        business card OCR, offline queueing, and 1-tap automated PDF purchase orders.
-      </p>
-      <div class="meta-grid">
-        <div class="meta-item"><span class="k">Client</span><span class="v">Montana Co Clothing</span></div>
-        <div class="meta-item"><span class="k">Frontend</span><span class="v">Offline-First PWA · JS</span></div>
-        <div class="meta-item"><span class="k">Backend</span><span class="v">Google Apps Script &amp; Sheets</span></div>
-        <div class="meta-item"><span class="k">Impact</span><span class="v">15 min → 2 min (~87% faster)</span></div>
-      </div>
-    </div>
 
-    <article class="prose">
+  <main id="main" class="wrap">
+    <header class="case-head">
+      <h1>Trade show order app with barcode and card scanning</h1>
+      <div class="split">
+        <dl class="facts">
+          <div><dt>Client</dt><dd>Montana Co Clothing</dd></div>
+          <div><dt>Frontend</dt><dd>Offline-first PWA, JavaScript</dd></div>
+          <div><dt>Backend</dt><dd>Google Apps Script and Sheets</dd></div>
+          <div><dt>Order capture</dt><dd>15 minutes cut to 2, about 87% faster</dd></div>
+        </dl>
+        <p class="lead">
+          A mobile-first progressive web app (PWA), commissioned by Montana Co Clothing for taking wholesale orders live at
+          trade shows. It scans Code 128 barcodes, lets staff add a new SKU when a scan finds no match,
+          reads business cards with
+          client-side OCR, queues orders offline, and sends PDF purchase orders in one tap.
+        </p>
+      </div>
+    </header>
+
+    <article class="case">
       <figure class="figure">
-        <img src="../assets/pwa_mobile_flow.png" alt="Three-screen mobile PWA walkthrough: Code 128 camera scanner, catalog lookup with Save barcode to Catalog toggle, and Snap Business Card customer form" />
-        <figcaption><strong>Production Mobile UI (Buyer PII Anonymized):</strong> Live Code 128 barcode scanner, catalog lookup with inline <em>Save barcode → style to Catalog</em> toggle and XS–XXL quantity steppers, and on-device business card OCR capture.</figcaption>
+        <a class="zoom" href="../assets/img/pwa_mobile_flow-1424.webp">
+          <img src="../assets/img/pwa_mobile_flow-1424.webp"
+               srcset="../assets/img/pwa_mobile_flow-800.webp 800w, ../assets/img/pwa_mobile_flow-1424.webp 1424w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1424" height="820" fetchpriority="high"
+               alt="Three phone screens side by side: a camera view with a barcode alignment box, a catalog entry for a women’s jacket with size quantity buttons, and a customer form with a Snap Business Card button" />
+        </a>
+        <figcaption>
+          Production mobile interface: live Code 128 scanner, catalog lookup with XS–XXL quantity steppers and a checkbox that
+          saves the barcode and style to the catalog, and on-device business card OCR. Buyer personal details are anonymized.
+        </figcaption>
       </figure>
 
+      <section class="split">
+        <h2>The client’s problem</h2>
+        <div class="text">
+          <p>
+            Montana Co Clothing reached out ahead of a major wholesale apparel trade show, where dozens of retail buyers place
+            high-volume, multi-size orders: hundreds of units totaling thousands of dollars per booth session.
+          </p>
+          <p>
+            Their pen-and-paper order sheets caused long waits for buyers, transcription errors in style codes and XS–XXL size
+            breakdowns, and slow invoicing after the show. Off-the-shelf trade-show ordering platforms carried steep recurring
+            seat fees.
+          </p>
+        </div>
+      </section>
+
+      <section class="split">
+        <h2>How it works</h2>
+        <div class="text">
+          <div>
+            <h3>Built for poor Wi-Fi</h3>
+            <p>
+              The app is an installable PWA hosted on Cloudflare Pages. A service worker, a local IndexedDB/storage queue, and
+              automatic retry keep orders from being dropped on congested convention-center Wi-Fi or LTE.
+            </p>
+          </div>
+          <div>
+            <h3>Scan a tag, tap quantities</h3>
+            <p>
+              Associates scan the Code 128 barcode on a hang tag with their phone camera to add the style, then tap in XS–XXL
+              quantities.
+            </p>
+          </div>
+          <div>
+            <h3>Scan to add new styles</h3>
+            <p>
+              If a scanned barcode is not yet in the existing 87-item catalog, the app opens an add-to-catalog step inline. Staff
+              enter the style metadata, pricing and size run on the show floor, and the new SKU is saved directly to the master
+              Google Sheets catalog in real time.
+            </p>
+          </div>
+          <div>
+            <h3>Business card OCR</h3>
+            <p>
+              The app reads the buyer’s name, store, email, phone, and shipping details from a photo of their business card. This
+              happens on the device, before anything syncs.
+            </p>
+          </div>
+          <div>
+            <h3>PDF purchase orders</h3>
+            <p>
+              Google Apps Script adds up the line totals, generates a branded PDF purchase order with embedded product photos, and
+              emails it to the buyer in one tap.
+            </p>
+          </div>
+          <div>
+            <h3>Security</h3>
+            <p>
+              The backend validates an API token kept in Apps Script’s script properties. It never stores raw credit card numbers
+              or CVVs.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <figure class="figure">
-        <img src="../assets/pwa_pdf_po.png" alt="Automated Wholesale Order Sheet PDF generated by Google Apps Script showing embedded product photo, XS-XXL quantities, unit price, and order total" />
-        <figcaption><strong>1-Tap Automated PDF Purchase Order (Buyer PII Anonymized):</strong> Generated via Google Apps Script and emailed directly to buyers with embedded catalog photos, full XS–XXL breakdown, and auto-calculated totals.</figcaption>
+        <a class="zoom" href="../assets/img/pwa_pdf_po-1600.webp">
+          <img src="../assets/img/pwa_pdf_po-1600.webp"
+               srcset="../assets/img/pwa_pdf_po-800.webp 800w, ../assets/img/pwa_pdf_po-1600.webp 1600w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="505" loading="lazy"
+               alt="Wholesale order sheet PDF: buyer details at the top, then one row for a women’s jacket with its product photo, XS to XXL quantities, unit price of $65.95 and a total of $131.90 for two units" />
+        </a>
+        <figcaption>
+          PDF purchase order generated by Google Apps Script and emailed directly to the buyer, with catalog photos, the full
+          XS–XXL breakdown and calculated totals. Buyer personal details are anonymized.
+        </figcaption>
       </figure>
-      <h2>1. Client Problem</h2>
-      <p>
-        <strong>Montana Co Clothing</strong> reached out ahead of a major wholesale apparel trade show where dozens of retail
-        buyers place high-volume multi-size orders (hundreds of units totaling thousands of dollars per booth session).
-        Their legacy pen-and-paper order sheets created long buyer wait times, transcription errors on style codes and XS–XXL
-        size breakdowns, and slow post-show invoicing — while off-the-shelf trade-show ordering platforms carried steep
-        recurring seat fees.
-      </p>
 
-      <h2>2. System Architecture &amp; Key Engineering Decisions</h2>
-      <ul>
-        <li><strong>Offline-Resilient Trade-Show UX:</strong> Built as an installable PWA hosted on Cloudflare Pages with a Service Worker, local IndexedDB/storage queueing, and automatic retry so zero orders are dropped on congested convention-center Wi-Fi or LTE.</li>
-        <li><strong>Code 128 Scanning &amp; Dynamic Scan-to-Add Catalog:</strong> Associates scan hang-tag Code 128 barcodes directly from their phone camera to add styles and tap XS–XXL quantities. If a scanned barcode is <strong>not yet in the existing 87-item catalog</strong>, the app triggers an inline <strong>Add-to-Catalog workflow</strong> allowing staff to enter style metadata, pricing, and size runs on the show floor and persist the new SKU directly to the master Google Sheets catalog in real time.</li>
-        <li><strong>Client-Side Business Card OCR:</strong> Extracts buyer name, store, email, phone, and shipping details from a snapped business card directly on-device before syncing.</li>
-        <li><strong>Automated PDF Purchase Orders &amp; Security:</strong> Google Apps Script aggregates line totals, generates branded PDF POs with embedded product photos, emails buyers in one tap, enforces script-property API token validation, and never stores raw credit card numbers or CVVs.</li>
-      </ul>
-
-      <h2>3. Measurable Outcomes</h2>
-      <ul>
-        <li><strong>~87% faster order capture (15 min → 2 min):</strong> Replaced handwritten style codes, quantity tallies, and manual contact entry with instant barcode scanning and card OCR.</li>
-        <li><strong>Zero recurring SaaS cost ($0/mo):</strong> Replaced paid third-party trade-show ordering software with a custom Cloudflare Pages + Google Apps Script stack.</li>
-        <li><strong>Live catalog agility &amp; fewer fulfillment errors:</strong> Real-time scan-to-add SKU onboarding plus structured Google Sheets sync eliminated missed size counts and illegible handwriting across 87+ wholesale items.</li>
-      </ul>
-
-      <div class="hero-actions" style="margin-top:16px;">
-        <a class="btn btn-primary" href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview" target="_blank" rel="noopener">GitHub Repository ↗</a>
-      </div>
-
-      <div class="pager">
-        <a href="micro-robot.html">← Prev: Autonomous Micro-Robot</a>
-        <a href="salinity-sensor.html">Next: Salinity Sensing Platform →</a>
-      </div>
+      <section class="split">
+        <h2>Results</h2>
+        <div class="text">
+          <div>
+            <h3>About 87% faster order capture</h3>
+            <p>
+              Taking an order went from 15 minutes to 2. Barcode scanning and card OCR replaced handwritten style codes, quantity
+              tallies and manual contact entry.
+            </p>
+          </div>
+          <div>
+            <h3>$0 per month in SaaS fees</h3>
+            <p>
+              A custom Cloudflare Pages and Google Apps Script stack takes the place of paid
+              third-party trade-show ordering software.
+            </p>
+          </div>
+          <div>
+            <h3>Fewer fulfillment errors</h3>
+            <p>
+              Adding SKUs by scan in real time, with structured sync to Google Sheets, eliminated missed size counts and illegible
+              handwriting across 87+ wholesale items.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="button" href="https://github.com/visheshgoyal-ee/barcode-order-sheet-preview">View the code on GitHub</a>
+          </div>
+        </div>
+      </section>
     </article>
+
+    <nav class="pager" aria-label="Projects">
+      <a class="link" href="micro-robot.html">Previous: Autonomous precision-navigation robot</a>
+      <a class="link" href="salinity-sensor.html">Next: Low-noise 24-bit salinity sensor</a>
+    </nav>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
-      <div class="nav-links">
-        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">Email</a>
-      </div>
-    </div>
+  <footer class="site-footer wrap">
+    <p class="muted">West Lafayette, IN and Solon, OH</p>
+    <nav aria-label="Contact">
+      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </footer>
-  <script src="../lightbox.js"></script>
+  <script src="../lightbox.js" defer></script>
 </body>
 </html>

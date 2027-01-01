@@ -3,112 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Autonomous Micro-Robot — Vishesh Goyal</title>
+  <title>Autonomous precision-navigation robot — Vishesh Goyal</title>
   <meta name="description" content="3 cm wide Raspberry Pi autonomous micro-robot using I2C IMU + dual quadrature encoders in a 100 Hz dual-PID closed-loop controller (2nd Place Science Olympiad Nationals)." />
   <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/micro-robot.html" />
-  <meta property="og:title" content="Autonomous Micro-Robot — Vishesh Goyal" />
+  <meta property="og:title" content="Autonomous precision-navigation robot — Vishesh Goyal" />
   <meta property="og:description" content="3 cm wide Raspberry Pi autonomous micro-robot using I2C IMU + dual quadrature encoders in a 100 Hz dual-PID closed-loop controller (2nd Place Science Olympiad Nationals)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/micro-robot.html" />
-  <link rel="icon" type="image/png" href="../favicon.png" />
-  <link rel="apple-touch-icon" href="../favicon.png" />
   <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <link rel="preload" href="../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="../index.html">Vishesh Goyal</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html#work">Work</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
-        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-      </nav>
-    </div>
-  </header>
-  
-  <main class="container">
-    <div class="case-hero">
-      <a href="../index.html">← Back to portfolio</a>
-      <span class="eyebrow" style="display:block; margin-top:12px;">Engineering Case Study · Science Olympiad Electric Vehicle</span>
-      <h1>Autonomous Precision-Navigation Micro-Robot</h1>
-      <p class="lead">
-        3 cm wide Raspberry Pi differential-drive micro-robot fusing an I²C IMU with dual quadrature wheel encoders inside
-        a 100 Hz dual-PID control stack — earning <strong>2nd Place at Science Olympiad Nationals</strong> and 3rd Place at State.
-      </p>
-      <div class="meta-grid">
-        <div class="meta-item"><span class="k">Result</span><span class="v">2nd Place Nationals</span></div>
-        <div class="meta-item"><span class="k">Compute</span><span class="v">Raspberry Pi (Python)</span></div>
-        <div class="meta-item"><span class="k">Sensors</span><span class="v">I²C IMU + 2 Quad Encoders</span></div>
-        <div class="meta-item"><span class="k">Accuracy</span><span class="v">±5 mm across 7–10 m</span></div>
-      </div>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <article class="prose">
-      <h2>Competition Run Video (2nd Place Nationals)</h2>
+  <header class="site-header wrap">
+    <a class="name" href="../index.html">Vishesh Goyal</a>
+    <nav aria-label="Main">
+      <a class="link" href="../index.html#work">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="case-head">
+      <h1>Autonomous precision-navigation robot</h1>
+      <div class="split">
+        <dl class="facts">
+          <div><dt>Result</dt><dd>2nd place, Science Olympiad Nationals</dd></div>
+          <div><dt>Compute</dt><dd>Raspberry Pi, Python</dd></div>
+          <div><dt>Sensors</dt><dd>I²C IMU and 2 quadrature encoders</dd></div>
+          <div><dt>Accuracy</dt><dd>±5&nbsp;mm across 7 to 10&nbsp;m</dd></div>
+        </dl>
+        <p class="lead">
+          A 3&nbsp;cm wide Raspberry Pi differential-drive robot for the Science Olympiad Electric Vehicle event. It fuses an
+          I²C IMU with two quadrature wheel encoders inside a 100&nbsp;Hz dual-PID control stack, and placed 2nd at Nationals
+          and 3rd at State.
+        </p>
+      </div>
+    </header>
+
+    <article class="case">
+      <div class="pair portrait">
+        <figure class="figure">
+          <video controls playsinline preload="none" poster="../assets/img/ev_poster-720.webp" width="720" height="1280"
+                 src="../assets/ev_run_720.mp4"
+                 aria-label="Video of a run: a pencil tap starts the robot, it curves between two cans on a hallway floor, and it stops by itself">
+            <a href="../assets/ev_run_720.mp4">Download the run video (MP4)</a>
+          </video>
+          <figcaption>The competition hardware on a run, from the pencil-tap start to a millimeter-level autonomous stop.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a class="zoom" href="../assets/img/micro_robot-1080.webp">
+            <img src="../assets/img/micro_robot-800.webp" width="800" height="1422"
+                 alt="The robot from above on a terrazzo floor, with a pencil pressing its start button, green and purple status LEDs lit, and a drive wheel on each side of its white chassis" />
+          </a>
+          <figcaption>3&nbsp;cm wide 3D-printed chassis, dual encoded drive wheels, onboard status LEDs, and pencil-tap start trigger.</figcaption>
+        </figure>
+      </div>
+
+      <section class="split">
+        <h2>Control architecture</h2>
+        <div class="text">
+          <div>
+            <h3>4x bidirectional quadrature odometry</h3>
+            <p>
+              A Gray-code state-transition decoder reads both the left and right motor encoders. It tracks forward and reverse
+              micro-corrections accurately, without sign ambiguity.
+            </p>
+          </div>
+          <div>
+            <h3>IMU and odometry heading fusion</h3>
+            <p>
+              A complementary filter fuses the high-rate I²C IMU yaw rate (<code>α = 0.92</code>) with differential wheel odometry
+              to reject heading drift caused by floor dust or minor wheel slip.
+            </p>
+          </div>
+          <div>
+            <h3>25&nbsp;cm calibration table</h3>
+            <p>
+              Empirical travel distances are logged every <code>0.25 m</code> from <code>7.00 m</code> to <code>10.00 m</code>.
+              The controller interpolates between them for any announced competition target.
+            </p>
+          </div>
+          <div>
+            <h3>Curved path around the cans</h3>
+            <p>
+              The planner draws a smooth C² lateral arc, <code>sin²(πx/L)</code>, around the narrow <code>5 cm</code> obstacle cans.
+            </p>
+          </div>
+          <div>
+            <h3>Slip-limited braking</h3>
+            <p>
+              A trapezoidal velocity ramp (<code>v² = 2ad</code>) runs along the arc. On the final approach, closed-loop PID with
+              stiction feedforward settles the robot without open-loop reverse braking.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <figure class="figure">
-        <video controls playsinline preload="metadata" poster="../assets/micro_robot.jpg" style="width:100%; max-height:480px; border-radius:10px; background:#000; display:block;">
-          <source src="../assets/ev_run.mp4" type="video/mp4" />
-          Your browser does not support embedded MP4 video.
-        </video>
-        <figcaption><strong>Actual Competition Hardware Run:</strong> Pencil-tap start trigger, 3 cm wide 3D-printed chassis, onboard status LEDs, and millimeter-level autonomous stop.</figcaption>
+        <a class="zoom" href="../assets/img/micro_robot_pid_sim-1600.webp">
+          <img src="../assets/img/micro_robot_pid_sim-1600.webp"
+               srcset="../assets/img/micro_robot_pid_sim-800.webp 800w, ../assets/img/micro_robot_pid_sim-1600.webp 1600w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="904" loading="lazy"
+               alt="Two simulation plots. The path arcs about 18 centimeters to the side of a can at mid-course and returns to the centerline. Velocity ramps up, holds at 1.2 meters per second, and ramps down as the remaining distance reaches zero" />
+        </a>
+        <figcaption>
+          100&nbsp;Hz closed-loop simulation of <code>micro_robot_pid.py</code> on an 8.50&nbsp;m target. The robot clears the
+          5&nbsp;cm obstacle can on the centerline and settles within <code>−1.93 mm</code> in <code>8.08 s</code>.
+        </figcaption>
       </figure>
 
-      <div class="two-col">
-        <figure class="figure">
-          <img src="../assets/micro_robot.jpg" alt="3 cm wide autonomous Raspberry Pi micro-robot triggered by pencil tap" style="max-height:380px; width:100%; object-fit:cover; object-position:center 70%;" />
-          <figcaption>Competition hardware: 3 cm wide 3D-printed chassis, dual encoded drive wheels, onboard status LEDs, and pencil-tap start trigger.</figcaption>
-        </figure>
-        <figure class="figure">
-          <img src="../assets/micro_robot_pid_sim.png" alt="Closed-loop Dual-PID simulation showing sinusoidal obstacle-can arc and sub-2mm stop accuracy" />
-          <figcaption>100 Hz closed-loop simulation of <code>micro_robot_pid.py</code> on an 8.50 m target: clears centerline 5 cm obstacle cans and settles within <code>−1.93 mm</code> in <code>8.08 s</code>.</figcaption>
-        </figure>
-      </div>
+      <section class="split">
+        <h2>Competition performance</h2>
+        <div class="text">
+          <div>
+            <h3>Stopping accuracy</h3>
+            <p>±5&nbsp;mm at every target distance across the full 7.00&nbsp;m to 10.00&nbsp;m competition range.</p>
+          </div>
+          <div>
+            <h3>Run time</h3>
+            <p>Under 12&nbsp;s while threading 5&nbsp;cm obstacle cans on a curved trajectory.</p>
+          </div>
+        </div>
+      </section>
 
-      <h2>1. Control Architecture (100 Hz Raspberry Pi Python Stack)</h2>
-      <ul>
-        <li><strong>True 4x Bidirectional Quadrature Odometry:</strong> A Gray-code state-transition decoder reads both left and right motor encoders, accurately tracking forward and reverse micro-corrections without sign ambiguity.</li>
-        <li><strong>Complementary IMU + Odometry Heading Fusion:</strong> Fuses high-rate I²C IMU yaw rate (<code>α = 0.92</code>) with differential wheel odometry to reject heading drift caused by floor dust or minor wheel slip.</li>
-        <li><strong>25 cm Calibration Table &amp; Interpolation:</strong> Empirical travel distances logged every <code>0.25 m</code> from <code>7.00 m</code> to <code>10.00 m</code> are interpolated for any announced competition target.</li>
-        <li><strong>C² Curved-Arc Path &amp; Slip-Limited Braking:</strong> Plans a smooth <code>sin²(πx/L)</code> lateral arc around the narrow <code>5 cm</code> obstacle cans paired with a trapezoidal velocity ramp (<code>v² = 2ad</code>) and closed-loop final-approach PID settling with stiction feedforward — eliminating open-loop reverse braking.</li>
-      </ul>
-
-      <h2>2. Verified Competition Performance</h2>
-      <ul>
-        <li><strong>±5 mm stopping accuracy</strong> at every target distance across the full <code>7.00 m – 10.00 m</code> competition range.</li>
-        <li><strong>&lt;12 s run times</strong> while threading <code>5 cm</code> obstacle cans on a curved trajectory (<strong>2nd Place Nationals, 3rd Place State</strong>).</li>
-      </ul>
-
-      <h2>3. Robust Python Controller (<code>micro_robot_pid.py</code>)</h2>
-      <p>Includes built-in 2D differential-drive physics verification (<code>python3 micro_robot_pid.py --target 8.50 --simulate</code>).</p>
-      <div class="hero-actions" style="margin-bottom:14px;">
-        <a class="btn btn-primary" href="../code/micro_robot_pid.py" download>Download micro_robot_pid.py ↓</a>
-        <a class="btn" href="https://github.com/visheshgoyal-ee/ev-autonomous-robot" target="_blank" rel="noopener">GitHub Repo ↗</a>
-      </div>
-      <p><a class="btn" href="https://github.com/visheshgoyal-ee/ev-autonomous-robot" target="_blank" rel="noopener">View Full Source Code on GitHub ?</a></p>
-
-      <div class="pager">
-        <a href="iot-env-monitor.html">← Prev: IoT Temp &amp; Humidity Monitor</a>
-        <a href="barcode-scanner.html">Next: Montana Co Clothing PWA →</a>
-      </div>
+      <section class="split">
+        <h2>Controller code</h2>
+        <div class="text">
+          <div>
+            <p>The Python controller includes a built-in 2D differential-drive physics check:</p>
+            <p><code>python3 micro_robot_pid.py --target 8.50 --simulate</code></p>
+          </div>
+          <div class="actions">
+            <a class="button" href="../code/micro_robot_pid.py" download>Download micro_robot_pid.py</a>
+            <a class="link" href="https://github.com/visheshgoyal-ee/ev-autonomous-robot">View the code on GitHub</a>
+          </div>
+        </div>
+      </section>
     </article>
+
+    <nav class="pager" aria-label="Projects">
+      <a class="link" href="iot-env-monitor.html">Previous: Temperature, humidity, and light monitor</a>
+      <a class="link" href="barcode-scanner.html">Next: Trade show order app with barcode and card scanning</a>
+    </nav>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
-      <div class="nav-links">
-        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">Email</a>
-      </div>
-    </div>
+  <footer class="site-footer wrap">
+    <p class="muted">West Lafayette, IN and Solon, OH</p>
+    <nav aria-label="Contact">
+      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </footer>
-  <script src="../lightbox.js"></script>
+  <script src="../lightbox.js" defer></script>
 </body>
 </html>

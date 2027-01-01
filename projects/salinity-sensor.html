@@ -3,110 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salinity Sensing Platform (NAU7802) — Vishesh Goyal</title>
+  <title>Low-noise 24-bit salinity sensor — Vishesh Goyal</title>
   <meta name="description" content="Low-noise Arduino conductivity sensing front-end comparing Rev 1.3 (10-bit ADC) to Rev 3.4 (MCP6002 buffer + Nuvoton NAU7802 24-bit I2C ADC)." />
   <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/salinity-sensor.html" />
-  <meta property="og:title" content="Salinity Sensing Platform (NAU7802) — Vishesh Goyal" />
+  <meta property="og:title" content="Low-noise 24-bit salinity sensor — Vishesh Goyal" />
   <meta property="og:description" content="Low-noise Arduino conductivity sensing front-end comparing Rev 1.3 (10-bit ADC) to Rev 3.4 (MCP6002 buffer + Nuvoton NAU7802 24-bit I2C ADC)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/salinity-sensor.html" />
-  <link rel="icon" type="image/png" href="../favicon.png" />
-  <link rel="apple-touch-icon" href="../favicon.png" />
   <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <link rel="preload" href="../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="../index.html">Vishesh Goyal</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html#work">Work</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
-        <a class="pill-btn" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="name" href="../index.html">Vishesh Goyal</a>
+    <nav aria-label="Main">
+      <a class="link" href="../index.html#work">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </header>
-  
-  <main class="container">
-    <div class="case-hero">
-      <a href="../index.html">← Back to portfolio</a>
-      <span class="eyebrow" style="display:block; margin-top:12px;">Engineering Case Study · Science Olympiad Detector Building</span>
-      <h1>Low-Noise Salinity Sensing Platform (Rev 1.3 → Rev 3.4)</h1>
-      <p class="lead">
-        Precision Arduino-based conductivity sensing front-end measuring aqueous NaCl concentrations across
-        <strong>0–5000 ppm</strong> to the <strong>nearest 10 ppm</strong> — earning <strong>2nd Place at Science Olympiad State</strong>.
-      </p>
-      <div class="meta-grid">
-        <div class="meta-item"><span class="k">Result</span><span class="v">2nd Place State</span></div>
-        <div class="meta-item"><span class="k">Analog Front-End</span><span class="v">MCP6002 + RC LPF (16 Hz)</span></div>
-        <div class="meta-item"><span class="k">External ADC</span><span class="v">Nuvoton NAU7802 (24-Bit I²C)</span></div>
-        <div class="meta-item"><span class="k">Accuracy</span><span class="v">Nearest 10 ppm (0–5000)</span></div>
+
+  <main id="main" class="wrap">
+    <header class="case-head">
+      <h1>Low-noise 24-bit salinity sensor</h1>
+      <div class="split">
+        <dl class="facts">
+          <div><dt>Result</dt><dd>2nd place, Science Olympiad State</dd></div>
+          <div><dt>Range and accuracy</dt><dd>0–5000&nbsp;ppm, to the nearest 10&nbsp;ppm</dd></div>
+          <div><dt>Analog front end</dt><dd>MCP6002 and 16&nbsp;Hz RC low-pass filter</dd></div>
+          <div><dt>External ADC</dt><dd>Nuvoton NAU7802, 24-bit I²C</dd></div>
+        </dl>
+        <p class="lead">
+          An Arduino-based conductivity sensing front end that measures aqueous NaCl concentrations across 0–5000&nbsp;ppm to the
+          nearest 10&nbsp;ppm. Built for the Detector Building event, it earned 2nd place at Science Olympiad State.
+        </p>
       </div>
-    </div>
+    </header>
 
-    <article class="prose">
-      <h2>1. Hardware Evolution (Rev 1.3 Baseline → Rev 3.4 Hardened)</h2>
-      <p>
-        A custom 2-lead corrosion-resistant probe (graphite / 316 stainless steel) sits in a voltage divider with one lead tied
-        to ground and the sensing node pulled up through a precision <code>10 kΩ</code> reference resistor. Rev 1.3 wired this
-        node straight into the Arduino Uno's 10-bit ADC (<code>A0</code>) off an unfiltered USB 5V rail—limiting resolution
-        (~4.89 mV/LSB) and exposing readings to USB ripple, 60 Hz hum, and probe loading drift.
-      </p>
-
+    <article class="case">
       <figure class="figure">
-        <img src="../assets/salinity_rev1_3_schematic.png" alt="Rev 1.3 baseline salinity detector schematic using Arduino 10-bit ADC A0" />
-        <figcaption><strong>Rev 1.3 Baseline Schematic:</strong> Direct 10 kΩ divider into Arduino <code>A0</code> (10-bit internal ADC) with Zone LEDs on <code>D7 / D8 / D9</code>. <a href="../assets/salinity_rev1_3_schematic.svg" target="_blank">Open SVG ↗</a></figcaption>
+        <a class="zoom" href="../assets/salinity_rev1_3_schematic.svg">
+          <img src="../assets/img/salinity_rev1_3_schematic-1600.webp"
+               srcset="../assets/img/salinity_rev1_3_schematic-800.webp 800w, ../assets/img/salinity_rev1_3_schematic-1600.webp 1600w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="723" fetchpriority="high"
+               alt="Rev 1.3 schematic: the two-lead probe and a 10 kilohm pull-up to USB 5 volts feed Arduino Uno pin A0 directly, and pins D7, D8 and D9 drive three LEDs" />
+        </a>
+        <figcaption>
+          Rev 1.3 baseline: a direct <code>10&nbsp;kΩ</code> divider into Arduino <code>A0</code> (10-bit internal ADC), with zone LEDs on
+          <code>D7/D8/D9</code>. <a href="../assets/salinity_rev1_3_schematic.svg">Open the Rev 1.3 schematic as SVG</a>
+        </figcaption>
       </figure>
 
-      <h3>What Changed in Rev 3.4 (Noise-Hardened Architecture)</h3>
-      <ul>
-        <li><strong>Power Input Protection &amp; Decoupling (<code>F1</code>, <code>D1</code>, <code>C1/C2</code>):</strong> Resettable 500 mA PTC fuse, 1N5819 reverse-polarity Schottky diode, and <code>100 µF + 0.1 µF</code> rail decoupling.</li>
-        <li><strong>Ratiometric Excitation (<code>AVDD_3V0 → R_ref</code>):</strong> Powered the <code>10 kΩ (0.1%)</code> reference resistor from the <strong>NAU7802's internal 3.0 V LDO (<code>AVDD</code>)</strong> so reference drift cancels ratiometrically.</li>
-        <li><strong>ESD/EMI &amp; High-Z Signal Conditioning (<code>D2</code>, <code>FB1</code>, <code>U1A</code>, <code>R1/C3</code>):</strong> Probe-jack TVS clamp (<code>PESD5V0</code>), ferrite bead (<code>600 Ω @ 100 MHz</code>), explicit-rail <strong>MCP6002</strong> rail-to-rail CMOS unity-gain buffer (with local <code>0.1 µF</code> bypass <code>C4</code>), and RC anti-alias LPF (<code>10 kΩ / 1 µF</code>, <code>f_c ≈ 15.9 Hz</code>).</li>
-        <li><strong>24-Bit ΔΣ Conversion Over I²C (<code>U2: Nuvoton NAU7802</code>):</strong> Configured at <code>PGA = 1×</code>, <code>10 SPS</code> (simultaneous <strong>−90 dB 50/60 Hz mains rejection</strong>), streaming signed 24-bit conversions (returned as <code>int32_t</code>) over <code>I²C (0x2A)</code> on <code>A4/A5</code> with <code>4.7 kΩ</code> pull-ups and single-point <strong>Star GND</strong> — leaving <code>D7/D8/D9</code> completely conflict-free for Zone LEDs.</li>
-      </ul>
+      <section class="split">
+        <h2>Rev 1.3 baseline</h2>
+        <div class="text">
+          <p>
+            A custom 2-lead corrosion-resistant probe (graphite / 316 stainless steel) sits in a voltage divider. One lead is tied to
+            ground, and the sensing node is pulled up through a precision <code>10&nbsp;kΩ</code> reference resistor.
+          </p>
+          <p>
+            Rev 1.3 wired this node straight into the Arduino Uno’s 10-bit ADC (<code>A0</code>) off an unfiltered USB 5&nbsp;V rail.
+            That limited resolution to about 4.89&nbsp;mV/LSB and exposed readings to USB ripple, 60&nbsp;Hz hum, and probe loading
+            drift.
+          </p>
+        </div>
+      </section>
+
+      <section class="split">
+        <h2>What changed in Rev 3.4</h2>
+        <div class="text">
+          <div>
+            <h3>Power input protection and decoupling</h3>
+            <p>
+              The 5&nbsp;V input now has a resettable 500&nbsp;mA PTC fuse (<code>F1</code>), a 1N5819 Schottky diode for
+              reverse-polarity protection (<code>D1</code>), and <code>100&nbsp;µF + 0.1&nbsp;µF</code> of rail decoupling (<code>C1/C2</code>).
+            </p>
+          </div>
+          <div>
+            <h3>Ratiometric excitation</h3>
+            <p>
+              The <code>10&nbsp;kΩ</code> (0.1%) reference resistor <code>R_ref</code> is powered from the NAU7802’s internal 3.0&nbsp;V LDO
+              (<code>AVDD</code>, net <code>AVDD_3V0</code>), so reference drift cancels ratiometrically.
+            </p>
+          </div>
+          <div>
+            <h3>ESD, EMI, and high-impedance conditioning</h3>
+            <p>
+              A PESD5V0 TVS clamp (<code>D2</code>) sits at the probe jack, followed by a ferrite bead (<code>FB1</code>,
+              <code>600&nbsp;Ω @ 100&nbsp;MHz</code>). An MCP6002 rail-to-rail CMOS op amp (<code>U1A</code>) with explicit supply rails and a
+              local <code>0.1&nbsp;µF</code> bypass (<code>C4</code>) buffers the signal at unity gain. An RC anti-alias low-pass filter
+              follows (<code>R1/C3</code>, <code>10&nbsp;kΩ / 1&nbsp;µF</code>, <code>f_c ≈ 15.9&nbsp;Hz</code>).
+            </p>
+          </div>
+          <div>
+            <h3>24-bit ΔΣ conversion over I²C</h3>
+            <p>
+              The Nuvoton NAU7802 (<code>U2</code>) is configured at <code>PGA = 1×</code> and <code>10&nbsp;SPS</code>, with simultaneous
+              −90&nbsp;dB rejection of 50/60&nbsp;Hz mains. It streams signed 24-bit conversions, returned as <code>int32_t</code>, over
+              I²C (<code>0x2A</code>) on <code>A4/A5</code> with <code>4.7&nbsp;kΩ</code> pull-ups and a single-point star ground. That leaves
+              <code>D7/D8/D9</code> free of conflicts for the zone LEDs.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <figure class="figure">
-        <img src="../assets/salinity_rev3_4_schematic.png" alt="Rev 3.4 hardened salinity sensing front-end schematic with MCP6002 buffer and Nuvoton NAU7802 24-bit I2C ADC" />
-        <figcaption><strong>Rev 3.4 Hardened Schematic:</strong> Full power protection, ratiometric <code>AVDD_3V0</code> divider, ESD/EMI front-end, <code>MCP6002</code> buffer, <code>NAU7802</code> 24-bit I²C ADC (<code>A4/A5</code>), and conflict-free <code>D7/D8/D9</code> zone LEDs. <a href="../assets/salinity_rev3_4_schematic.svg" target="_blank">Open SVG ↗</a></figcaption>
+        <a class="zoom" href="../assets/salinity_rev3_4_schematic.svg">
+          <img src="../assets/img/salinity_rev3_4_schematic-1600.webp"
+               srcset="../assets/img/salinity_rev3_4_schematic-800.webp 800w, ../assets/img/salinity_rev3_4_schematic-1600.webp 1600w"
+               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="871" loading="lazy"
+               alt="Rev 3.4 schematic: a fused and filtered 5 volt input, the probe divider fed from the NAU7802 3.0 volt output, TVS clamp, ferrite bead, MCP6002 buffer and RC filter into the NAU7802, which connects to an Arduino Uno over I²C" />
+        </a>
+        <figcaption>
+          Rev 3.4: power protection, ratiometric <code>AVDD_3V0</code> divider, ESD/EMI front end, MCP6002 buffer, NAU7802 24-bit I²C ADC
+          on <code>A4/A5</code>, and zone LEDs on <code>D7/D8/D9</code>.
+          <a href="../assets/salinity_rev3_4_schematic.svg">Open the Rev 3.4 schematic as SVG</a>
+        </figcaption>
       </figure>
 
-      <h2>2. Firmware Comparison (Rev 1.3 Baseline vs. Rev 3.4 NAU7802)</h2>
-      <p>Both sketches match their respective schematics pin-for-pin (<code>D7/D8/D9</code> Zone LEDs, zero bus collisions).</p>
-      <div class="code-tabs">
-        <a class="btn btn-primary" href="../code/salinity_rev3_4_nau7802.ino" download>Download Rev 3.4 (NAU7802 .ino) ↓</a>
-        <a class="btn" href="../code/salinity_rev1_3_baseline.ino" download>Download Rev 1.3 (Baseline .ino) ↓</a>
-        <a class="btn" href="https://github.com/visheshgoyal-ee/salinity-detector" target="_blank" rel="noopener">GitHub Repo ↗</a>
-      </div>
-
-      <h3>Rev 3.4 Firmware — Nuvoton NAU7802 24-Bit I²C ADC (<code>salinity_rev3_4_nau7802.ino</code>)</h3>
-      <p><a class="btn" href="https://github.com/visheshgoyal-ee/salinity-detector" target="_blank" rel="noopener">View Full Source Code on GitHub ?</a></p>
-
-      <h3>Rev 1.3 Baseline Firmware — Arduino 10-Bit Internal ADC (<code>salinity_rev1_3_baseline.ino</code>)</h3>
-      
-
-      <div class="pager">
-        <a href="barcode-scanner.html">← Prev: Montana Co Clothing PWA</a>
-        <a href="../index.html">Back to All Projects →</a>
-      </div>
+      <section class="split">
+        <h2>Firmware</h2>
+        <div class="text">
+          <p>
+            Both sketches match their schematics pin for pin, with zone LEDs on <code>D7/D8/D9</code> and no bus collisions. Rev 3.4
+            (<code>salinity_rev3_4_nau7802.ino</code>) reads the Nuvoton NAU7802 24-bit ADC over I²C. Rev 1.3
+            (<code>salinity_rev1_3_baseline.ino</code>) reads the Arduino’s 10-bit internal ADC.
+          </p>
+          <div class="actions">
+            <a class="button" href="../code/salinity_rev3_4_nau7802.ino" download>Download Rev 3.4 firmware</a>
+            <a class="link" href="../code/salinity_rev1_3_baseline.ino" download>Download Rev 1.3 firmware</a>
+            <a class="link" href="https://github.com/visheshgoyal-ee/salinity-detector">View the code on GitHub</a>
+          </div>
+        </div>
+      </section>
     </article>
+
+    <nav class="pager" aria-label="Projects">
+      <a class="link" href="barcode-scanner.html">Previous: Trade show order app with barcode and card scanning</a>
+      <a class="link" href="../index.html#work">All work</a>
+    </nav>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span><strong>Vishesh Goyal</strong> · Purdue University B.S. EE (May 2029 · 3-Year Track) · West Lafayette, IN / Solon, OH</span>
-      <div class="nav-links">
-        <a href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume PDF</a>
-        <a href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:goyal201@purdue.edu">Email</a>
-      </div>
-    </div>
+  <footer class="site-footer wrap">
+    <p class="muted">West Lafayette, IN and Solon, OH</p>
+    <nav aria-label="Contact">
+      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+    </nav>
   </footer>
-  <script src="../lightbox.js"></script>
+  <script src="../lightbox.js" defer></script>
 </body>
 </html>
