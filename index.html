@@ -118,33 +118,13 @@
             </div>
           </a>
         </li>
-        <li data-tags="embedded software">
-          <a class="split project" href="projects/iot-env-monitor.html">
-            <img src="assets/img/thumb-iot.webp" width="720" height="540" loading="lazy" alt="" />
-            <div>
-              <h3>Temperature, humidity, and light monitor</h3>
-              <p>A cheap LCD hygrometer, reverse-engineered, read by a Raspberry Pi Pico, and logged on a Linux server. An LED doubles as the light sensor that wakes the wall display and puts it to sleep.</p>
-              <p class="muted small">Calibration fit of ±0.5&nbsp;°F and ±2.1&nbsp;%RH against the LCD</p>
-            </div>
-          </a>
-        </li>
         <li data-tags="embedded pcb">
           <a class="split project" href="projects/micro-robot.html">
             <img src="assets/img/thumb-robot.webp" width="720" height="540" loading="lazy" alt="" />
             <div>
-              <h3>Autonomous precision-navigation robot</h3>
+              <h3>Autonomous precision-navigation micro-robot</h3>
               <p>A 3&nbsp;cm wide Raspberry Pi robot that curves around obstacle cans and stops on target using a 100&nbsp;Hz dual-PID loop.</p>
               <p class="muted small">±5&nbsp;mm stops, 2nd place at Science Olympiad Nationals</p>
-            </div>
-          </a>
-        </li>
-        <li data-tags="software">
-          <a class="split project" href="projects/barcode-scanner.html">
-            <img src="assets/img/thumb-pwa.webp" width="720" height="540" loading="lazy" alt="" />
-            <div>
-              <h3>Trade show order app with barcode and card scanning</h3>
-              <p>An offline-first web app for Montana Co Clothing’s trade shows. Scan a tag, tap quantities, photograph a business card, and send a PDF purchase order.</p>
-              <p class="muted small">Order entry cut from 15 minutes to 2</p>
             </div>
           </a>
         </li>
@@ -152,9 +132,29 @@
           <a class="split project" href="projects/salinity-sensor.html">
             <img src="assets/img/thumb-salinity.webp" width="720" height="540" loading="lazy" alt="" />
             <div>
-              <h3>Low-noise 24-bit salinity sensor</h3>
+              <h3>Low-noise salinity sensing platform</h3>
               <p>A conductivity front end that grew from a bare 10-bit Arduino divider into a buffered, ratiometric 24-bit design.</p>
               <p class="muted small">Nearest 10&nbsp;ppm from 0 to 5000&nbsp;ppm, 2nd place at State</p>
+            </div>
+          </a>
+        </li>
+        <li data-tags="embedded software">
+          <a class="split project" href="projects/iot-env-monitor.html">
+            <img src="assets/img/thumb-iot.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>IoT temp and humidity monitor</h3>
+              <p>A cheap LCD hygrometer, reverse-engineered, read by a Raspberry Pi Pico, and logged on a Linux server. An LED doubles as the light sensor that wakes the wall display and puts it to sleep.</p>
+              <p class="muted small">Calibration fit of ±0.5&nbsp;°F and ±2.1&nbsp;%RH against the LCD</p>
+            </div>
+          </a>
+        </li>
+        <li data-tags="software">
+          <a class="split project" href="projects/barcode-scanner.html">
+            <img src="assets/img/thumb-pwa.webp" width="720" height="540" loading="lazy" alt="" />
+            <div>
+              <h3>Wholesale barcode scanner and order-sheet PWA</h3>
+              <p>An offline-first web app for Montana Co Clothing’s trade shows. Scan a tag, tap quantities, photograph a business card, and send a PDF purchase order.</p>
+              <p class="muted small">Order entry cut from 15 minutes to 2</p>
             </div>
           </a>
         </li>
@@ -165,39 +165,45 @@
       <h2 class="visually-hidden" id="background">Background</h2>
       <div class="split">
         <h3>Education</h3>
-        <p>B.S. Electrical Engineering, Purdue University. Expected May 2029 on an accelerated three-year track. 3.70 GPA, Semester Honors in Fall 2026, 68 credits earned.</p>
-      </div>
-      <div class="split">
-        <h3>Bench</h3>
-        <p>Multimeter, oscilloscope, and bench supply bring-up, soldering and rework, wire crimping, concentric harness routing, continuity testing, breadboard prototyping, 3D printing.</p>
-      </div>
-      <div class="split">
-        <h3>PCB, harness, and CAD</h3>
-        <p>KiCad 10 (schematics, layout, DRC), ngspice transient simulation, Rapid Harness, Siemens NX, Onshape, AutoCAD.</p>
-      </div>
-      <div class="split">
-        <h3>Embedded and software</h3>
-        <p>Raspberry Pi and Pico (RP2040), Arduino (ATmega328P), I²C, SPI, PWM, ADC, C, C++, Python, MATLAB, R, Linux (Ubuntu), JavaScript and PWAs, Git and GitHub.</p>
-      </div>
-      <div class="split">
-        <h3>Coursework</h3>
         <div>
+          <p>B.S. Electrical Engineering, Purdue University. Expected May 2029 on a three-year track. 3.70 GPA, Semester Honors in Fall 2026, 68 credits earned.</p>
           <p>Spring 2027: EE Fundamentals I and its lab, Advanced C Programming, E&amp;M Physics, Linear Algebra.</p>
-          <p>Completed: Differential Equations, Multivariate Calculus, Modern Mechanics, C Programming, Statistics.</p>
+          <p>Completed: Differential Equations, Multivariate Calculus, Modern Mechanics, C Programming, Statistical Methods.</p>
         </div>
       </div>
       <div class="split">
-        <h3>Awards and outreach</h3>
+        <h3>Programming</h3>
+        <p>C, C++, Python, MATLAB, R, JavaScript, Linux (Ubuntu), Git and GitHub, REST APIs.</p>
+      </div>
+      <div class="split">
+        <h3>Embedded systems</h3>
+        <p>Raspberry Pi, Pico (RP2040), Arduino, firmware, PID control, sensor fusion, I2C, SPI, ADC, PWM, USB Serial.</p>
+      </div>
+      <div class="split">
+        <h3>Circuit design</h3>
+        <p>KiCad (schematic capture, PCB layout, DRC), ngspice circuit simulation, RC filtering, EMI/ESD protection.</p>
+      </div>
+      <div class="split">
+        <h3>Lab and CAD</h3>
+        <p>Oscilloscope, multimeter, soldering and rework, wire crimping, continuity testing, data acquisition and calibration, Rapid Harness, Siemens NX, Onshape, AutoCAD, 3D printing and DFM.</p>
+      </div>
+      <div class="split">
+        <h3>Leadership</h3>
         <div>
-          <p>Science Olympiad Nationals: 2nd in Electric Vehicle. State: 2nd in Experimental Design and in Detector Building, 3rd in Electric Vehicle.</p>
-          <p>Founder and president of a Health for Humanity chapter, leading a six-member team that brings community health education to 50+ kids.</p>
+          <p>Lead Engineer, FIRST Tech Challenge Robotics, June 2023 to August 2026. Led an 8-member build team through mechanical and electrical design, CAD, fabrication, and competition testing.</p>
+          <p>Officer and Event Captain, Science Olympiad, Solon High School, May 2022 to August 2026. Directed technical prep for hardware build events and mentored teammates.</p>
+          <p>Chapter Founder and President, Health for Humanity, May 2024 to present. Founded and leads a 6-member chapter delivering community health education to 50+ children.</p>
         </div>
+      </div>
+      <div class="split">
+        <h3>Awards</h3>
+        <p>Science Olympiad Nationals: 2nd in Electric Vehicle. State: 2nd in Experimental Design and in Detector Building, 3rd in Electric Vehicle.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer wrap">
-    <p class="muted">West Lafayette, IN and Solon, OH</p>
+    <p class="muted">West Lafayette, IN</p>
     <nav aria-label="Contact">
       <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
       <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
