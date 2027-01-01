@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formula SAE wiring harness and fault-latching PCB — Vishesh Goyal</title>
-  <meta name="description" content="Purdue Formula SAE low-voltage wiring harness and 5V SCR/MOSFET hardware-latched shutdown PCB with KiCad schematic and transient verification." />
+  <title>Fault-latching shutdown circuit for Formula SAE — Vishesh Goyal</title>
+  <meta name="description" content="A 5V SCR/MOSFET circuit that latches a fault in hardware, designed in KiCad and simulated in ngspice for the Purdue Formula SAE electrical subteam." />
   <link rel="canonical" href="https://visheshgoyal-ee.github.io/projects/fsae-shutdown.html" />
-  <meta property="og:title" content="Formula SAE wiring harness and fault-latching PCB — Vishesh Goyal" />
-  <meta property="og:description" content="Purdue Formula SAE low-voltage wiring harness and 5V SCR/MOSFET hardware-latched shutdown PCB with KiCad schematic and transient verification." />
+  <meta property="og:title" content="Fault-latching shutdown circuit for Formula SAE — Vishesh Goyal" />
+  <meta property="og:description" content="A 5V SCR/MOSFET circuit that latches a fault in hardware, designed in KiCad and simulated in ngspice for the Purdue Formula SAE electrical subteam." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visheshgoyal-ee.github.io/projects/fsae-shutdown.html" />
   <meta property="og:image" content="https://visheshgoyal-ee.github.io/assets/og_card.png" />
@@ -33,90 +33,86 @@
 
   <main id="main" class="wrap">
     <header class="case-head">
-      <h1>Formula SAE wiring harness and fault-latching PCB</h1>
+      <h1>Fault-latching shutdown circuit for Formula SAE</h1>
       <div class="split">
         <dl class="facts">
           <div><dt>Team</dt><dd>Purdue Formula SAE, electrical subteam</dd></div>
           <div><dt>When</dt><dd>August 2026 to present</dd></div>
-          <div><dt>Harness</dt><dd>PF26 chassis, low voltage</dd></div>
-          <div><dt>PCB</dt><dd>5&nbsp;V bench latch, KiCad 10</dd></div>
+          <div><dt>My work</dt><dd>Circuit design, simulation, and board layout</dd></div>
+          <div><dt>Status</dt><dd>Designed and simulated, not built yet</dd></div>
         </dl>
         <p class="lead">
-          Two pieces of work for Purdue Formula SAE: the PF26 chassis low-voltage wiring harness, built in Rapid Harness,
-          and a 5&nbsp;V SCR/MOSFET shutdown and fault-indicator board for bench use and onboarding, designed and laid out in
-          KiCad 10 and simulated in ngspice.
+          I designed a 5&nbsp;V circuit that latches a fault in hardware. When it trips, the output turns off and stays off until
+          someone cycles power, with no microcontroller involved. It is a standalone bench and onboarding board, not a part on the PF26 car.
         </p>
       </div>
     </header>
 
     <article class="case">
-      <figure class="figure">
-        <a class="zoom" href="../assets/img/fsae_harness-1960.webp" target="_blank" rel="noopener">
-          <img src="../assets/img/fsae_harness-1600.webp"
-               srcset="../assets/img/fsae_harness-800.webp 800w, ../assets/img/fsae_harness-1600.webp 1600w, ../assets/img/fsae_harness-1960.webp 1960w"
-               sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1960" height="756" fetchpriority="high"
-               alt="Concentric-twisted low-voltage wiring harness for the PF26 car laid out flat on a bench" />
-        </a>
-        <figcaption>The concentric-twisted, branch-labeled PF26 harness, laid out for continuity checks before it goes into the chassis.</figcaption>
-      </figure>
+      <div class="pair">
+        <figure class="figure">
+          <a class="zoom" href="../assets/img/fsae_pcb_iso-997.webp" target="_blank" rel="noopener">
+            <img class="tile" src="../assets/img/fsae_pcb_iso-997.webp" width="997" height="697" loading="lazy"
+                 alt="Isometric 3D render of the 5 volt SCR latching board" />
+          </a>
+          <figcaption>KiCad render: test headers, TO-92 SCR and 2N7000, SMD passives, LED, and tactile switch.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a class="zoom" href="../assets/img/fsae_pcb_top-909.webp" target="_blank" rel="noopener">
+            <img class="tile" src="../assets/img/fsae_pcb_top-909.webp" width="909" height="653" loading="lazy"
+                 alt="Top-down render of the same board" />
+          </a>
+          <figcaption>Top view: single-sided copper routing with clear silkscreen designators and component spacing.</figcaption>
+        </figure>
+      </div>
 
       <section class="split">
-        <h2>Two separate scopes</h2>
+        <h2>What I did</h2>
         <div class="text">
-          <p>
-            FSAE vehicle shutdown loops run on the 12&nbsp;V/24&nbsp;V grounded low-voltage (GLV) rail with sealed automotive
-            connectors. The harness above is a full PF26 chassis low-voltage loom.
-          </p>
-          <p>
-            The PCB below is a standalone 5&nbsp;V module with 0.1″ test headers. It was built to prove deterministic fault latching
-            without a microcontroller before moving the concept to vehicle-voltage boards.
-          </p>
+          <div>
+            <h3>Designed the circuit</h3>
+            <p>
+              I used an SCR (<code>D3</code>) as the latch because it holds itself on until power is removed, so a firmware crash or a
+              microcontroller reset cannot clear a fault. An RC delay keeps switch bounce from tripping it, and a 2N7000 MOSFET
+              (<code>Q1</code>) switches the output off.
+            </p>
+          </div>
+          <div>
+            <h3>Simulated it</h3>
+            <p>
+              I ran a transient simulation in ngspice that holds the button for 1.3&nbsp;s and then releases it. The circuit trips
+              0.19&nbsp;s into the press, the LED current drops from 9.1&nbsp;mA to zero, and it stays at zero after the release.
+            </p>
+          </div>
+          <div>
+            <h3>Laid out the board</h3>
+            <p>
+              I routed a single-sided board in KiCad 10 with 0.1″ headers for power, ground, and the LED, matched every symbol to
+              its footprint, and passed ERC and DRC.
+            </p>
+          </div>
         </div>
       </section>
 
       <section class="split">
-        <h2>Circuit design</h2>
+        <h2>How it works</h2>
         <div class="text">
-          <div>
-            <h3>Why latch in hardware</h3>
-            <p>
-              A safety-critical shutdown indicator must never reset itself after a firmware crash or microcontroller reset. Once triggered,
-              the SCR (<code>D3</code>) stays on until someone cycles power.
-            </p>
-          </div>
           <div>
             <h3>RC delay</h3>
             <p>
-              <code>SW1</code>, <code>R1 = 10 kΩ</code> and <code>C1 = 100 µF</code> set an unloaded time constant of
-              <code>τ = R1 · C1 = 1.0 s</code>, which rejects contact bounce and noise. Under the <code>R4 = 1 kΩ</code> and
-              <code>R5 = 10 kΩ</code> gate divider, the effective charging constant is
-              <code>τ_eff = (R1 ∥ (R4+R5)) · C1 ≈ 0.524 s</code>, and the gate crosses its trigger threshold
-              (<code>V_GT ≈ 0.72 V</code>) cleanly after a sustained press.
+              <code>R1 = 10 kΩ</code> and <code>C1 = 100 µF</code> give an unloaded time constant of <code>τ = R1 · C1 = 1.0 s</code>.
+              The gate divider (<code>R4 = 1 kΩ</code>, <code>R5 = 10 kΩ</code>) loads it down to
+              <code>τ_eff = (R1 ∥ (R4+R5)) · C1 ≈ 0.524 s</code>. Holding <code>SW1</code> for about 0.19&nbsp;s brings the SCR gate to its
+              trigger voltage (<code>V_GT ≈ 0.72 V</code>). A few milliseconds of contact bounce cannot.
             </p>
           </div>
           <div>
-            <h3>Active-low MOSFET cutoff</h3>
+            <h3>Output cutoff</h3>
             <p>
-              Before latching, <code>R2 = 10 kΩ</code> pulls the gate of <code>Q1</code> (2N7000) to <code>+5 V</code>, well above
-              <code>V_GS(th) ≈ 2.1 V</code>, and the LED <code>D1</code> runs through <code>R3 = 330 Ω</code> at
-              <code>I_LED ≈ (5 V − 2.0 V) / 330 Ω ≈ 9.1 mA</code>. Once <code>D3</code> fires, its anode clamps that gate to
-              <code>V_AK ≈ 0.85 V</code>. <code>Q1</code> turns off and the indicator stays off, even after <code>SW1</code> is released.
-            </p>
-          </div>
-          <div>
-            <h3>What Rev 2 should change</h3>
-            <p>
-              With <code>R2 = 10 kΩ</code>, SCR anode current is only <code>(5 − 0.85)/10k ≈ 0.42 mA</code>. That is enough for
-              sensitive-gate SCRs such as the 2N5060 and for the simulation models. Lowering <code>R2</code> to <code>1 kΩ</code>
-              (about 4.2&nbsp;mA) guarantees holding-current (<code>I_H</code>) margin across standard TO-92 SCRs and temperature swings.
-            </p>
-          </div>
-          <div>
-            <h3>Simulation and layout checks</h3>
-            <p>
-              Fixed the ngspice <code>.tran</code> directive configuration and the SPICE primitive bindings for <code>Q1</code> and
-              <code>D3</code>, verified pin-to-footprint mappings for the tactile switch and headers, and passed ERC and DRC
-              cleanly before Gerber export.
+              In normal operation, <code>R2 = 10 kΩ</code> pulls the gate of <code>Q1</code> to 5&nbsp;V, well above
+              <code>V_GS(th) ≈ 2.1 V</code>, and the LED <code>D1</code> runs at
+              <code>(5 V − 2.0 V) / 330 Ω ≈ 9.1 mA</code>. Once <code>D3</code> fires, it clamps that gate to
+              <code>V_AK ≈ 0.85 V</code>. <code>Q1</code> turns off and the LED goes dark, which signals the fault.
             </p>
           </div>
         </div>
@@ -147,22 +143,46 @@
         </figcaption>
       </figure>
 
-      <div class="pair">
-        <figure class="figure">
-          <a class="zoom" href="../assets/img/fsae_pcb_iso-997.webp" target="_blank" rel="noopener">
-            <img class="tile" src="../assets/img/fsae_pcb_iso-997.webp" width="997" height="697" loading="lazy"
-                 alt="Isometric 3D render of the 5 volt SCR latching board" />
-          </a>
-          <figcaption>KiCad render: test headers, TO-92 SCR and 2N7000, SMD passives, LED, and tactile switch.</figcaption>
-        </figure>
-        <figure class="figure">
-          <a class="zoom" href="../assets/img/fsae_pcb_top-909.webp" target="_blank" rel="noopener">
-            <img class="tile" src="../assets/img/fsae_pcb_top-909.webp" width="909" height="653" loading="lazy"
-                 alt="Top-down render of the same board" />
-          </a>
-          <figcaption>Top view: single-sided copper routing with clear silkscreen designators and component spacing.</figcaption>
-        </figure>
-      </div>
+      <section class="text">
+        <h2>What broke and how I fixed it</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Failure</th><th scope="col">Root cause</th><th scope="col">Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ngspice stopped with “No job defined”</th>
+              <td data-label="Root cause">The <code>.tran</code> line was plain text on the schematic, not a SPICE directive.</td>
+              <td data-label="Fix">Set up the transient analysis in the simulator settings.</td>
+            </tr>
+            <tr>
+              <th scope="row">The MOSFET and the SCR would not simulate</th>
+              <td data-label="Root cause">Neither <code>Q1</code> nor <code>D3</code> had a valid SPICE model attached.</td>
+              <td data-label="Fix">Assigned a working model to each part.</td>
+            </tr>
+            <tr>
+              <th scope="row">“No pin” warnings when updating the board</th>
+              <td data-label="Root cause">Symbol pins did not match the footprint pads on parts such as the button and the LED.</td>
+              <td data-label="Fix">Remapped the footprints before routing, then ran DRC.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="split">
+        <h2>What Rev 2 should change</h2>
+        <div class="text">
+          <p>
+            After the button is released, <code>R2 = 10 kΩ</code> feeds the SCR only <code>(5 − 0.85) / 10k ≈ 0.42 mA</code>. A common
+            part such as the 2N5060 can need up to 5&nbsp;mA to stay on, so a real board could drop out and clear the fault by itself,
+            even though the simulation stays latched.
+          </p>
+          <p>
+            Lowering <code>R2</code> to <code>470 Ω</code> raises that to about 8.8&nbsp;mA, above the 5&nbsp;mA limit. That change
+            should go in before the board is ordered.
+          </p>
+        </div>
+      </section>
     </article>
 
     <nav class="pager" aria-label="Projects">
