@@ -36,7 +36,7 @@
       <h1>IoT temp and humidity monitor</h1>
       <div class="split">
         <dl class="facts">
-          <div><dt>Acquisition</dt><dd>Raspberry Pi Pico, RC-oscillator phase counting</dd></div>
+          <div><dt>Acquisition</dt><dd>Raspberry Pi Pico in MicroPython, RC-oscillator phase counting</dd></div>
           <div><dt>Light sensing</dt><dd>Reverse-biased LED on the same Pico</dd></div>
           <div><dt>Calibration fit</dt><dd>±0.5&nbsp;°F and ±2.1&nbsp;%RH against the LCD</dd></div>
           <div><dt>Server</dt><dd>Ubuntu Linux on port 8095, raw database</dd></div>
@@ -79,7 +79,7 @@
         <div class="text">
           <p>
             Before committing to a final soldered assembly, I cracked open an inexpensive LCD hygrometer (<code>D29_R1.1</code>)
-            and probed its thermistor (<code>RT1</code>) and capacitive humidity plate (<code>RH1</code>) against the Raspberry Pi
+            and probed its thermistor (<code>RT1</code>) and resistive humidity plate (<code>RH1</code>) against the Raspberry Pi
             Pico on a taped bench rig. I then soldered tap leads directly onto the oscillator and power nodes of the green PCB.
             The photos below show the Rev 1 teardown and bench bring-up.
           </p>
@@ -93,7 +93,7 @@
                  alt="Green D29_R1.1 hygrometer board held between fingers, with a round black chip-on-board ASIC, a clear humidity sensor at the top left and soldered tap leads" />
           </a>
           <figcaption>
-            Rev 1 soldered tap on the <code>D29_R1.1</code> board: black chip-on-board ASIC (<code>U1</code>), capacitive humidity
+            Rev 1 soldered tap on the <code>D29_R1.1</code> board: black chip-on-board ASIC (<code>U1</code>), resistive humidity
             plate (<code>RH1</code>), thermistor pads (<code>RT1</code>), passives (<code>C1–C5</code>, <code>R1–R3</code>) and
             soldered jumper taps.
           </figcaption>
@@ -117,7 +117,7 @@
             <h3>Why tap the existing hygrometer</h3>
             <p>
               Instead of adding a sensor chip, I reverse-engineered an inexpensive digital hygrometer. Its internal ASIC switches a
-              reference resistor, a thermistor, and a capacitive humidity plate in sequence into a shared RC oscillator every
+              reference resistor, a thermistor, and a resistive humidity plate in sequence into a shared RC oscillator every
               ~5.55&nbsp;s. The Pico counts oscillations during each phase directly.
             </p>
           </div>
@@ -149,8 +149,8 @@
             <p>
               A standard LED on <code>GP16/GP17</code> is reverse-biased and works as a photodiode: the Pico times
               how long its p-n junction capacitance takes to discharge. Discharge takes 78–83&nbsp;ms with the lights on and 113–127&nbsp;ms in the dark. The
-              thresholds are asymmetric: the tablet wakes after 2&nbsp;s below 95&nbsp;ms and sleeps after 60&nbsp;s above
-              103&nbsp;ms.
+              cutoffs adapt to the room: lights count as on after 2&nbsp;s below 80% of the dark level, which wakes the tablet,
+              and as off after 60&nbsp;s above 112% of the lit level, which puts it to sleep.
             </p>
           </div>
           <div>
@@ -198,7 +198,7 @@
           </tbody>
         </table>
         <div class="actions">
-          <a class="button" href="https://github.com/visheshgoyal-ee/pico-temp-humidity-iot" target="_blank" rel="noopener">View the project on GitHub</a>
+          <a class="button" href="https://github.com/visheshgoyal-ee/pico-temp-humidity-iot" target="_blank" rel="noopener">View the code on GitHub</a>
         </div>
       </section>
     </article>
