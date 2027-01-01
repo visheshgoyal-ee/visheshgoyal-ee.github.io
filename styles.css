@@ -225,16 +225,57 @@ sub, sup { line-height: 0; }
 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
 
-/* Slideshow: every photo shares one frame, so nothing moves when they swap */
-.stage { aspect-ratio: 1960 / 756; width: 100%; max-height: 72vh; }
-.stage picture { display: contents; }
-.stage img { width: 100%; height: 100%; padding: 32px; object-fit: contain; background: var(--tile); }
-.stage picture img, .stage .photo { padding: 0; object-fit: cover; }
-.stage .night { background: #0b111d; } /* matches the screenshots' own background */
-.stage .sheet { background: #faf8f2; }
-.slides [hidden] { display: none; }
-.slide-bar { display: flex; align-items: center; justify-content: space-between; gap: 0 var(--gap); padding-top: 8px; font-size: 0.9375rem; }
-.slide-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+/* Carousel, from rude-shrimp-21 by joe-watson-sbf: every photo is visible and the chosen one is wide */
+.carousel {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  gap: 8px;
+  height: min(480px, 42vw, 72vh);
+}
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--tile);
+  cursor: pointer;
+  transition: flex-grow 0.35s ease-out;
+}
+.panel:has(:checked) { flex-grow: 10; cursor: default; }
+.panel:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.panel input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.panel img { /* stays full size, so widening a panel uncovers the photo instead of stretching it */
+  position: absolute;
+  left: 50%;
+  width: calc((100cqw - 32px) * 10 / 14);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(calc(-50% + var(--peek, 0%)));
+  transition: transform 0.35s ease-out;
+  pointer-events: none;
+}
+.peek-left { --peek: 19%; } /* when closed, shows the temperature instead of the gap between the two readings */
+.panel:has(:checked) { --peek: 0%; }
+.fit img { padding: 24px; object-fit: contain; }
+.night { background: #0b111d; } /* matches the screenshots' own background */
+.sheet { background: #faf8f2; }
+.photo-bar { display: flex; align-items: center; justify-content: space-between; gap: 0 var(--gap); padding-top: 8px; font-size: 0.9375rem; }
+.photos [hidden] { display: none; }
+.captions { display: grid; justify-items: start; } /* captions share one spot, so the page never shifts when they change */
+.captions a { grid-area: 1 / 1; }
+.captions [hidden] { display: inline-block; visibility: hidden; }
+.photo-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+/* Chevron, from friendly-snake-37 by catraco */
+.chevron { height: 0.7em; margin-left: 8px; fill: currentColor; transition: transform 0.25s ease-out; }
+[data-step="-1"] .chevron { margin: 0 8px 0 0; transform: scaleX(-1); }
+.link:is(:hover, :focus-visible) .chevron { transform: translateX(4px); }
+[data-step="-1"]:is(:hover, :focus-visible) .chevron { transform: translateX(-4px) scaleX(-1); }
+@media (hover: hover) and (min-width: 761px) {
+  .panel:hover:not(:has(:checked)) { flex-grow: 2.5; }
+}
 .count { font-variant-numeric: tabular-nums; }
 figcaption { padding-top: 14px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
@@ -331,9 +372,11 @@ tbody tr { border-top: 1px solid var(--line); }
   .intro h1 { margin-bottom: 32px; }
   .intro .split { row-gap: 28px; }
   .intro .split > p { order: 1; }
-  .stage { aspect-ratio: 4 / 3; }
-  .stage img { padding: 16px; }
-  .slide-bar { flex-wrap: wrap; }
+  .carousel { height: auto; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .panel, .panel:has(:checked) { flex: 0 0 88%; aspect-ratio: 4 / 3; scroll-snap-align: center; }
+  .panel img { left: 0; width: 100%; transform: none; }
+  .fit img { padding: 16px; }
+  .photo-bar { flex-wrap: wrap; }
   .side { display: block; }
   .side figcaption { padding-top: 14px; }
   .background .split { row-gap: 4px; }

@@ -1,6 +1,7 @@
 Uiverse.io
-The button, text link, project filter and tooltip styles in styles.css are adapted from
-Uiverse elements by Juanes200122, ArturCodeCraft, 3bdel3ziz-T and vinodjangid07.
+The button, text link, project filter, tooltip, photo carousel and chevron in index.html and
+styles.css are adapted from Uiverse elements by Juanes200122, ArturCodeCraft, 3bdel3ziz-T,
+vinodjangid07, joe-watson-sbf and catraco.
 
 MIT License
 

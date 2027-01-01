@@ -54,24 +54,44 @@
       </div>
     </section>
 
-    <section class="slides" role="group" aria-roledescription="slideshow" aria-label="Project photos">
-      <div class="stage">
-        <img class="photo" src="assets/img/robot_wide-1600.webp" srcset="assets/img/robot_wide-800.webp 800w, assets/img/robot_wide-1600.webp 1600w"
-             sizes="100vw" width="1600" height="800" fetchpriority="high"
-             alt="The narrow white robot on a terrazzo floor, seen from above, with a pencil tapping its start trigger" />
-        <img src="assets/img/fsae_pcb_iso-997.webp" width="997" height="697" loading="lazy" hidden
-             alt="3D render of a small green circuit board with test headers, a push button, and a red LED" />
-        <img class="night" src="assets/img/iot_tablet_ui-1316.webp" srcset="assets/img/iot_tablet_ui-800.webp 800w, assets/img/iot_tablet_ui-1316.webp 1316w"
-             sizes="100vw" width="1316" height="850" loading="lazy" hidden
-             alt="Dark wall dashboard reading 71.4 degrees and 44.2 percent humidity" />
-        <img class="night" src="assets/img/pwa_mobile_flow-1424.webp" srcset="assets/img/pwa_mobile_flow-800.webp 800w, assets/img/pwa_mobile_flow-1424.webp 1424w"
-             sizes="100vw" width="1424" height="820" loading="lazy" hidden
-             alt="Three phone screens: scanning a barcode, looking up the style, and filling in the customer from a business card" />
-        <img class="sheet" src="assets/img/salinity_rev3_4_schematic-1600.webp" srcset="assets/img/salinity_rev3_4_schematic-800.webp 800w, assets/img/salinity_rev3_4_schematic-1600.webp 1600w"
-             sizes="100vw" width="1600" height="871" loading="lazy" hidden
-             alt="Schematic of the Rev 3.4 salinity sensor, from probe to 24-bit converter to Arduino" />
+    <section class="photos wrap" aria-label="Project photos">
+      <div class="carousel" role="radiogroup" aria-label="Choose a photo">
+        <label class="panel">
+          <input type="radio" name="photo" checked />
+          <img src="assets/img/robot_wide-1600.webp"
+               srcset="assets/img/robot_wide-800.webp 800w, assets/img/robot_wide-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 960px"
+               width="1600" height="800" fetchpriority="high"
+               alt="The narrow white robot on a terrazzo floor, seen from above, with a pencil tapping its start trigger" />
+        </label>
+        <label class="panel fit">
+          <input type="radio" name="photo" />
+          <img src="assets/img/fsae_pcb_iso-997.webp"
+               width="997" height="697" fetchpriority="low"
+               alt="3D render of a small green circuit board with test headers, a push button, and a red LED" />
+        </label>
+        <label class="panel fit night peek-left">
+          <input type="radio" name="photo" />
+          <img src="assets/img/iot_tablet_ui-1316.webp"
+               srcset="assets/img/iot_tablet_ui-800.webp 800w, assets/img/iot_tablet_ui-1316.webp 1316w" sizes="(max-width: 760px) 60vw, 720px"
+               width="1316" height="850" fetchpriority="low"
+               alt="Dark wall dashboard reading 71.4 degrees and 44.2 percent humidity" />
+        </label>
+        <label class="panel fit night">
+          <input type="radio" name="photo" />
+          <img src="assets/img/pwa_mobile_flow-1424.webp"
+               srcset="assets/img/pwa_mobile_flow-800.webp 800w, assets/img/pwa_mobile_flow-1424.webp 1424w" sizes="(max-width: 760px) 60vw, 720px"
+               width="1424" height="820" fetchpriority="low"
+               alt="Three phone screens: scanning a barcode, looking up the style, and filling in the customer from a business card" />
+        </label>
+        <label class="panel fit sheet">
+          <input type="radio" name="photo" />
+          <img src="assets/img/salinity_rev3_4_schematic-1600.webp"
+               srcset="assets/img/salinity_rev3_4_schematic-800.webp 800w, assets/img/salinity_rev3_4_schematic-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 720px"
+               width="1600" height="871" fetchpriority="low"
+               alt="Schematic of the Rev 3.4 salinity sensor, from probe to 24-bit converter to Arduino" />
+        </label>
       </div>
-      <div class="slide-bar wrap">
+      <div class="photo-bar">
         <div class="captions" aria-live="polite">
         <a class="link" href="projects/micro-robot.html" target="_blank" rel="noopener">Robot that stops within 5&nbsp;mm of its target</a>
         <a class="link" href="projects/fsae-shutdown.html" target="_blank" rel="noopener" hidden>Shutdown circuit that latches a fault without firmware</a>
@@ -79,10 +99,10 @@
         <a class="link" href="projects/barcode-scanner.html" target="_blank" rel="noopener" hidden>Order app for wholesale trade shows</a>
         <a class="link" href="projects/salinity-sensor.html" target="_blank" rel="noopener" hidden>Salinity sensor, Rev 3.4 schematic</a>
         </div>
-        <div class="slide-nav" hidden>
-          <button class="link" type="button" data-step="-1">Previous</button>
+        <div class="photo-nav" hidden>
+          <button class="link" type="button" data-step="-1"><svg class="chevron" viewBox="0 0 320 512" aria-hidden="true"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>Previous</button>
           <span class="muted"><span class="visually-hidden">Photo </span><span class="count">1</span> of 5</span>
-          <button class="link" type="button" data-step="1">Next</button>
+          <button class="link" type="button" data-step="1">Next<svg class="chevron" viewBox="0 0 320 512" aria-hidden="true"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></button>
         </div>
       </div>
     </section>
@@ -217,24 +237,42 @@
       timer = setTimeout(() => { button.classList.remove('copied'); tip.textContent = email; status.textContent = ''; }, 2000);
     });
 
-    // Slideshow: photos swap in place, only when asked
-    const slides = document.querySelectorAll('.stage > *'), captions = document.querySelectorAll('.captions a');
-    const stage = document.querySelector('.stage'), nav = document.querySelector('.slide-nav');
+    // Carousel: the panels are radio buttons, so clicks and arrow keys work without this script
+    const carousel = document.querySelector('.carousel'), nav = document.querySelector('.photo-nav');
+    const panels = [...carousel.children], radios = [...carousel.querySelectorAll('input')];
+    const captions = document.querySelectorAll('.captions a');
     let current = 0, startX, startY;
-    const step = (by) => {
-      current = (current + by + slides.length) % slides.length;
-      slides.forEach((slide, i) => { slide.hidden = i !== current; });
-      captions.forEach((caption, i) => { caption.hidden = i !== current; });
-      nav.querySelector('.count').textContent = current + 1;
-      const upcoming = slides[(current + by + slides.length) % slides.length];
-      if (upcoming.loading) upcoming.loading = 'eager';
+    const isStrip = () => carousel.scrollWidth > carousel.clientWidth; // phones get a strip to swipe
+    const label = (index) => {
+      current = index;
+      captions.forEach((caption, i) => { caption.hidden = i !== index; });
+      nav.querySelector('.count').textContent = index + 1;
     };
+    const open = (index) => {
+      radios[index].checked = true;
+      label(index);
+      const panel = panels[index]; // the strip jumps straight to the photo
+      if (isStrip()) carousel.scrollLeft = panel.offsetLeft - (carousel.clientWidth - panel.offsetWidth) / 2;
+    };
+    const step = (by) => open((current + by + panels.length) % panels.length);
+    label(radios.findIndex((radio) => radio.checked)); // browsers can restore the last choice on reload
     nav.hidden = false;
-    nav.addEventListener('click', (e) => { if (e.target.dataset.step) step(+e.target.dataset.step); });
-    stage.addEventListener('touchstart', (e) => { ({ clientX: startX, clientY: startY } = e.touches[0]); }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
+    nav.addEventListener('click', (e) => {
+      const button = e.target.closest('button');
+      if (button) step(+button.dataset.step);
+    });
+    carousel.addEventListener('change', (e) => open(radios.indexOf(e.target)));
+    carousel.addEventListener('scroll', () => { // swiping the strip picks whichever photo is nearest the middle
+      if (!isStrip()) return;
+      const middle = carousel.scrollLeft + carousel.clientWidth / 2;
+      const off = (panel) => Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - middle);
+      const nearest = panels.reduce((best, panel, i) => (off(panel) < off(panels[best]) ? i : best), 0);
+      if (nearest !== current) { radios[nearest].checked = true; label(nearest); }
+    }, { passive: true });
+    carousel.addEventListener('touchstart', (e) => { ({ clientX: startX, clientY: startY } = e.touches[0]); }, { passive: true });
+    carousel.addEventListener('touchend', (e) => { // tablets show the panels, so a swipe steps through them
       const x = e.changedTouches[0].clientX - startX, y = e.changedTouches[0].clientY - startY;
-      if (Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) step(x < 0 ? 1 : -1);
+      if (!isStrip() && Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) step(x < 0 ? 1 : -1);
     });
   </script>
 </body>
