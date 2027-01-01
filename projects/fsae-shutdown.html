@@ -39,7 +39,7 @@
           <div><dt>Team</dt><dd>Purdue Formula SAE, electrical subteam</dd></div>
           <div><dt>When</dt><dd>August 2026 to present</dd></div>
           <div><dt>My work</dt><dd>Circuit design, simulation, and board layout</dd></div>
-          <div><dt>Status</dt><dd>Designed and simulated, not built yet</dd></div>
+          <div><dt>Status</dt><dd>Rev 2 designed and simulated, not built yet</dd></div>
         </dl>
         <p class="lead">
           I designed a 5&nbsp;V circuit that latches a fault in hardware. When it trips, the output turns off and stays off until
@@ -53,16 +53,16 @@
         <figure class="figure">
           <a class="zoom" href="../assets/img/fsae_pcb_iso-997.webp" target="_blank" rel="noopener">
             <img class="tile" src="../assets/img/fsae_pcb_iso-997.webp" width="997" height="697" loading="lazy"
-                 alt="Isometric 3D render of the 5 volt SCR latching board" />
+                 alt="Isometric 3D render of the Rev 1 latching board" />
           </a>
-          <figcaption>KiCad render: test headers, TO-92 SCR and 2N7000, SMD passives, LED, and tactile switch.</figcaption>
+          <figcaption>Rev 1 board in KiCad: test headers, TO-92 SCR and 2N7000, SMD passives, LED, and tactile switch.</figcaption>
         </figure>
         <figure class="figure">
           <a class="zoom" href="../assets/img/fsae_pcb_top-909.webp" target="_blank" rel="noopener">
             <img class="tile" src="../assets/img/fsae_pcb_top-909.webp" width="909" height="653" loading="lazy"
                  alt="Top-down render of the same board" />
           </a>
-          <figcaption>Top view: single-sided copper routing with clear silkscreen designators and component spacing.</figcaption>
+          <figcaption>Rev 1 top view: single-sided copper routing with clear silkscreen designators and component spacing.</figcaption>
         </figure>
       </div>
 
@@ -73,22 +73,23 @@
             <h3>Designed the circuit</h3>
             <p>
               I used an SCR (<code>D3</code>) as the latch because it holds itself on until power is removed, so a firmware crash or a
-              microcontroller reset cannot clear a fault. An RC delay keeps switch bounce from tripping it, and a 2N7000 MOSFET
+              microcontroller reset cannot clear a fault. An RC delay makes it wait for a 1&nbsp;second press, and a 2N7000 MOSFET
               (<code>Q1</code>) switches the output off.
             </p>
           </div>
           <div>
             <h3>Simulated it</h3>
             <p>
-              I ran a transient simulation in ngspice that holds the button for 1.3&nbsp;s and then releases it. The circuit trips
-              0.19&nbsp;s into the press, the LED current drops from 9.1&nbsp;mA to zero, and it stays at zero after the release.
+              In ngspice, Rev 1 latched but tripped only 0.19&nbsp;s into the press, well short of 1&nbsp;s. Rev 2 changes two parts. It
+              ignores a 0.9&nbsp;s press, trips at 1.06&nbsp;s, cuts the LED current from 9.1&nbsp;mA to zero, and stays latched after the
+              release.
             </p>
           </div>
           <div>
             <h3>Laid out the board</h3>
             <p>
-              I routed a single-sided board in KiCad 10 with 0.1″ headers for power, ground, and the LED, matched every symbol to
-              its footprint, and passed ERC and DRC.
+              I routed Rev 1 as a single-sided board in KiCad 10 with 0.1″ headers for power, ground, and the LED, matched every symbol
+              to its footprint, and passed ERC and DRC. Rev 2 needs a larger footprint for <code>C1</code> before the board is ordered.
             </p>
           </div>
         </div>
@@ -100,16 +101,16 @@
           <div>
             <h3>RC delay</h3>
             <p>
-              <code>R1 = 10 kΩ</code> and <code>C1 = 100 µF</code> give an unloaded time constant of <code>τ = R1 · C1 = 1.0 s</code>.
+              <code>R1 = 10 kΩ</code> and <code>C1 = 560 µF</code> give an unloaded time constant of <code>τ = R1 · C1 = 5.6 s</code>.
               The gate divider (<code>R4 = 1 kΩ</code>, <code>R5 = 10 kΩ</code>) loads it down to
-              <code>τ_eff = (R1 ∥ (R4+R5)) · C1 ≈ 0.524 s</code>. Holding <code>SW1</code> for about 0.19&nbsp;s brings the SCR gate to its
-              trigger voltage (<code>V_GT ≈ 0.72 V</code>). A few milliseconds of contact bounce cannot.
+              <code>τ_eff = (R1 ∥ (R4+R5)) · C1 ≈ 2.93 s</code>. <code>C1</code> only has to reach about 0.79&nbsp;V for the SCR gate to hit
+              its trigger voltage (<code>V_GT ≈ 0.72 V</code>), which takes about 1.06&nbsp;s.
             </p>
           </div>
           <div>
             <h3>Output cutoff</h3>
             <p>
-              In normal operation, <code>R2 = 10 kΩ</code> pulls the gate of <code>Q1</code> to 5&nbsp;V, well above
+              In normal operation, <code>R2 = 470 Ω</code> pulls the gate of <code>Q1</code> to 5&nbsp;V, well above
               <code>V_GS(th) ≈ 2.1 V</code>, and the LED <code>D1</code> runs at
               <code>(5 V − 2.0 V) / 330 Ω ≈ 9.1 mA</code>. Once <code>D3</code> fires, it clamps that gate to
               <code>V_AK ≈ 0.85 V</code>. <code>Q1</code> turns off and the LED goes dark, which signals the fault.
@@ -123,10 +124,10 @@
           <img src="../assets/img/fsae_transient_sim-1600.webp"
                srcset="../assets/img/fsae_transient_sim-800.webp 800w, ../assets/img/fsae_transient_sim-1600.webp 1600w"
                sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="1016" loading="lazy"
-               alt="Transient simulation: the RC node charges, the SCR latches at 0.69 seconds, the Q1 gate drops to 0.85 volts and LED current falls to zero and stays there" />
+               alt="Rev 2 transient simulation: the RC node charges, the SCR latches 1.06 seconds into the press, the Q1 gate drops to 0.85 volts and LED current falls to zero and stays there" />
         </a>
         <figcaption>
-          Transient simulation. Holding <code>SW1</code> charges <code>C1</code> until the gate crosses <code>V_GT</code>.
+          Rev 2 transient simulation in ngspice, using a simplified SCR model. Holding <code>SW1</code> charges <code>C1</code> until the gate crosses <code>V_GT</code>.
           <code>D3</code> fires, clamps the gate of <code>Q1</code> below <code>V_GS(th)</code>, and <code>I_LED</code> stays at
           0&nbsp;mA after the switch is released.
         </figcaption>
@@ -134,11 +135,11 @@
 
       <figure class="figure side">
         <a class="zoom" href="../assets/fsae_schematic_full.svg" target="_blank" rel="noopener">
-          <img src="../assets/img/fsae_schematic_readable-972.webp" width="972" height="958" loading="lazy"
-               alt="KiCad schematic of the 5 volt SCR and MOSFET latching circuit" />
+          <img src="../assets/img/fsae_schematic_readable-972.webp" width="972" height="827" loading="lazy"
+               alt="Rev 2 schematic of the 5 volt SCR and MOSFET latching circuit" />
         </a>
         <figcaption>
-          KiCad 10 schematic: 5&nbsp;V rail, <code>SW1/R1/C1</code> timing, <code>R4/R5</code> gate divider, <code>D3</code> SCR latch,
+          Rev 2 schematic: 5&nbsp;V rail, <code>SW1/R1/C1</code> timing, <code>R4/R5</code> gate divider, <code>D3</code> SCR latch,
           <code>Q1</code> 2N7000, and the <code>R3/D1</code> indicator. <a href="../assets/fsae_schematic_full.svg" target="_blank" rel="noopener">Open the full sheet as SVG</a>
         </figcaption>
       </figure>
@@ -170,17 +171,25 @@
       </section>
 
       <section class="split">
-        <h2>What Rev 2 should change</h2>
+        <h2>What changed in Rev 2</h2>
         <div class="text">
-          <p>
-            After the button is released, <code>R2 = 10 kΩ</code> feeds the SCR only <code>(5 − 0.85) / 10k ≈ 0.42 mA</code>. A common
-            part such as the 2N5060 can need up to 5&nbsp;mA to stay on, so a real board could drop out and clear the fault by itself,
-            even though the simulation stays latched.
-          </p>
-          <p>
-            Lowering <code>R2</code> to <code>470 Ω</code> raises that to about 8.8&nbsp;mA, above the 5&nbsp;mA limit. That change
-            should go in before the board is ordered.
-          </p>
+          <div>
+            <h3>Wait a full second</h3>
+            <p>
+              Rev 1 used <code>C1 = 100 µF</code>, which has a 1.0&nbsp;s time constant. The gate triggers long before the capacitor gets
+              that far, so it tripped at 0.19&nbsp;s. Rev 2 uses <code>560 µF</code>. Raising <code>R1</code> instead would leave too little
+              current to trigger the gate. The exact delay depends on the SCR and the capacitor tolerance, so it still has to be measured
+              on the bench.
+            </p>
+          </div>
+          <div>
+            <h3>Keep the latch on</h3>
+            <p>
+              After the button is released, Rev 1’s <code>R2 = 10 kΩ</code> fed the SCR only <code>(5 − 0.85) / 10k ≈ 0.42 mA</code>. A
+              common part such as the 2N5060 can need up to 5&nbsp;mA to stay on, so a real board could drop out and clear the fault by
+              itself. Rev 2 uses <code>470 Ω</code>, which supplies about 8.8&nbsp;mA.
+            </p>
+          </div>
         </div>
       </section>
     </article>
