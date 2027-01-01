@@ -4365,7 +4365,7 @@ z
      <use xlink:href="#DejaVuSansMono-75" x="782.666016"/>
      <use xlink:href="#DejaVuSansMono-64" x="842.871094"/>
     </g>
-    <!-- V→ppm Quadratic -->
+    <!-- V→ppm Cal Table -->
     <g style="fill: #7c2d12" transform="translate(859.390537 295.150468) scale(0.075 -0.075)">
      <defs>
       <path id="DejaVuSansMono-2192" d="M 3647 1625 
@@ -4414,15 +4414,15 @@ z
      <use xlink:href="#DejaVuSansMono-70" x="180.615234"/>
      <use xlink:href="#DejaVuSansMono-6d" x="240.820312"/>
      <use xlink:href="#DejaVuSansMono-20" x="301.025391"/>
-     <use xlink:href="#DejaVuSansMono-51" x="361.230469"/>
-     <use xlink:href="#DejaVuSansMono-75" x="421.435547"/>
-     <use xlink:href="#DejaVuSansMono-61" x="481.640625"/>
-     <use xlink:href="#DejaVuSansMono-64" x="541.845703"/>
-     <use xlink:href="#DejaVuSansMono-72" x="602.050781"/>
+     <use xlink:href="#DejaVuSansMono-43" x="361.230469"/>
+     <use xlink:href="#DejaVuSansMono-61" x="421.435547"/>
+     <use xlink:href="#DejaVuSansMono-6c" x="481.640625"/>
+     <use xlink:href="#DejaVuSansMono-20" x="541.845703"/>
+     <use xlink:href="#DejaVuSansMono-54" x="602.050781"/>
      <use xlink:href="#DejaVuSansMono-61" x="662.255859"/>
-     <use xlink:href="#DejaVuSansMono-74" x="722.460938"/>
-     <use xlink:href="#DejaVuSansMono-69" x="782.666016"/>
-     <use xlink:href="#DejaVuSansMono-63" x="842.871094"/>
+     <use xlink:href="#DejaVuSansMono-62" x="722.460938"/>
+     <use xlink:href="#DejaVuSansMono-6c" x="782.666016"/>
+     <use xlink:href="#DejaVuSansMono-65" x="842.871094"/>
     </g>
    </g>
    <g id="text_54">

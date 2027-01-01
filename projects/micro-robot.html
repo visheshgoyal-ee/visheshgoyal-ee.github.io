@@ -22,12 +22,12 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header wrap">
-    <a class="name" href="../index.html">Vishesh Goyal</a>
+    <a class="name" href="../index.html" target="_blank" rel="noopener">Vishesh Goyal</a>
     <nav aria-label="Main">
-      <a class="link" href="../index.html#work">Work</a>
-      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
-      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
-      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+      <a class="link" href="../index.html#work" target="_blank" rel="noopener">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </header>
 
@@ -55,12 +55,12 @@
           <video controls playsinline preload="none" poster="../assets/img/ev_poster-720.webp" width="720" height="1280"
                  src="../assets/ev_run_720.mp4"
                  aria-label="Video of a run: a pencil tap starts the robot, it curves between two cans on a hallway floor, and it stops by itself">
-            <a href="../assets/ev_run_720.mp4">Download the run video (MP4)</a>
+            <a href="../assets/ev_run_720.mp4" target="_blank" rel="noopener">Download the run video (MP4)</a>
           </video>
           <figcaption>The competition hardware on a run, from the pencil-tap start to a millimeter-level autonomous stop.</figcaption>
         </figure>
         <figure class="figure">
-          <a class="zoom" href="../assets/img/micro_robot-1080.webp">
+          <a class="zoom" href="../assets/img/micro_robot-1080.webp" target="_blank" rel="noopener">
             <img src="../assets/img/micro_robot-800.webp" width="800" height="1422"
                  alt="The robot from above on a terrazzo floor, with a pencil pressing its start button, green and purple status LEDs lit, and a drive wheel on each side of its white chassis" />
           </a>
@@ -109,7 +109,7 @@
       </section>
 
       <figure class="figure">
-        <a class="zoom" href="../assets/img/micro_robot_pid_sim-1600.webp">
+        <a class="zoom" href="../assets/img/micro_robot_pid_sim-1600.webp" target="_blank" rel="noopener">
           <img src="../assets/img/micro_robot_pid_sim-1600.webp"
                srcset="../assets/img/micro_robot_pid_sim-800.webp 800w, ../assets/img/micro_robot_pid_sim-1600.webp 1600w"
                sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="904" loading="lazy"
@@ -117,7 +117,7 @@
         </a>
         <figcaption>
           100&nbsp;Hz closed-loop simulation of <code>micro_robot_pid.py</code> on an 8.50&nbsp;m target. The robot clears the
-          5&nbsp;cm obstacle can on the centerline and settles within <code>−1.93 mm</code> in <code>8.08 s</code>.
+          5&nbsp;cm obstacle can on the centerline and settles at <code>−1.93 mm</code> in <code>8.08 s</code>.
         </figcaption>
       </figure>
 
@@ -139,30 +139,34 @@
         <h2>Controller code</h2>
         <div class="text">
           <div>
-            <p>The Python controller includes a built-in 2D differential-drive physics check:</p>
+            <p>
+              This is a rebuilt version of the competition controller. It includes the Raspberry Pi drivers for the motors,
+              encoders, IMU, and start button, tested on an emulated Pi.
+            </p>
+            <p>To run its built-in 2D differential-drive physics check:</p>
             <p><code>python3 micro_robot_pid.py --target 8.50 --simulate</code></p>
           </div>
           <div class="actions">
             <a class="button" href="../code/micro_robot_pid.py" download>Download micro_robot_pid.py</a>
-            <a class="link" href="https://github.com/visheshgoyal-ee/ev-autonomous-robot">View the code on GitHub</a>
+            <a class="link" href="https://github.com/visheshgoyal-ee/ev-autonomous-robot" target="_blank" rel="noopener">View the code on GitHub</a>
           </div>
         </div>
       </section>
     </article>
 
     <nav class="pager" aria-label="Projects">
-      <a class="link" href="fsae-shutdown.html">Previous: Formula SAE wiring harness and fault-latching PCB</a>
-      <a class="link" href="salinity-sensor.html">Next: Low-noise salinity sensing platform</a>
+      <a class="link" href="fsae-shutdown.html" target="_blank" rel="noopener">Previous: Formula SAE wiring harness and fault-latching PCB</a>
+      <a class="link" href="salinity-sensor.html" target="_blank" rel="noopener">Next: Low-noise salinity sensing platform</a>
     </nav>
   </main>
 
   <footer class="site-footer wrap">
     <p class="muted">West Lafayette, IN</p>
     <nav aria-label="Contact">
-      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
-      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
-      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
-      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+      <a class="link" href="mailto:goyal201@purdue.edu" target="_blank" rel="noopener">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </footer>
   <script src="../lightbox.js" defer></script>

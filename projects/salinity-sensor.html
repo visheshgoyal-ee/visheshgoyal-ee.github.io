@@ -22,12 +22,12 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header wrap">
-    <a class="name" href="../index.html">Vishesh Goyal</a>
+    <a class="name" href="../index.html" target="_blank" rel="noopener">Vishesh Goyal</a>
     <nav aria-label="Main">
-      <a class="link" href="../index.html#work">Work</a>
-      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
-      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
-      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+      <a class="link" href="../index.html#work" target="_blank" rel="noopener">Work</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </header>
 
@@ -50,7 +50,7 @@
 
     <article class="case">
       <figure class="figure">
-        <a class="zoom" href="../assets/salinity_rev1_3_schematic.svg">
+        <a class="zoom" href="../assets/salinity_rev1_3_schematic.svg" target="_blank" rel="noopener">
           <img src="../assets/img/salinity_rev1_3_schematic-1600.webp"
                srcset="../assets/img/salinity_rev1_3_schematic-800.webp 800w, ../assets/img/salinity_rev1_3_schematic-1600.webp 1600w"
                sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="723" fetchpriority="high"
@@ -58,7 +58,7 @@
         </a>
         <figcaption>
           Rev 1.3 baseline: a direct <code>10&nbsp;kΩ</code> divider into Arduino <code>A0</code> (10-bit internal ADC), with zone LEDs on
-          <code>D7/D8/D9</code>. <a href="../assets/salinity_rev1_3_schematic.svg">Open the Rev 1.3 schematic as SVG</a>
+          <code>D7/D8/D9</code>. <a href="../assets/salinity_rev1_3_schematic.svg" target="_blank" rel="noopener">Open the Rev 1.3 schematic as SVG</a>
         </figcaption>
       </figure>
 
@@ -72,7 +72,7 @@
           <p>
             Rev 1.3 wired this node straight into the Arduino Uno’s 10-bit ADC (<code>A0</code>) off an unfiltered USB 5&nbsp;V rail.
             That limited resolution to about 4.89&nbsp;mV/LSB and exposed readings to USB ripple, 60&nbsp;Hz hum, and probe loading
-            drift.
+            drift. It covered 0–5000&nbsp;ppm to within 500&nbsp;ppm. Rev 3.4 covers the same range to within 10&nbsp;ppm.
           </p>
         </div>
       </section>
@@ -106,7 +106,8 @@
           <div>
             <h3>24-bit ΔΣ conversion over I²C</h3>
             <p>
-              The Nuvoton NAU7802 (<code>U2</code>) is configured at <code>PGA = 1×</code> and <code>10&nbsp;SPS</code>, with simultaneous
+              The Nuvoton NAU7802 (<code>U2</code>) is configured at <code>PGA = 1×</code> (bypassed, so it can read close to ground) and
+              <code>10&nbsp;SPS</code>, with simultaneous
               −90&nbsp;dB rejection of 50/60&nbsp;Hz mains. It streams signed 24-bit conversions, returned as <code>int32_t</code>, over
               I²C (<code>0x2A</code>) on <code>A4/A5</code> with <code>4.7&nbsp;kΩ</code> pull-ups and a single-point star ground. That leaves
               <code>D7/D8/D9</code> free of conflicts for the zone LEDs.
@@ -116,7 +117,7 @@
       </section>
 
       <figure class="figure">
-        <a class="zoom" href="../assets/salinity_rev3_4_schematic.svg">
+        <a class="zoom" href="../assets/salinity_rev3_4_schematic.svg" target="_blank" rel="noopener">
           <img src="../assets/img/salinity_rev3_4_schematic-1600.webp"
                srcset="../assets/img/salinity_rev3_4_schematic-800.webp 800w, ../assets/img/salinity_rev3_4_schematic-1600.webp 1600w"
                sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" width="1600" height="871" loading="lazy"
@@ -125,7 +126,7 @@
         <figcaption>
           Rev 3.4: power protection, ratiometric <code>AVDD_3V0</code> divider, ESD/EMI front end, MCP6002 buffer, NAU7802 24-bit I²C ADC
           on <code>A4/A5</code>, and zone LEDs on <code>D7/D8/D9</code>.
-          <a href="../assets/salinity_rev3_4_schematic.svg">Open the Rev 3.4 schematic as SVG</a>
+          <a href="../assets/salinity_rev3_4_schematic.svg" target="_blank" rel="noopener">Open the Rev 3.4 schematic as SVG</a>
         </figcaption>
       </figure>
 
@@ -137,28 +138,32 @@
             (<code>salinity_rev3_4_nau7802.ino</code>) reads the Nuvoton NAU7802 24-bit ADC over I²C. Rev 1.3
             (<code>salinity_rev1_3_baseline.ino</code>) reads the Arduino’s 10-bit internal ADC.
           </p>
+          <p>
+            Both convert the probe’s conductance to ppm across the full 0–5000&nbsp;ppm range. They interpolate between known NaCl
+            standards, which are entered over serial and kept in EEPROM.
+          </p>
           <div class="actions">
             <a class="button" href="../code/salinity_rev3_4_nau7802.ino" download>Download Rev 3.4 firmware</a>
             <a class="link" href="../code/salinity_rev1_3_baseline.ino" download>Download Rev 1.3 firmware</a>
-            <a class="link" href="https://github.com/visheshgoyal-ee/salinity-detector">View the code on GitHub</a>
+            <a class="link" href="https://github.com/visheshgoyal-ee/salinity-detector" target="_blank" rel="noopener">View the code on GitHub</a>
           </div>
         </div>
       </section>
     </article>
 
     <nav class="pager" aria-label="Projects">
-      <a class="link" href="micro-robot.html">Previous: Autonomous precision-navigation micro-robot</a>
-      <a class="link" href="iot-env-monitor.html">Next: IoT temp and humidity monitor</a>
+      <a class="link" href="micro-robot.html" target="_blank" rel="noopener">Previous: Autonomous precision-navigation micro-robot</a>
+      <a class="link" href="iot-env-monitor.html" target="_blank" rel="noopener">Next: IoT temp and humidity monitor</a>
     </nav>
   </main>
 
   <footer class="site-footer wrap">
     <p class="muted">West Lafayette, IN</p>
     <nav aria-label="Contact">
-      <a class="link" href="mailto:goyal201@purdue.edu">goyal201@purdue.edu</a>
-      <a class="link" href="https://github.com/visheshgoyal-ee">GitHub</a>
-      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/">LinkedIn</a>
-      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf">Resume</a>
+      <a class="link" href="mailto:goyal201@purdue.edu" target="_blank" rel="noopener">goyal201@purdue.edu</a>
+      <a class="link" href="https://github.com/visheshgoyal-ee" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/vishesh-goyal-ee/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="../Vishesh_Goyal_Resume_EE.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </footer>
   <script src="../lightbox.js" defer></script>
